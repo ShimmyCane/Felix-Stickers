@@ -1,0 +1,95 @@
+/* Sheet: Pink Princess Bedroom. Public picture, confirmed free to publish by the project owner (this session).
+   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by a flood fill of its cream
+   background. Cut-out files live in this folder (pieces/). */
+window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
+  ref: { w: 1536, h: 1024 },
+  id: 'bedroom-princess-room-01',
+  key: 'bedroom',
+  name: 'Pink Princess Bedroom',
+  mainFirst: true,   // the room or garden is drawn under the features, so a feature on its edge is still tappable
+  native: {
+    base: 'art/sheets/bedroom/base.png',
+    art: {
+      bed: 'art/sheets/bedroom/pieces/p01.png',
+      teddy: 'art/sheets/bedroom/pieces/p02.png',
+      unicorn: 'art/sheets/bedroom/pieces/p03.png',
+      bookshelf: 'art/sheets/bedroom/pieces/p04.png',
+      nightstand: 'art/sheets/bedroom/pieces/p05.png',
+      pouf: 'art/sheets/bedroom/pieces/p06.png',
+      heart_cushion: 'art/sheets/bedroom/pieces/p07.png',
+      plant: 'art/sheets/bedroom/pieces/p08.png',
+      flower_rug: 'art/sheets/bedroom/pieces/p09.png',
+      star: 'art/sheets/bedroom/pieces/p10.png',
+      frame_flower: 'art/sheets/bedroom/pieces/p11.png',
+      frame_rainbow: 'art/sheets/bedroom/pieces/p12.png',
+      frame_heart: 'art/sheets/bedroom/pieces/p13.png',
+      bunting: 'art/sheets/bedroom/pieces/p14.png',
+      curtains: 'art/sheets/bedroom/pieces/p15.png',
+      hanging_plant: 'art/sheets/bedroom/pieces/p16.png',
+      mirror: 'art/sheets/bedroom/pieces/p17.png',
+      dress: 'art/sheets/bedroom/pieces/p18.png',
+      bow: 'art/sheets/bedroom/pieces/p19.png',
+      backpack: 'art/sheets/bedroom/pieces/p20.png',
+      stool: 'art/sheets/bedroom/pieces/p21.png',
+      dresser: 'art/sheets/bedroom/pieces/p22.png',
+      basket: 'art/sheets/bedroom/pieces/p23.png',
+      room: 'art/sheets/bedroom/pieces/main.png'
+    },
+    // Placed stickers use the same cutouts (the piece has no cream halo, so the sheet and the play look match).
+    placed: {
+      bed: 'art/sheets/bedroom/pieces/p01.png',
+      teddy: 'art/sheets/bedroom/pieces/p02.png',
+      unicorn: 'art/sheets/bedroom/pieces/p03.png',
+      bookshelf: 'art/sheets/bedroom/pieces/p04.png',
+      nightstand: 'art/sheets/bedroom/pieces/p05.png',
+      pouf: 'art/sheets/bedroom/pieces/p06.png',
+      heart_cushion: 'art/sheets/bedroom/pieces/p07.png',
+      plant: 'art/sheets/bedroom/pieces/p08.png',
+      flower_rug: 'art/sheets/bedroom/pieces/p09.png',
+      star: 'art/sheets/bedroom/pieces/p10.png',
+      frame_flower: 'art/sheets/bedroom/pieces/p11.png',
+      frame_rainbow: 'art/sheets/bedroom/pieces/p12.png',
+      frame_heart: 'art/sheets/bedroom/pieces/p13.png',
+      bunting: 'art/sheets/bedroom/pieces/p14.png',
+      curtains: 'art/sheets/bedroom/pieces/p15.png',
+      hanging_plant: 'art/sheets/bedroom/pieces/p16.png',
+      mirror: 'art/sheets/bedroom/pieces/p17.png',
+      dress: 'art/sheets/bedroom/pieces/p18.png',
+      bow: 'art/sheets/bedroom/pieces/p19.png',
+      backpack: 'art/sheets/bedroom/pieces/p20.png',
+      stool: 'art/sheets/bedroom/pieces/p21.png',
+      dresser: 'art/sheets/bedroom/pieces/p22.png',
+      basket: 'art/sheets/bedroom/pieces/p23.png',
+      room: 'art/sheets/bedroom/pieces/main.png'
+    }
+  },
+  main: {
+    id: 'room', label: 'Pink bedroom',
+    box: { x: 345, y: 22, w: 825, h: 970 }, svg: ''
+  },
+  stickers: [
+    { id: 'bed', label: 'Pink bed with purple blanket', box: { x: 28, y: 19, w: 310, h: 242 }, svg: '' },
+    { id: 'teddy', label: 'Teddy bear with bow', box: { x: 27, y: 270, w: 128, h: 152 }, svg: '' },
+    { id: 'unicorn', label: 'Sleeping unicorn', box: { x: 193, y: 267, w: 130, h: 152 }, svg: '' },
+    { id: 'bookshelf', label: 'Bookshelf with star', box: { x: 25, y: 432, w: 176, h: 209 }, svg: '' },
+    { id: 'nightstand', label: 'Lamp on nightstand', box: { x: 222, y: 454, w: 116, h: 239 }, svg: '' },
+    { id: 'pouf', label: 'Purple flower pouf', box: { x: 29, y: 647, w: 171, h: 108 }, svg: '' },
+    { id: 'heart_cushion', label: 'Pink heart cushion', box: { x: 210, y: 709, w: 125, h: 104 }, svg: '' },
+    { id: 'plant', label: 'Potted plant', box: { x: 24, y: 767, w: 150, h: 124 }, svg: '' },
+    { id: 'flower_rug', label: 'Pink flower rug', box: { x: 21, y: 891, w: 204, h: 111 }, svg: '' },
+    { id: 'star', label: 'Yellow star', box: { x: 221, y: 839, w: 124, h: 123 }, svg: '' },
+    { id: 'frame_flower', label: 'Flower picture', box: { x: 1206, y: 29, w: 91, h: 109 }, svg: '' },
+    { id: 'frame_rainbow', label: 'Rainbow picture', box: { x: 1321, y: 31, w: 106, h: 117 }, svg: '' },
+    { id: 'frame_heart', label: 'Heart picture', box: { x: 1452, y: 37, w: 59, h: 60 }, svg: '' },
+    { id: 'bunting', label: 'Bunting', box: { x: 1222, y: 138, w: 279, h: 87 }, svg: '' },
+    { id: 'curtains', label: 'Purple curtains', box: { x: 1184, y: 243, w: 232, h: 267 }, svg: '' },
+    { id: 'hanging_plant', label: 'Hanging plant', box: { x: 1420, y: 228, w: 103, h: 138 }, svg: '' },
+    { id: 'mirror', label: 'Standing mirror', box: { x: 1405, y: 378, w: 121, h: 240 }, svg: '' },
+    { id: 'dress', label: 'Pink dress', box: { x: 1194, y: 525, w: 119, h: 167 }, svg: '' },
+    { id: 'bow', label: 'Blue bow', box: { x: 1311, y: 537, w: 76, h: 63 }, svg: '' },
+    { id: 'backpack', label: 'Pink backpack', box: { x: 1365, y: 621, w: 119, h: 125 }, svg: '' },
+    { id: 'stool', label: 'Pink stool', box: { x: 1206, y: 716, w: 126, h: 119 }, svg: '' },
+    { id: 'dresser', label: 'Cream dresser', box: { x: 1355, y: 748, w: 161, h: 250 }, svg: '' },
+    { id: 'basket', label: 'Basket with bunny', box: { x: 1206, y: 841, w: 131, h: 150 }, svg: '' }
+  ]
+}]);

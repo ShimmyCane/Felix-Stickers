@@ -100,8 +100,8 @@ input, textarea { -webkit-user-select: text; user-select: text; touch-action: ma
 }
 .sheetPage {
   position: relative;
-  width: min(100cqw, calc(100cqh * 1312 / 1199));
-  aspect-ratio: 1312 / 1199;
+  width: min(100cqw, calc(100cqh * var(--refW, 1312) / var(--refH, 1199)));
+  aspect-ratio: var(--refW, 1312) / var(--refH, 1199);
   background: #fffdf8;
   box-shadow: 0 6px 0 rgba(47,59,74,.18);
 }
