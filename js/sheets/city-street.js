@@ -1,0 +1,98 @@
+/* Sheet: City Street at Dusk. Public picture, confirmed free to publish by the project owner (this session).
+   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by a flood fill of its cream
+   background (scratchpad cut script, sheet mode). */
+window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
+  ref: { w: 1536, h: 1024 },
+  id: 'city-street-dusk-01',
+  key: 'city-street',
+  name: 'City Street at Dusk',
+  mainFirst: true,   // the room or garden is drawn under the features, so a feature on its edge is still tappable
+  native: {
+    base: 'art/sheets/city-street/base.png',
+    art: {
+      car_red: 'art/sheets/city-street/pieces/p01.png',
+      taxi: 'art/sheets/city-street/pieces/p02.png',
+      car_blue: 'art/sheets/city-street/pieces/p03.png',
+      car_green: 'art/sheets/city-street/pieces/p04.png',
+      bus: 'art/sheets/city-street/pieces/p05.png',
+      fire_truck: 'art/sheets/city-street/pieces/p06.png',
+      police_car: 'art/sheets/city-street/pieces/p07.png',
+      ambulance: 'art/sheets/city-street/pieces/p08.png',
+      yellow_truck: 'art/sheets/city-street/pieces/p09.png',
+      traffic_light: 'art/sheets/city-street/pieces/p10.png',
+      stop_sign: 'art/sheets/city-street/pieces/p11.png',
+      turn_sign: 'art/sheets/city-street/pieces/p12.png',
+      up_sign: 'art/sheets/city-street/pieces/p13.png',
+      lamppost: 'art/sheets/city-street/pieces/p14.png',
+      hydrant: 'art/sheets/city-street/pieces/p15.png',
+      tree_a: 'art/sheets/city-street/pieces/p16.png',
+      cone: 'art/sheets/city-street/pieces/p17.png',
+      tree_b: 'art/sheets/city-street/pieces/p18.png',
+      lanterns: 'art/sheets/city-street/pieces/p19.png',
+      cafe: 'art/sheets/city-street/pieces/p20.png',
+      shop: 'art/sheets/city-street/pieces/p21.png',
+      bench: 'art/sheets/city-street/pieces/p22.png',
+      planter: 'art/sheets/city-street/pieces/p23.png',
+      billboard: 'art/sheets/city-street/pieces/p24.png',
+      street: 'art/sheets/city-street/pieces/main.png'
+    },
+    // Placed stickers use the same cutouts (the piece has no cream halo, so the sheet and the play look match).
+    placed: {
+      car_red: 'art/sheets/city-street/pieces/p01.png',
+      taxi: 'art/sheets/city-street/pieces/p02.png',
+      car_blue: 'art/sheets/city-street/pieces/p03.png',
+      car_green: 'art/sheets/city-street/pieces/p04.png',
+      bus: 'art/sheets/city-street/pieces/p05.png',
+      fire_truck: 'art/sheets/city-street/pieces/p06.png',
+      police_car: 'art/sheets/city-street/pieces/p07.png',
+      ambulance: 'art/sheets/city-street/pieces/p08.png',
+      yellow_truck: 'art/sheets/city-street/pieces/p09.png',
+      traffic_light: 'art/sheets/city-street/pieces/p10.png',
+      stop_sign: 'art/sheets/city-street/pieces/p11.png',
+      turn_sign: 'art/sheets/city-street/pieces/p12.png',
+      up_sign: 'art/sheets/city-street/pieces/p13.png',
+      lamppost: 'art/sheets/city-street/pieces/p14.png',
+      hydrant: 'art/sheets/city-street/pieces/p15.png',
+      tree_a: 'art/sheets/city-street/pieces/p16.png',
+      cone: 'art/sheets/city-street/pieces/p17.png',
+      tree_b: 'art/sheets/city-street/pieces/p18.png',
+      lanterns: 'art/sheets/city-street/pieces/p19.png',
+      cafe: 'art/sheets/city-street/pieces/p20.png',
+      shop: 'art/sheets/city-street/pieces/p21.png',
+      bench: 'art/sheets/city-street/pieces/p22.png',
+      planter: 'art/sheets/city-street/pieces/p23.png',
+      billboard: 'art/sheets/city-street/pieces/p24.png',
+      street: 'art/sheets/city-street/pieces/main.png'
+    }
+  },
+  main: {
+    id: 'street', label: 'City street at dusk',
+    box: { x: 398, y: 25, w: 742, h: 975 }, svg: ''
+  },
+  stickers: [
+    { id: 'car_red', label: 'Red car', box: { x: 20, y: 32, w: 174, h: 115 }, svg: '' },
+    { id: 'taxi', label: 'Yellow taxi', box: { x: 202, y: 26, w: 168, h: 126 }, svg: '' },
+    { id: 'car_blue', label: 'Blue car', box: { x: 23, y: 172, w: 170, h: 106 }, svg: '' },
+    { id: 'car_green', label: 'Green car', box: { x: 209, y: 180, w: 163, h: 110 }, svg: '' },
+    { id: 'bus', label: 'Blue bus', box: { x: 42, y: 296, w: 290, h: 141 }, svg: '' },
+    { id: 'fire_truck', label: 'Fire engine', box: { x: 36, y: 447, w: 302, h: 152 }, svg: '' },
+    { id: 'police_car', label: 'Police car', box: { x: 53, y: 602, w: 260, h: 131 }, svg: '' },
+    { id: 'ambulance', label: 'Ambulance', box: { x: 80, y: 743, w: 221, h: 118 }, svg: '' },
+    { id: 'yellow_truck', label: 'Yellow lorry', box: { x: 30, y: 871, w: 257, h: 127 }, svg: '' },
+    { id: 'traffic_light', label: 'Traffic light', box: { x: 1175, y: 35, w: 87, h: 220 }, svg: '' },
+    { id: 'stop_sign', label: 'Stop sign', box: { x: 1295, y: 26, w: 93, h: 93 }, svg: '' },
+    { id: 'turn_sign', label: 'Turn ahead sign', box: { x: 1418, y: 24, w: 97, h: 97 }, svg: '' },
+    { id: 'up_sign', label: 'Straight ahead sign', box: { x: 1424, y: 136, w: 85, h: 86 }, svg: '' },
+    { id: 'lamppost', label: 'Glowing lamppost', box: { x: 1295, y: 141, w: 90, h: 234 }, svg: '' },
+    { id: 'hydrant', label: 'Red fire hydrant', box: { x: 1403, y: 250, w: 79, h: 120 }, svg: '' },
+    { id: 'tree_a', label: 'Green tree', box: { x: 1161, y: 272, w: 133, h: 199 }, svg: '' },
+    { id: 'cone', label: 'Traffic cone', box: { x: 1282, y: 409, w: 75, h: 91 }, svg: '' },
+    { id: 'tree_b', label: 'Tall tree', box: { x: 1376, y: 378, w: 141, h: 177 }, svg: '' },
+    { id: 'lanterns', label: 'Lantern string', box: { x: 1168, y: 485, w: 251, h: 117 }, svg: '' },
+    { id: 'cafe', label: 'Coffee shop', box: { x: 1170, y: 603, w: 180, h: 206 }, svg: '' },
+    { id: 'shop', label: 'Blue-roof shop', box: { x: 1373, y: 634, w: 144, h: 186 }, svg: '' },
+    { id: 'bench', label: 'Park bench', box: { x: 1177, y: 835, w: 147, h: 72 }, svg: '' },
+    { id: 'planter', label: 'Flower planter', box: { x: 1185, y: 914, w: 137, h: 81 }, svg: '' },
+    { id: 'billboard', label: 'Pikachu billboard', box: { x: 1353, y: 843, w: 164, h: 154 }, svg: '' }
+  ]
+}]);

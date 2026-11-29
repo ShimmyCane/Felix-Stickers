@@ -1,0 +1,290 @@
+{
+ "main": {
+  "id": "pitch",
+  "label": "Football pitch",
+  "box": {
+   "x": 400,
+   "y": 20,
+   "w": 740,
+   "h": 975
+  }
+ },
+ "pieces": [
+  {
+   "id": "bunny",
+   "label": "Bunny in blue kit",
+   "file": "p01.png",
+   "box": {
+    "x": 30,
+    "y": 27,
+    "w": 157,
+    "h": 239
+   },
+   "area": 21893
+  },
+  {
+   "id": "bear",
+   "label": "Bear in red kit",
+   "file": "p02.png",
+   "box": {
+    "x": 215,
+    "y": 25,
+    "w": 158,
+    "h": 230
+   },
+   "area": 22894
+  },
+  {
+   "id": "cat",
+   "label": "Cat in blue kit",
+   "file": "p03.png",
+   "box": {
+    "x": 25,
+    "y": 282,
+    "w": 144,
+    "h": 192
+   },
+   "area": 17953
+  },
+  {
+   "id": "panda",
+   "label": "Panda in red kit",
+   "file": "p04.png",
+   "box": {
+    "x": 211,
+    "y": 273,
+    "w": 161,
+    "h": 191
+   },
+   "area": 20434
+  },
+  {
+   "id": "mouse",
+   "label": "Mouse in blue kit",
+   "file": "p05.png",
+   "box": {
+    "x": 29,
+    "y": 487,
+    "w": 148,
+    "h": 171
+   },
+   "area": 15511
+  },
+  {
+   "id": "fox",
+   "label": "Fox in red kit",
+   "file": "p06.png",
+   "box": {
+    "x": 207,
+    "y": 476,
+    "w": 181,
+    "h": 185
+   },
+   "area": 18989
+  },
+  {
+   "id": "ball_big",
+   "label": "Football",
+   "file": "p07.png",
+   "box": {
+    "x": 27,
+    "y": 684,
+    "w": 108,
+    "h": 107
+   },
+   "area": 9082
+  },
+  {
+   "id": "ball_small",
+   "label": "Small football",
+   "file": "p08.png",
+   "box": {
+    "x": 152,
+    "y": 193,
+    "w": 68,
+    "h": 67
+   },
+   "area": 3599
+  },
+  {
+   "id": "trophy",
+   "label": "Gold trophy",
+   "file": "p09.png",
+   "box": {
+    "x": 163,
+    "y": 676,
+    "w": 121,
+    "h": 123
+   },
+   "area": 8796
+  },
+  {
+   "id": "medal",
+   "label": "Gold medal",
+   "file": "p10.png",
+   "box": {
+    "x": 309,
+    "y": 686,
+    "w": 77,
+    "h": 114
+   },
+   "area": 6001
+  },
+  {
+   "id": "goal",
+   "label": "Goal net",
+   "file": "p11.png",
+   "box": {
+    "x": 25,
+    "y": 823,
+    "w": 267,
+    "h": 160
+   },
+   "area": 36017
+  },
+  {
+   "id": "corner_flag",
+   "label": "Red flag",
+   "file": "p12.png",
+   "box": {
+    "x": 317,
+    "y": 824,
+    "w": 75,
+    "h": 166
+   },
+   "area": 4182
+  },
+  {
+   "id": "crowd",
+   "label": "Friends cheering",
+   "file": "p13.png",
+   "box": {
+    "x": 1160,
+    "y": 59,
+    "w": 361,
+    "h": 244
+   },
+   "area": 51820
+  },
+  {
+   "id": "banner",
+   "label": "Go Team banner",
+   "file": "p14.png",
+   "box": {
+    "x": 1172,
+    "y": 313,
+    "w": 331,
+    "h": 81
+   },
+   "area": 18282
+  },
+  {
+   "id": "bunting",
+   "label": "Bunting",
+   "file": "p15.png",
+   "box": {
+    "x": 1172,
+    "y": 395,
+    "w": 339,
+    "h": 86
+   },
+   "area": 10549
+  },
+  {
+   "id": "raccoon",
+   "label": "Raccoon with flag",
+   "file": "p16.png",
+   "box": {
+    "x": 1162,
+    "y": 493,
+    "w": 160,
+    "h": 156
+   },
+   "area": 13294
+  },
+  {
+   "id": "penguin",
+   "label": "Penguin in scarf",
+   "file": "p17.png",
+   "box": {
+    "x": 1305,
+    "y": 523,
+    "w": 104,
+    "h": 128
+   },
+   "area": 9302
+  },
+  {
+   "id": "chick",
+   "label": "Chick with flag",
+   "file": "p18.png",
+   "box": {
+    "x": 1417,
+    "y": 503,
+    "w": 103,
+    "h": 143
+   },
+   "area": 7786
+  },
+  {
+   "id": "scoreboard",
+   "label": "Scoreboard",
+   "file": "p19.png",
+   "box": {
+    "x": 1200,
+    "y": 669,
+    "w": 284,
+    "h": 163
+   },
+   "area": 38142
+  },
+  {
+   "id": "bush_a",
+   "label": "Green bush",
+   "file": "p20.png",
+   "box": {
+    "x": 1175,
+    "y": 838,
+    "w": 184,
+    "h": 78
+   },
+   "area": 10979
+  },
+  {
+   "id": "megaphone",
+   "label": "Megaphone",
+   "file": "p21.png",
+   "box": {
+    "x": 1370,
+    "y": 847,
+    "w": 106,
+    "h": 91
+   },
+   "area": 5693
+  },
+  {
+   "id": "star_gold",
+   "label": "Gold star",
+   "file": "p22.png",
+   "box": {
+    "x": 1385,
+    "y": 946,
+    "w": 48,
+    "h": 46
+   },
+   "area": 1381
+  },
+  {
+   "id": "star_blue",
+   "label": "Blue star",
+   "file": "p23.png",
+   "box": {
+    "x": 1458,
+    "y": 940,
+    "w": 49,
+    "h": 48
+   },
+   "area": 1476
+  }
+ ]
+}

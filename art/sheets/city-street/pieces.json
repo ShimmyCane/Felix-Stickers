@@ -1,0 +1,302 @@
+{
+ "main": {
+  "id": "street",
+  "label": "City street at dusk",
+  "box": {
+   "x": 398,
+   "y": 25,
+   "w": 742,
+   "h": 975
+  }
+ },
+ "pieces": [
+  {
+   "id": "car_red",
+   "label": "Red car",
+   "file": "p01.png",
+   "box": {
+    "x": 20,
+    "y": 32,
+    "w": 174,
+    "h": 115
+   },
+   "area": 15052
+  },
+  {
+   "id": "taxi",
+   "label": "Yellow taxi",
+   "file": "p02.png",
+   "box": {
+    "x": 202,
+    "y": 26,
+    "w": 168,
+    "h": 126
+   },
+   "area": 14770
+  },
+  {
+   "id": "car_blue",
+   "label": "Blue car",
+   "file": "p03.png",
+   "box": {
+    "x": 23,
+    "y": 172,
+    "w": 170,
+    "h": 106
+   },
+   "area": 13608
+  },
+  {
+   "id": "car_green",
+   "label": "Green car",
+   "file": "p04.png",
+   "box": {
+    "x": 209,
+    "y": 180,
+    "w": 163,
+    "h": 110
+   },
+   "area": 13389
+  },
+  {
+   "id": "bus",
+   "label": "Blue bus",
+   "file": "p05.png",
+   "box": {
+    "x": 42,
+    "y": 296,
+    "w": 290,
+    "h": 141
+   },
+   "area": 33836
+  },
+  {
+   "id": "fire_truck",
+   "label": "Fire engine",
+   "file": "p06.png",
+   "box": {
+    "x": 36,
+    "y": 447,
+    "w": 302,
+    "h": 152
+   },
+   "area": 35992
+  },
+  {
+   "id": "police_car",
+   "label": "Police car",
+   "file": "p07.png",
+   "box": {
+    "x": 53,
+    "y": 602,
+    "w": 260,
+    "h": 131
+   },
+   "area": 22890
+  },
+  {
+   "id": "ambulance",
+   "label": "Ambulance",
+   "file": "p08.png",
+   "box": {
+    "x": 80,
+    "y": 743,
+    "w": 221,
+    "h": 118
+   },
+   "area": 21174
+  },
+  {
+   "id": "yellow_truck",
+   "label": "Yellow lorry",
+   "file": "p09.png",
+   "box": {
+    "x": 30,
+    "y": 871,
+    "w": 257,
+    "h": 127
+   },
+   "area": 27772
+  },
+  {
+   "id": "traffic_light",
+   "label": "Traffic light",
+   "file": "p10.png",
+   "box": {
+    "x": 1175,
+    "y": 35,
+    "w": 87,
+    "h": 220
+   },
+   "area": 11624
+  },
+  {
+   "id": "stop_sign",
+   "label": "Stop sign",
+   "file": "p11.png",
+   "box": {
+    "x": 1295,
+    "y": 26,
+    "w": 93,
+    "h": 93
+   },
+   "area": 7108
+  },
+  {
+   "id": "turn_sign",
+   "label": "Turn ahead sign",
+   "file": "p12.png",
+   "box": {
+    "x": 1418,
+    "y": 24,
+    "w": 97,
+    "h": 97
+   },
+   "area": 5601
+  },
+  {
+   "id": "up_sign",
+   "label": "Straight ahead sign",
+   "file": "p13.png",
+   "box": {
+    "x": 1424,
+    "y": 136,
+    "w": 85,
+    "h": 86
+   },
+   "area": 5718
+  },
+  {
+   "id": "lamppost",
+   "label": "Glowing lamppost",
+   "file": "p14.png",
+   "box": {
+    "x": 1295,
+    "y": 141,
+    "w": 90,
+    "h": 234
+   },
+   "area": 8304
+  },
+  {
+   "id": "hydrant",
+   "label": "Red fire hydrant",
+   "file": "p15.png",
+   "box": {
+    "x": 1403,
+    "y": 250,
+    "w": 79,
+    "h": 120
+   },
+   "area": 6602
+  },
+  {
+   "id": "tree_a",
+   "label": "Green tree",
+   "file": "p16.png",
+   "box": {
+    "x": 1161,
+    "y": 272,
+    "w": 133,
+    "h": 199
+   },
+   "area": 18337
+  },
+  {
+   "id": "cone",
+   "label": "Traffic cone",
+   "file": "p17.png",
+   "box": {
+    "x": 1282,
+    "y": 409,
+    "w": 75,
+    "h": 91
+   },
+   "area": 3724
+  },
+  {
+   "id": "tree_b",
+   "label": "Tall tree",
+   "file": "p18.png",
+   "box": {
+    "x": 1376,
+    "y": 378,
+    "w": 141,
+    "h": 177
+   },
+   "area": 13858
+  },
+  {
+   "id": "lanterns",
+   "label": "Lantern string",
+   "file": "p19.png",
+   "box": {
+    "x": 1168,
+    "y": 485,
+    "w": 251,
+    "h": 117
+   },
+   "area": 9575
+  },
+  {
+   "id": "cafe",
+   "label": "Coffee shop",
+   "file": "p20.png",
+   "box": {
+    "x": 1170,
+    "y": 603,
+    "w": 180,
+    "h": 206
+   },
+   "area": 32181
+  },
+  {
+   "id": "shop",
+   "label": "Blue-roof shop",
+   "file": "p21.png",
+   "box": {
+    "x": 1373,
+    "y": 634,
+    "w": 144,
+    "h": 186
+   },
+   "area": 24078
+  },
+  {
+   "id": "bench",
+   "label": "Park bench",
+   "file": "p22.png",
+   "box": {
+    "x": 1177,
+    "y": 835,
+    "w": 147,
+    "h": 72
+   },
+   "area": 7762
+  },
+  {
+   "id": "planter",
+   "label": "Flower planter",
+   "file": "p23.png",
+   "box": {
+    "x": 1185,
+    "y": 914,
+    "w": 137,
+    "h": 81
+   },
+   "area": 9376
+  },
+  {
+   "id": "billboard",
+   "label": "Pikachu billboard",
+   "file": "p24.png",
+   "box": {
+    "x": 1353,
+    "y": 843,
+    "w": 164,
+    "h": 154
+   },
+   "area": 20976
+  }
+ ]
+}
