@@ -1,0 +1,95 @@
+/* Sheet: Cherry Blossom Garden. Public picture, confirmed free to publish by the project owner (this session).
+   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by a flood fill of its cream
+   background. Cut-out files live in this folder (pieces/). */
+window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
+  ref: { w: 1536, h: 1024 },
+  id: 'cherry-blossom-garden-01',
+  key: 'cherry-blossom',
+  name: 'Cherry Blossom Garden',
+  mainFirst: true,   // the room or garden is drawn under the features, so a feature on its edge is still tappable
+  native: {
+    base: 'art/sheets/cherry-blossom/base.png',
+    art: {
+      tree_big: 'art/sheets/cherry-blossom/pieces/p01.png',
+      tree_small: 'art/sheets/cherry-blossom/pieces/p02.png',
+      blossom_big: 'art/sheets/cherry-blossom/pieces/p03.png',
+      blossom_mid: 'art/sheets/cherry-blossom/pieces/p04.png',
+      blossom_low: 'art/sheets/cherry-blossom/pieces/p05.png',
+      rocks: 'art/sheets/cherry-blossom/pieces/p06.png',
+      rock_small: 'art/sheets/cherry-blossom/pieces/p07.png',
+      bush_a: 'art/sheets/cherry-blossom/pieces/p08.png',
+      bush_b: 'art/sheets/cherry-blossom/pieces/p09.png',
+      bush_c: 'art/sheets/cherry-blossom/pieces/p10.png',
+      bush_d: 'art/sheets/cherry-blossom/pieces/p11.png',
+      grass_flowers: 'art/sheets/cherry-blossom/pieces/p12.png',
+      sun: 'art/sheets/cherry-blossom/pieces/p13.png',
+      cloud_cream: 'art/sheets/cherry-blossom/pieces/p14.png',
+      cloud_lilac: 'art/sheets/cherry-blossom/pieces/p15.png',
+      cloud_grey: 'art/sheets/cherry-blossom/pieces/p16.png',
+      fuji: 'art/sheets/cherry-blossom/pieces/p17.png',
+      hills: 'art/sheets/cherry-blossom/pieces/p18.png',
+      river: 'art/sheets/cherry-blossom/pieces/p19.png',
+      bridge: 'art/sheets/cherry-blossom/pieces/p20.png',
+      lantern: 'art/sheets/cherry-blossom/pieces/p21.png',
+      flower_bush: 'art/sheets/cherry-blossom/pieces/p22.png',
+      blossom_right: 'art/sheets/cherry-blossom/pieces/p23.png',
+      garden: 'art/sheets/cherry-blossom/pieces/main.png'
+    },
+    // Placed stickers use the same cutouts (the piece has no cream halo, so the sheet and the play look match).
+    placed: {
+      tree_big: 'art/sheets/cherry-blossom/pieces/p01.png',
+      tree_small: 'art/sheets/cherry-blossom/pieces/p02.png',
+      blossom_big: 'art/sheets/cherry-blossom/pieces/p03.png',
+      blossom_mid: 'art/sheets/cherry-blossom/pieces/p04.png',
+      blossom_low: 'art/sheets/cherry-blossom/pieces/p05.png',
+      rocks: 'art/sheets/cherry-blossom/pieces/p06.png',
+      rock_small: 'art/sheets/cherry-blossom/pieces/p07.png',
+      bush_a: 'art/sheets/cherry-blossom/pieces/p08.png',
+      bush_b: 'art/sheets/cherry-blossom/pieces/p09.png',
+      bush_c: 'art/sheets/cherry-blossom/pieces/p10.png',
+      bush_d: 'art/sheets/cherry-blossom/pieces/p11.png',
+      grass_flowers: 'art/sheets/cherry-blossom/pieces/p12.png',
+      sun: 'art/sheets/cherry-blossom/pieces/p13.png',
+      cloud_cream: 'art/sheets/cherry-blossom/pieces/p14.png',
+      cloud_lilac: 'art/sheets/cherry-blossom/pieces/p15.png',
+      cloud_grey: 'art/sheets/cherry-blossom/pieces/p16.png',
+      fuji: 'art/sheets/cherry-blossom/pieces/p17.png',
+      hills: 'art/sheets/cherry-blossom/pieces/p18.png',
+      river: 'art/sheets/cherry-blossom/pieces/p19.png',
+      bridge: 'art/sheets/cherry-blossom/pieces/p20.png',
+      lantern: 'art/sheets/cherry-blossom/pieces/p21.png',
+      flower_bush: 'art/sheets/cherry-blossom/pieces/p22.png',
+      blossom_right: 'art/sheets/cherry-blossom/pieces/p23.png',
+      garden: 'art/sheets/cherry-blossom/pieces/main.png'
+    }
+  },
+  main: {
+    id: 'garden', label: 'Spring garden sky',
+    box: { x: 362, y: 20, w: 810, h: 975 }, svg: ''
+  },
+  stickers: [
+    { id: 'tree_big', label: 'Big cherry tree', box: { x: 8, y: 9, w: 349, h: 343 }, svg: '' },
+    { id: 'tree_small', label: 'Small cherry tree', box: { x: 16, y: 359, w: 268, h: 231 }, svg: '' },
+    { id: 'blossom_big', label: 'Big blossom', box: { x: 248, y: 250, w: 90, h: 86 }, svg: '' },
+    { id: 'blossom_mid', label: 'Blossom sprig', box: { x: 294, y: 359, w: 53, h: 50 }, svg: '' },
+    { id: 'blossom_low', label: 'Pink blossoms', box: { x: 180, y: 540, w: 72, h: 69 }, svg: '' },
+    { id: 'rocks', label: 'Grey rocks', box: { x: 26, y: 612, w: 230, h: 100 }, svg: '' },
+    { id: 'rock_small', label: 'Small rock', box: { x: 229, y: 704, w: 126, h: 67 }, svg: '' },
+    { id: 'bush_a', label: 'Green bush', box: { x: 36, y: 730, w: 179, h: 81 }, svg: '' },
+    { id: 'bush_b', label: 'Bright bush', box: { x: 198, y: 783, w: 152, h: 87 }, svg: '' },
+    { id: 'bush_c', label: 'Lime bush', box: { x: 16, y: 831, w: 172, h: 83 }, svg: '' },
+    { id: 'bush_d', label: 'Small bush', box: { x: 233, y: 886, w: 117, h: 55 }, svg: '' },
+    { id: 'grass_flowers', label: 'Grass with daisies', box: { x: 16, y: 931, w: 307, h: 65 }, svg: '' },
+    { id: 'sun', label: 'Yellow sun', box: { x: 1192, y: 12, w: 170, h: 170 }, svg: '' },
+    { id: 'cloud_cream', label: 'Cream cloud', box: { x: 1377, y: 22, w: 138, h: 63 }, svg: '' },
+    { id: 'cloud_lilac', label: 'Lilac cloud', box: { x: 1368, y: 106, w: 152, h: 70 }, svg: '' },
+    { id: 'cloud_grey', label: 'Grey cloud', box: { x: 1353, y: 200, w: 159, h: 61 }, svg: '' },
+    { id: 'fuji', label: 'Snowy mountain', box: { x: 1186, y: 274, w: 336, h: 119 }, svg: '' },
+    { id: 'hills', label: 'Green hills', box: { x: 1187, y: 412, w: 329, h: 75 }, svg: '' },
+    { id: 'river', label: 'Blue river', box: { x: 1190, y: 503, w: 331, h: 138 }, svg: '' },
+    { id: 'bridge', label: 'Red bridge', box: { x: 1188, y: 662, w: 242, h: 125 }, svg: '' },
+    { id: 'lantern', label: 'Stone lantern', box: { x: 1412, y: 715, w: 112, h: 191 }, svg: '' },
+    { id: 'flower_bush', label: 'Flowering bush', box: { x: 1204, y: 854, w: 190, h: 95 }, svg: '' },
+    { id: 'blossom_right', label: 'Pink blossom', box: { x: 1456, y: 642, w: 54, h: 52 }, svg: '' }
+  ]
+}]);

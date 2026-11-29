@@ -1,0 +1,290 @@
+{
+ "main": {
+  "id": "room",
+  "label": "Pink bedroom",
+  "box": {
+   "x": 345,
+   "y": 22,
+   "w": 825,
+   "h": 970
+  }
+ },
+ "pieces": [
+  {
+   "id": "bed",
+   "label": "Pink bed with purple blanket",
+   "file": "p01.png",
+   "box": {
+    "x": 28,
+    "y": 19,
+    "w": 310,
+    "h": 242
+   },
+   "area": 53795
+  },
+  {
+   "id": "teddy",
+   "label": "Teddy bear with bow",
+   "file": "p02.png",
+   "box": {
+    "x": 27,
+    "y": 270,
+    "w": 128,
+    "h": 152
+   },
+   "area": 13671
+  },
+  {
+   "id": "unicorn",
+   "label": "Sleeping unicorn",
+   "file": "p03.png",
+   "box": {
+    "x": 193,
+    "y": 267,
+    "w": 130,
+    "h": 152
+   },
+   "area": 12336
+  },
+  {
+   "id": "bookshelf",
+   "label": "Bookshelf with star",
+   "file": "p04.png",
+   "box": {
+    "x": 25,
+    "y": 432,
+    "w": 176,
+    "h": 209
+   },
+   "area": 34140
+  },
+  {
+   "id": "nightstand",
+   "label": "Lamp on nightstand",
+   "file": "p05.png",
+   "box": {
+    "x": 222,
+    "y": 454,
+    "w": 116,
+    "h": 239
+   },
+   "area": 18738
+  },
+  {
+   "id": "pouf",
+   "label": "Purple flower pouf",
+   "file": "p06.png",
+   "box": {
+    "x": 29,
+    "y": 647,
+    "w": 171,
+    "h": 108
+   },
+   "area": 15464
+  },
+  {
+   "id": "heart_cushion",
+   "label": "Pink heart cushion",
+   "file": "p07.png",
+   "box": {
+    "x": 210,
+    "y": 709,
+    "w": 125,
+    "h": 104
+   },
+   "area": 9553
+  },
+  {
+   "id": "plant",
+   "label": "Potted plant",
+   "file": "p08.png",
+   "box": {
+    "x": 24,
+    "y": 767,
+    "w": 150,
+    "h": 124
+   },
+   "area": 10155
+  },
+  {
+   "id": "flower_rug",
+   "label": "Pink flower rug",
+   "file": "p09.png",
+   "box": {
+    "x": 21,
+    "y": 891,
+    "w": 204,
+    "h": 111
+   },
+   "area": 16781
+  },
+  {
+   "id": "star",
+   "label": "Yellow star",
+   "file": "p10.png",
+   "box": {
+    "x": 221,
+    "y": 839,
+    "w": 124,
+    "h": 123
+   },
+   "area": 9014
+  },
+  {
+   "id": "frame_flower",
+   "label": "Flower picture",
+   "file": "p11.png",
+   "box": {
+    "x": 1206,
+    "y": 29,
+    "w": 91,
+    "h": 109
+   },
+   "area": 9632
+  },
+  {
+   "id": "frame_rainbow",
+   "label": "Rainbow picture",
+   "file": "p12.png",
+   "box": {
+    "x": 1321,
+    "y": 31,
+    "w": 106,
+    "h": 117
+   },
+   "area": 12274
+  },
+  {
+   "id": "frame_heart",
+   "label": "Heart picture",
+   "file": "p13.png",
+   "box": {
+    "x": 1452,
+    "y": 37,
+    "w": 59,
+    "h": 60
+   },
+   "area": 3504
+  },
+  {
+   "id": "bunting",
+   "label": "Bunting",
+   "file": "p14.png",
+   "box": {
+    "x": 1222,
+    "y": 138,
+    "w": 279,
+    "h": 87
+   },
+   "area": 5902
+  },
+  {
+   "id": "curtains",
+   "label": "Purple curtains",
+   "file": "p15.png",
+   "box": {
+    "x": 1184,
+    "y": 243,
+    "w": 232,
+    "h": 267
+   },
+   "area": 52157
+  },
+  {
+   "id": "hanging_plant",
+   "label": "Hanging plant",
+   "file": "p16.png",
+   "box": {
+    "x": 1420,
+    "y": 228,
+    "w": 103,
+    "h": 138
+   },
+   "area": 8648
+  },
+  {
+   "id": "mirror",
+   "label": "Standing mirror",
+   "file": "p17.png",
+   "box": {
+    "x": 1405,
+    "y": 378,
+    "w": 121,
+    "h": 240
+   },
+   "area": 23306
+  },
+  {
+   "id": "dress",
+   "label": "Pink dress",
+   "file": "p18.png",
+   "box": {
+    "x": 1194,
+    "y": 525,
+    "w": 119,
+    "h": 167
+   },
+   "area": 12374
+  },
+  {
+   "id": "bow",
+   "label": "Blue bow",
+   "file": "p19.png",
+   "box": {
+    "x": 1311,
+    "y": 537,
+    "w": 76,
+    "h": 63
+   },
+   "area": 2660
+  },
+  {
+   "id": "backpack",
+   "label": "Pink backpack",
+   "file": "p20.png",
+   "box": {
+    "x": 1365,
+    "y": 621,
+    "w": 119,
+    "h": 125
+   },
+   "area": 11216
+  },
+  {
+   "id": "stool",
+   "label": "Pink stool",
+   "file": "p21.png",
+   "box": {
+    "x": 1206,
+    "y": 716,
+    "w": 126,
+    "h": 119
+   },
+   "area": 9415
+  },
+  {
+   "id": "dresser",
+   "label": "Cream dresser",
+   "file": "p22.png",
+   "box": {
+    "x": 1355,
+    "y": 748,
+    "w": 161,
+    "h": 250
+   },
+   "area": 32122
+  },
+  {
+   "id": "basket",
+   "label": "Basket with bunny",
+   "file": "p23.png",
+   "box": {
+    "x": 1206,
+    "y": 841,
+    "w": 131,
+    "h": 150
+   },
+   "area": 15446
+  }
+ ]
+}

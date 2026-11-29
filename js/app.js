@@ -1080,6 +1080,9 @@
     var st = $('#stage');
     var w = Math.min(st.clientWidth, st.clientHeight * SHEET.ref.w / SHEET.ref.h);
     st.style.setProperty('--pageW', Math.round(w) + 'px');
+    // The page frame takes each sheet's own proportions (the sheet picture is not stretched).
+    st.style.setProperty('--refW', SHEET.ref.w);
+    st.style.setProperty('--refH', SHEET.ref.h);
   }
 
   // Leaf through the sheets. Each sheet keeps its own stickers and undo history.

@@ -1,0 +1,95 @@
+/* Sheet: Soccer Team Day. Public picture, confirmed free to publish by the project owner (this session).
+   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by a flood fill of its cream
+   background (scratchpad cut script, sheet mode). */
+window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
+  ref: { w: 1536, h: 1024 },
+  id: 'soccer-team-day-01',
+  key: 'soccer',
+  name: 'Soccer Team Day',
+  mainFirst: true,   // the room or garden is drawn under the features, so a feature on its edge is still tappable
+  native: {
+    base: 'art/sheets/soccer/base.png',
+    art: {
+      bunny: 'art/sheets/soccer/pieces/p01.png',
+      bear: 'art/sheets/soccer/pieces/p02.png',
+      cat: 'art/sheets/soccer/pieces/p03.png',
+      panda: 'art/sheets/soccer/pieces/p04.png',
+      mouse: 'art/sheets/soccer/pieces/p05.png',
+      fox: 'art/sheets/soccer/pieces/p06.png',
+      ball_big: 'art/sheets/soccer/pieces/p07.png',
+      ball_small: 'art/sheets/soccer/pieces/p08.png',
+      trophy: 'art/sheets/soccer/pieces/p09.png',
+      medal: 'art/sheets/soccer/pieces/p10.png',
+      goal: 'art/sheets/soccer/pieces/p11.png',
+      corner_flag: 'art/sheets/soccer/pieces/p12.png',
+      crowd: 'art/sheets/soccer/pieces/p13.png',
+      banner: 'art/sheets/soccer/pieces/p14.png',
+      bunting: 'art/sheets/soccer/pieces/p15.png',
+      raccoon: 'art/sheets/soccer/pieces/p16.png',
+      penguin: 'art/sheets/soccer/pieces/p17.png',
+      chick: 'art/sheets/soccer/pieces/p18.png',
+      scoreboard: 'art/sheets/soccer/pieces/p19.png',
+      bush_a: 'art/sheets/soccer/pieces/p20.png',
+      megaphone: 'art/sheets/soccer/pieces/p21.png',
+      star_gold: 'art/sheets/soccer/pieces/p22.png',
+      star_blue: 'art/sheets/soccer/pieces/p23.png',
+      pitch: 'art/sheets/soccer/pieces/main.png'
+    },
+    // Placed stickers use the same cutouts (the piece has no cream halo, so the sheet and the play look match).
+    placed: {
+      bunny: 'art/sheets/soccer/pieces/p01.png',
+      bear: 'art/sheets/soccer/pieces/p02.png',
+      cat: 'art/sheets/soccer/pieces/p03.png',
+      panda: 'art/sheets/soccer/pieces/p04.png',
+      mouse: 'art/sheets/soccer/pieces/p05.png',
+      fox: 'art/sheets/soccer/pieces/p06.png',
+      ball_big: 'art/sheets/soccer/pieces/p07.png',
+      ball_small: 'art/sheets/soccer/pieces/p08.png',
+      trophy: 'art/sheets/soccer/pieces/p09.png',
+      medal: 'art/sheets/soccer/pieces/p10.png',
+      goal: 'art/sheets/soccer/pieces/p11.png',
+      corner_flag: 'art/sheets/soccer/pieces/p12.png',
+      crowd: 'art/sheets/soccer/pieces/p13.png',
+      banner: 'art/sheets/soccer/pieces/p14.png',
+      bunting: 'art/sheets/soccer/pieces/p15.png',
+      raccoon: 'art/sheets/soccer/pieces/p16.png',
+      penguin: 'art/sheets/soccer/pieces/p17.png',
+      chick: 'art/sheets/soccer/pieces/p18.png',
+      scoreboard: 'art/sheets/soccer/pieces/p19.png',
+      bush_a: 'art/sheets/soccer/pieces/p20.png',
+      megaphone: 'art/sheets/soccer/pieces/p21.png',
+      star_gold: 'art/sheets/soccer/pieces/p22.png',
+      star_blue: 'art/sheets/soccer/pieces/p23.png',
+      pitch: 'art/sheets/soccer/pieces/main.png'
+    }
+  },
+  main: {
+    id: 'pitch', label: 'Football pitch',
+    box: { x: 400, y: 20, w: 740, h: 975 }, svg: ''
+  },
+  stickers: [
+    { id: 'bunny', label: 'Bunny in blue kit', box: { x: 30, y: 27, w: 157, h: 239 }, svg: '' },
+    { id: 'bear', label: 'Bear in red kit', box: { x: 215, y: 25, w: 158, h: 230 }, svg: '' },
+    { id: 'cat', label: 'Cat in blue kit', box: { x: 25, y: 282, w: 144, h: 192 }, svg: '' },
+    { id: 'panda', label: 'Panda in red kit', box: { x: 211, y: 273, w: 161, h: 191 }, svg: '' },
+    { id: 'mouse', label: 'Mouse in blue kit', box: { x: 29, y: 487, w: 148, h: 171 }, svg: '' },
+    { id: 'fox', label: 'Fox in red kit', box: { x: 207, y: 476, w: 181, h: 185 }, svg: '' },
+    { id: 'ball_big', label: 'Football', box: { x: 27, y: 684, w: 108, h: 107 }, svg: '' },
+    { id: 'ball_small', label: 'Small football', box: { x: 152, y: 193, w: 68, h: 67 }, svg: '' },
+    { id: 'trophy', label: 'Gold trophy', box: { x: 163, y: 676, w: 121, h: 123 }, svg: '' },
+    { id: 'medal', label: 'Gold medal', box: { x: 309, y: 686, w: 77, h: 114 }, svg: '' },
+    { id: 'goal', label: 'Goal net', box: { x: 25, y: 823, w: 267, h: 160 }, svg: '' },
+    { id: 'corner_flag', label: 'Red flag', box: { x: 317, y: 824, w: 75, h: 166 }, svg: '' },
+    { id: 'crowd', label: 'Friends cheering', box: { x: 1160, y: 59, w: 361, h: 244 }, svg: '' },
+    { id: 'banner', label: 'Go Team banner', box: { x: 1172, y: 313, w: 331, h: 81 }, svg: '' },
+    { id: 'bunting', label: 'Bunting', box: { x: 1172, y: 395, w: 339, h: 86 }, svg: '' },
+    { id: 'raccoon', label: 'Raccoon with flag', box: { x: 1162, y: 493, w: 160, h: 156 }, svg: '' },
+    { id: 'penguin', label: 'Penguin in scarf', box: { x: 1305, y: 523, w: 104, h: 128 }, svg: '' },
+    { id: 'chick', label: 'Chick with flag', box: { x: 1417, y: 503, w: 103, h: 143 }, svg: '' },
+    { id: 'scoreboard', label: 'Scoreboard', box: { x: 1200, y: 669, w: 284, h: 163 }, svg: '' },
+    { id: 'bush_a', label: 'Green bush', box: { x: 1175, y: 838, w: 184, h: 78 }, svg: '' },
+    { id: 'megaphone', label: 'Megaphone', box: { x: 1370, y: 847, w: 106, h: 91 }, svg: '' },
+    { id: 'star_gold', label: 'Gold star', box: { x: 1385, y: 946, w: 48, h: 46 }, svg: '' },
+    { id: 'star_blue', label: 'Blue star', box: { x: 1458, y: 940, w: 49, h: 48 }, svg: '' }
+  ]
+}]);
