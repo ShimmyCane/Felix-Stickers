@@ -252,3 +252,15 @@ textarea {
 @media (orientation: portrait) {
   .btn.save { font-size: 17px; padding: 0 16px; }
 }
+
+/* Phones held upright: slim title and bottom bars, so the sheet gets the height (and then the full width). */
+@media (max-width: 520px) and (orientation: portrait) {
+  #top { min-height: 44px; padding: 4px 10px; gap: 8px; }
+  #title { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn.undo { min-height: 36px; min-width: 0; padding: 0 12px; font-size: 14px; box-shadow: 0 3px 0 var(--ink); }
+  #bottom { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  #bottom .btn { min-height: 40px; }
+  #bottom .btn.save { min-height: 44px; font-size: 15px; }
+  #bottom .pager .btn.small { width: 36px; height: 36px; min-width: 36px; min-height: 36px; font-size: 14px; }
+  .gear { bottom: calc(66px + env(safe-area-inset-bottom)); width: 52px; height: 52px; font-size: 22px; }
+}

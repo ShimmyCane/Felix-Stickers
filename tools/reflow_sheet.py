@@ -29,13 +29,13 @@ from sheetlib import REPO, sheet_js
 # canvas size in pixels (only the shape matters; the app scales the sheet to fit), and where the
 # gear-button corner starts as shares of the canvas
 PRESETS = {
-    'iphone-portrait': dict(size=(1000, 1700), gear=(0.80, 0.88)),   # about 390 x 664 pt
+    'iphone-portrait': dict(size=(1000, 1428), gear=(0.82, 0.90)),    # the play area left on a 390 x 664 pt phone (390 x 557)
     'ipad-portrait': dict(size=(1000, 1432), gear=(0.89, 0.92)),     # 834 x 1194 pt
     'ipad-landscape': dict(size=(1400, 980), gear=(0.92, 0.89)),     # 1194 x 834 pt
 }
 
 PAD = 14                 # px between stickers on the new canvas
-MIN_MAIN_H = 0.6         # the main picture keeps at least this share of the canvas height...
+MIN_MAIN_H = 0.5         # the main picture keeps at least this share of the canvas height...
 MAX_MAIN_H = 0.85        # ...and at most this, so stickers have room above and below
 MIN_SHORT_SIDE = 0.075   # smallest sticker side as a share of canvas width (a finger-sized target)
 
