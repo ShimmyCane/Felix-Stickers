@@ -30,7 +30,7 @@ Everything is in `tools/` (`python3 tools/intake.py --help`, `tools/README.md`).
 6. **Build.** `python3 tools/intake.py build <key> [--layouts]`, then look at `check/pieces.png` (cut-outs on
    blue-grey): missing bits, white fringes, a body gone transparent. `--layouts` also writes phone and iPad
    layouts (see below).
-7. **Check.** `NODE_PATH=$(npm root -g) node tools/smoke_test.js [--layouts]` must say `0 errors`. Warnings about
+7. **Check.** `NODE_PATH=$(npm root -g) node tools/smoke_test.js` must say `0 errors`. Warnings about
    overlapping boxes on a normal sheet are expected (bounding boxes of neighbouring pieces).
 8. **Ship.** Commit the input, art, `js/sheets/<key>.js` and `index.html` together. Branch `claude/...`, push,
    open a draft PR, subscribe to its activity. Don't merge unless the user says "merge". GitHub MCP tools can be
@@ -73,9 +73,14 @@ Everything is in `tools/` (`python3 tools/intake.py --help`, `tools/README.md`).
   phone's width and 40% of an iPad landscape's; past that the stickers fit at no usable size. For a bigger hero,
   ask ChatGPT for fewer stickers (12-16), or later split stickers over two pages. Tilting stickers like a real
   sheet would need slot rotation in `js/app.js`; not built.
-- **Reflowed layouts are not wired into the site yet.** `js/sheets/layouts/` files are generated but not in
-  `index.html`. Placed stickers are saved as percent of the page, so a layout switch mid-play would move them;
-  save them relative to the main picture before switching layouts live.
+- **Layouts are live.** `js/app.js` joins `js/sheets/layouts/<key>-<shape>.js` to its sheet and picks the
+  arrangement whose shape is closest to the play area, on load and when the screen turns. Placed stickers (and
+  undo, and saved creations, which carry a `layout` field) are carried over relative to the main picture, so a
+  creature stays on its picture. `reflow_sheet.py` writes a layout only if the main picture ends up *bigger*
+  than on the plain sheet on that screen; otherwise it skips (and removes) it. Result today: only the bedroom
+  has phone and iPad portrait layouts. Wide-main sheets (cherry blossom, soccer, city) and every iPad landscape
+  stay plain, because 23 stickers cap a re-laid main picture below the plain one. The smoke test's turn test
+  covers the switch.
 - **Aim for about 20-24 stickers**, three or more words in the name, labels in plain English.
 - **Test the real viewport.** Headless iPhone 14 is 390x664 (Safari chrome already removed); iPad (gen 7) is
   810x1080. A peel does nothing on `file://`; the smoke test serves the repo over HTTP itself.

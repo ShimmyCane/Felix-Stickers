@@ -70,3 +70,28 @@ window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{{
   ]
 }}]);
 """
+
+
+def wire_script(rel):
+    """Add (or re-version) <script src="rel"> in index.html, just before js/native.js. Layouts go in the same way."""
+    import datetime, re
+    index = REPO / 'index.html'
+    html = index.read_text()
+    stamp = datetime.datetime.now().strftime('%Y%m%d%H%M')
+    tag = f'<script src="{rel}?v='
+    if tag in html:
+        html = re.sub(re.escape(tag) + r'[^"]*"', f'{tag}{stamp}"', html)
+    else:
+        m = re.search(r'^(\s*)<script src="js/native\.js', html, re.M)
+        if not m:
+            raise SystemExit('index.html has no js/native.js script tag to insert before')
+        html = html[:m.start()] + f'{m.group(1)}{tag}{stamp}"></script>\n' + html[m.start():]
+    index.write_text(html)
+
+
+def unwire_script(rel):
+    """Remove the <script src="rel"> line from index.html, if there."""
+    import re
+    index = REPO / 'index.html'
+    html = re.sub(r'^[ \t]*<script src="' + re.escape(rel) + r'\?v=[^"]*"></script>\n', '', index.read_text(), flags=re.M)
+    index.write_text(html)

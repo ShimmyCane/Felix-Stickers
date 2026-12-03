@@ -283,7 +283,7 @@ def cmd_build(args):
         import reflow_sheet
         for preset in sorted(reflow_sheet.PRESETS):
             reflow_sheet.reflow(out, sheet['name'], preset)
-    print('next: node tools/smoke_test.js' + (' --layouts' if args.layouts else ''))
+    print('next: node tools/smoke_test.js')
 
 
 def wire_index(key):

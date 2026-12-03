@@ -7,8 +7,9 @@ file per shape:
 
   js/sheets/layouts/<key>-<preset>.js
 
-It does not touch index.html or the art, so nothing changes on the live site until a layout is wired in.
-The new sheet has no base picture; the page's plain sheet colour shows behind the pieces.
+It adds the file's <script> tag to index.html (it does not touch the art). js/app.js joins each layout to its base
+sheet (same key without the shape) and picks the one closest to the screen's shape, on load and on turning.
+The layout has no base picture; the page's plain sheet colour shows behind the pieces.
 
 Design (a sticker sheet is also a presentation, so the main picture comes first):
   The main picture is always centred on the page (the general practice for a sheet). Then:
@@ -30,7 +31,7 @@ import json
 import zlib
 from pathlib import Path
 
-from sheetlib import REPO, sheet_js
+from sheetlib import REPO, sheet_js, unwire_script, wire_script
 
 # canvas size in pixels (only the shape matters; the app scales the sheet to fit), the layout mode, the smallest
 # sticker scale to accept (canvas px per source px: the main picture grows until the stickers would drop below it),
@@ -174,6 +175,14 @@ def self_check(W, H, main, gear, rects):
                 raise SystemExit(f'self-check: {key} overlaps {other}')
 
 
+def plain_main_width(key, W, H, mb):
+    """Width the main picture has when the plain sheet (js/sheets/<key>.js) is fitted into this canvas."""
+    import re
+    f = REPO / 'js' / 'sheets' / f'{key}.js'
+    m = f.exists() and re.search(r'ref:\s*\{\s*w:\s*(\d+),\s*h:\s*(\d+)', f.read_text())
+    return mb['w'] * min(W / int(m[1]), H / int(m[2])) if m else None
+
+
 def reflow(key_dir, name, preset, mode=None):
     key_dir = Path(key_dir).resolve()
     data = json.loads((key_dir / 'pieces.json').read_text())
@@ -197,11 +206,22 @@ def reflow(key_dir, name, preset, mode=None):
             chosen = (k, main, placed)
             break
     if chosen is None and fallback is None:
-        raise SystemExit(f'{key}: no layout fits {preset}; try fewer stickers')
+        print(f'{key} {preset}: no layout fits; skipped (the plain sheet is used on that screen)')
+        return
     if chosen is None:
         print(f'{key} {preset}: stickers cannot reach scale {cfg["min_k"]}; using the best that fits')
     k, main, placed = chosen or fallback
     fw = main[2] / W
+
+    # Only worth having if the main picture ends up bigger than on the plain sheet shown on this screen.
+    plain = plain_main_width(key, W, H, mb)
+    if plain and main[2] <= plain:
+        print(f'{key} {preset}: main would be {main[2]} px against {plain:.0f} px on the plain sheet; skipped')
+        stale = REPO / 'js' / 'sheets' / 'layouts' / f'{key}-{preset}.js'
+        if stale.exists():
+            stale.unlink()
+        unwire_script(f'js/sheets/layouts/{key}-{preset}.js')
+        return
 
     sizes = {i[0]: (i[1], i[2]) for i in make_items(boxes, k, W)}
     stickers = [dict(id=b['id'], label=b['label'],
@@ -224,6 +244,7 @@ def reflow(key_dir, name, preset, mode=None):
     out = REPO / 'js' / 'sheets' / 'layouts'
     out.mkdir(parents=True, exist_ok=True)
     (out / f'{key}-{preset}.js').write_text(js)
+    wire_script(f'js/sheets/layouts/{key}-{preset}.js')
     print(f'{key} {preset} ({mode}): sticker scale {k:.3f}, main {fw:.0%} of width, {len(boxes)} stickers, '
           f'wrote js/sheets/layouts/{key}-{preset}.js')
 
