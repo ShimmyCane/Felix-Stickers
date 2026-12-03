@@ -1,0 +1,202 @@
+{
+  "name": "Soccer Team Day",
+  "rights": "Public picture, confirmed free to publish by the project owner (2026-11-29).",
+  "id": "soccer-team-day-01",
+  "key": "soccer",
+  "main": {
+    "id": "pitch",
+    "label": "Football pitch",
+    "box": {
+      "x": 400,
+      "y": 20,
+      "w": 740,
+      "h": 975
+    }
+  },
+  "pieces": [
+    {
+      "id": "bunny",
+      "label": "Bunny in blue kit",
+      "seed": [
+        100,
+        130
+      ]
+    },
+    {
+      "id": "bear",
+      "label": "Bear in red kit",
+      "seed": [
+        290,
+        130
+      ]
+    },
+    {
+      "id": "cat",
+      "label": "Cat in blue kit",
+      "seed": [
+        100,
+        370
+      ]
+    },
+    {
+      "id": "panda",
+      "label": "Panda in red kit",
+      "seed": [
+        290,
+        370
+      ]
+    },
+    {
+      "id": "mouse",
+      "label": "Mouse in blue kit",
+      "seed": [
+        100,
+        570
+      ]
+    },
+    {
+      "id": "fox",
+      "label": "Fox in red kit",
+      "seed": [
+        300,
+        560
+      ]
+    },
+    {
+      "id": "ball_big",
+      "label": "Football",
+      "seed": [
+        80,
+        700
+      ]
+    },
+    {
+      "id": "ball_small",
+      "label": "Small football",
+      "seed": [
+        185,
+        225
+      ]
+    },
+    {
+      "id": "trophy",
+      "label": "Gold trophy",
+      "seed": [
+        225,
+        735
+      ]
+    },
+    {
+      "id": "medal",
+      "label": "Gold medal",
+      "seed": [
+        345,
+        735
+      ]
+    },
+    {
+      "id": "goal",
+      "label": "Goal net",
+      "seed": [
+        150,
+        900
+      ]
+    },
+    {
+      "id": "corner_flag",
+      "label": "Red flag",
+      "seed": [
+        333,
+        930
+      ]
+    },
+    {
+      "id": "crowd",
+      "label": "Friends cheering",
+      "seed": [
+        1260,
+        150
+      ]
+    },
+    {
+      "id": "banner",
+      "label": "Go Team banner",
+      "seed": [
+        1340,
+        350
+      ]
+    },
+    {
+      "id": "bunting",
+      "label": "Bunting",
+      "seed": [
+        1340,
+        430
+      ]
+    },
+    {
+      "id": "raccoon",
+      "label": "Raccoon with flag",
+      "seed": [
+        1220,
+        570
+      ]
+    },
+    {
+      "id": "penguin",
+      "label": "Penguin in scarf",
+      "seed": [
+        1355,
+        575
+      ]
+    },
+    {
+      "id": "chick",
+      "label": "Chick with flag",
+      "seed": [
+        1460,
+        570
+      ]
+    },
+    {
+      "id": "scoreboard",
+      "label": "Scoreboard",
+      "seed": [
+        1340,
+        740
+      ]
+    },
+    {
+      "id": "bush_a",
+      "label": "Green bush",
+      "seed": [
+        1270,
+        880
+      ]
+    },
+    {
+      "id": "megaphone",
+      "label": "Megaphone",
+      "seed": [
+        1420,
+        880
+      ]
+    },
+    {
+      "id": "star_gold",
+      "label": "Gold star",
+      "seed": [
+        1410,
+        960
+      ]
+    },
+    {
+      "id": "star_blue",
+      "label": "Blue star",
+      "seed": [
+        1480,
+        960
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Felix Stickers — core prompt for ChatGPT (Test#)
 
+> Older prompt for the hand-drawn SVG sheets. For picture sheets (the current way, cut up by `tools/intake.py`) use `planning/chatgpt_sheet_prompt.md`.
+
 Paste everything in the block below into ChatGPT. Replace `{{N}}` with the test number (1, 2, 3…) and `{{IDEA}}` with your idea. Paste the JSON from its answer back to Claude to build that sheet in the app.
 
 ```

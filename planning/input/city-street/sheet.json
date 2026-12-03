@@ -1,0 +1,210 @@
+{
+  "name": "City Street at Dusk",
+  "rights": "Public picture, confirmed free to publish by the project owner (2026-11-29).",
+  "id": "city-street-dusk-01",
+  "key": "city-street",
+  "main": {
+    "id": "street",
+    "label": "City street at dusk",
+    "box": {
+      "x": 398,
+      "y": 25,
+      "w": 742,
+      "h": 975
+    }
+  },
+  "pieces": [
+    {
+      "id": "car_red",
+      "label": "Red car",
+      "seed": [
+        105,
+        80
+      ]
+    },
+    {
+      "id": "taxi",
+      "label": "Yellow taxi",
+      "seed": [
+        285,
+        80
+      ]
+    },
+    {
+      "id": "car_blue",
+      "label": "Blue car",
+      "seed": [
+        105,
+        220
+      ]
+    },
+    {
+      "id": "car_green",
+      "label": "Green car",
+      "seed": [
+        290,
+        225
+      ]
+    },
+    {
+      "id": "bus",
+      "label": "Blue bus",
+      "seed": [
+        190,
+        365
+      ]
+    },
+    {
+      "id": "fire_truck",
+      "label": "Fire engine",
+      "seed": [
+        190,
+        520
+      ]
+    },
+    {
+      "id": "police_car",
+      "label": "Police car",
+      "seed": [
+        185,
+        680
+      ]
+    },
+    {
+      "id": "ambulance",
+      "label": "Ambulance",
+      "seed": [
+        190,
+        800
+      ]
+    },
+    {
+      "id": "yellow_truck",
+      "label": "Yellow lorry",
+      "seed": [
+        160,
+        930
+      ]
+    },
+    {
+      "id": "traffic_light",
+      "label": "Traffic light",
+      "seed": [
+        1215,
+        130
+      ]
+    },
+    {
+      "id": "stop_sign",
+      "label": "Stop sign",
+      "seed": [
+        1340,
+        80
+      ]
+    },
+    {
+      "id": "turn_sign",
+      "label": "Turn ahead sign",
+      "seed": [
+        1465,
+        70
+      ]
+    },
+    {
+      "id": "up_sign",
+      "label": "Straight ahead sign",
+      "seed": [
+        1465,
+        175
+      ]
+    },
+    {
+      "id": "lamppost",
+      "label": "Glowing lamppost",
+      "seed": [
+        1340,
+        250
+      ]
+    },
+    {
+      "id": "hydrant",
+      "label": "Red fire hydrant",
+      "seed": [
+        1445,
+        300
+      ]
+    },
+    {
+      "id": "tree_a",
+      "label": "Green tree",
+      "seed": [
+        1225,
+        350
+      ]
+    },
+    {
+      "id": "cone",
+      "label": "Traffic cone",
+      "seed": [
+        1320,
+        450
+      ]
+    },
+    {
+      "id": "tree_b",
+      "label": "Tall tree",
+      "seed": [
+        1445,
+        470
+      ]
+    },
+    {
+      "id": "lanterns",
+      "label": "Lantern string",
+      "seed": [
+        1340,
+        540
+      ]
+    },
+    {
+      "id": "cafe",
+      "label": "Coffee shop",
+      "seed": [
+        1260,
+        700
+      ]
+    },
+    {
+      "id": "shop",
+      "label": "Blue-roof shop",
+      "seed": [
+        1440,
+        720
+      ]
+    },
+    {
+      "id": "bench",
+      "label": "Park bench",
+      "seed": [
+        1250,
+        870
+      ]
+    },
+    {
+      "id": "planter",
+      "label": "Flower planter",
+      "seed": [
+        1255,
+        940
+      ]
+    },
+    {
+      "id": "billboard",
+      "label": "Pikachu billboard",
+      "seed": [
+        1435,
+        920
+      ]
+    }
+  ]
+}

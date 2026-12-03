@@ -1,12 +1,12 @@
-/* Sheet: Cherry Blossom Garden. Public picture, confirmed free to publish by the project owner (this session).
-   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by a flood fill of its cream
-   background. Cut-out files live in this folder (pieces/). */
+/* Sheet: Cherry Blossom Garden. Public picture, confirmed free to publish by the project owner (2026-11-29).
+   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by tools/intake.py
+   (flood fill of the cream background). Cut-out files live in art/sheets/cherry-blossom/pieces/. */
 window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
   ref: { w: 1536, h: 1024 },
   id: 'cherry-blossom-garden-01',
   key: 'cherry-blossom',
   name: 'Cherry Blossom Garden',
-  mainFirst: true,   // the room or garden is drawn under the features, so a feature on its edge is still tappable
+  mainFirst: true,   // the main picture is drawn under the features, so a feature on its edge is still tappable
   native: {
     base: 'art/sheets/cherry-blossom/base.png',
     art: {
@@ -35,7 +35,7 @@ window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
       blossom_right: 'art/sheets/cherry-blossom/pieces/p23.png',
       garden: 'art/sheets/cherry-blossom/pieces/main.png'
     },
-    // Placed stickers use the same cutouts (the piece has no cream halo, so the sheet and the play look match).
+    // Placed stickers use the same cutouts as the sheet.
     placed: {
       tree_big: 'art/sheets/cherry-blossom/pieces/p01.png',
       tree_small: 'art/sheets/cherry-blossom/pieces/p02.png',

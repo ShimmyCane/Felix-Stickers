@@ -1,0 +1,202 @@
+{
+  "name": "Cherry Blossom Garden",
+  "rights": "Public picture, confirmed free to publish by the project owner (2026-11-29).",
+  "id": "cherry-blossom-garden-01",
+  "key": "cherry-blossom",
+  "main": {
+    "id": "garden",
+    "label": "Spring garden sky",
+    "box": {
+      "x": 362,
+      "y": 20,
+      "w": 810,
+      "h": 975
+    }
+  },
+  "pieces": [
+    {
+      "id": "tree_big",
+      "label": "Big cherry tree",
+      "seed": [
+        180,
+        180
+      ]
+    },
+    {
+      "id": "tree_small",
+      "label": "Small cherry tree",
+      "seed": [
+        150,
+        475
+      ]
+    },
+    {
+      "id": "blossom_big",
+      "label": "Big blossom",
+      "seed": [
+        292,
+        293
+      ]
+    },
+    {
+      "id": "blossom_mid",
+      "label": "Blossom sprig",
+      "seed": [
+        320,
+        385
+      ]
+    },
+    {
+      "id": "blossom_low",
+      "label": "Pink blossoms",
+      "seed": [
+        215,
+        575
+      ]
+    },
+    {
+      "id": "rocks",
+      "label": "Grey rocks",
+      "seed": [
+        140,
+        665
+      ]
+    },
+    {
+      "id": "rock_small",
+      "label": "Small rock",
+      "seed": [
+        295,
+        737
+      ]
+    },
+    {
+      "id": "bush_a",
+      "label": "Green bush",
+      "seed": [
+        125,
+        770
+      ]
+    },
+    {
+      "id": "bush_b",
+      "label": "Bright bush",
+      "seed": [
+        275,
+        820
+      ]
+    },
+    {
+      "id": "bush_c",
+      "label": "Lime bush",
+      "seed": [
+        100,
+        865
+      ]
+    },
+    {
+      "id": "bush_d",
+      "label": "Small bush",
+      "seed": [
+        290,
+        915
+      ]
+    },
+    {
+      "id": "grass_flowers",
+      "label": "Grass with daisies",
+      "seed": [
+        170,
+        960
+      ]
+    },
+    {
+      "id": "sun",
+      "label": "Yellow sun",
+      "seed": [
+        1277,
+        96
+      ]
+    },
+    {
+      "id": "cloud_cream",
+      "label": "Cream cloud",
+      "seed": [
+        1446,
+        53
+      ]
+    },
+    {
+      "id": "cloud_lilac",
+      "label": "Lilac cloud",
+      "seed": [
+        1444,
+        140
+      ]
+    },
+    {
+      "id": "cloud_grey",
+      "label": "Grey cloud",
+      "seed": [
+        1432,
+        230
+      ]
+    },
+    {
+      "id": "fuji",
+      "label": "Snowy mountain",
+      "seed": [
+        1353,
+        333
+      ]
+    },
+    {
+      "id": "hills",
+      "label": "Green hills",
+      "seed": [
+        1352,
+        449
+      ]
+    },
+    {
+      "id": "river",
+      "label": "Blue river",
+      "seed": [
+        1356,
+        572
+      ]
+    },
+    {
+      "id": "bridge",
+      "label": "Red bridge",
+      "seed": [
+        1310,
+        722
+      ]
+    },
+    {
+      "id": "lantern",
+      "label": "Stone lantern",
+      "seed": [
+        1468,
+        800
+      ]
+    },
+    {
+      "id": "flower_bush",
+      "label": "Flowering bush",
+      "seed": [
+        1300,
+        900
+      ]
+    },
+    {
+      "id": "blossom_right",
+      "label": "Pink blossom",
+      "seed": [
+        1483,
+        668
+      ]
+    }
+  ]
+}

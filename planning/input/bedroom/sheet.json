@@ -1,0 +1,202 @@
+{
+  "name": "Pink Princess Bedroom",
+  "rights": "Public picture, confirmed free to publish by the project owner (2026-11-29).",
+  "id": "bedroom-princess-room-01",
+  "key": "bedroom",
+  "main": {
+    "id": "room",
+    "label": "Pink bedroom",
+    "box": {
+      "x": 345,
+      "y": 22,
+      "w": 825,
+      "h": 970
+    }
+  },
+  "pieces": [
+    {
+      "id": "bed",
+      "label": "Pink bed with purple blanket",
+      "seed": [
+        183,
+        140
+      ]
+    },
+    {
+      "id": "teddy",
+      "label": "Teddy bear with bow",
+      "seed": [
+        91,
+        345
+      ]
+    },
+    {
+      "id": "unicorn",
+      "label": "Sleeping unicorn",
+      "seed": [
+        258,
+        343
+      ]
+    },
+    {
+      "id": "bookshelf",
+      "label": "Bookshelf with star",
+      "seed": [
+        114,
+        517
+      ]
+    },
+    {
+      "id": "nightstand",
+      "label": "Lamp on nightstand",
+      "seed": [
+        280,
+        570
+      ]
+    },
+    {
+      "id": "pouf",
+      "label": "Purple flower pouf",
+      "seed": [
+        114,
+        700
+      ]
+    },
+    {
+      "id": "heart_cushion",
+      "label": "Pink heart cushion",
+      "seed": [
+        272,
+        760
+      ]
+    },
+    {
+      "id": "plant",
+      "label": "Potted plant",
+      "seed": [
+        99,
+        828
+      ]
+    },
+    {
+      "id": "flower_rug",
+      "label": "Pink flower rug",
+      "seed": [
+        123,
+        945
+      ]
+    },
+    {
+      "id": "star",
+      "label": "Yellow star",
+      "seed": [
+        283,
+        900
+      ]
+    },
+    {
+      "id": "frame_flower",
+      "label": "Flower picture",
+      "seed": [
+        1251,
+        83
+      ]
+    },
+    {
+      "id": "frame_rainbow",
+      "label": "Rainbow picture",
+      "seed": [
+        1374,
+        84
+      ]
+    },
+    {
+      "id": "frame_heart",
+      "label": "Heart picture",
+      "seed": [
+        1481,
+        67
+      ]
+    },
+    {
+      "id": "bunting",
+      "label": "Bunting",
+      "seed": [
+        1361,
+        181
+      ]
+    },
+    {
+      "id": "curtains",
+      "label": "Purple curtains",
+      "seed": [
+        1300,
+        376
+      ]
+    },
+    {
+      "id": "hanging_plant",
+      "label": "Hanging plant",
+      "seed": [
+        1471,
+        297
+      ]
+    },
+    {
+      "id": "mirror",
+      "label": "Standing mirror",
+      "seed": [
+        1465,
+        498
+      ]
+    },
+    {
+      "id": "dress",
+      "label": "Pink dress",
+      "seed": [
+        1253,
+        608
+      ]
+    },
+    {
+      "id": "bow",
+      "label": "Blue bow",
+      "seed": [
+        1349,
+        568
+      ]
+    },
+    {
+      "id": "backpack",
+      "label": "Pink backpack",
+      "seed": [
+        1424,
+        684
+      ]
+    },
+    {
+      "id": "stool",
+      "label": "Pink stool",
+      "seed": [
+        1269,
+        775
+      ]
+    },
+    {
+      "id": "dresser",
+      "label": "Cream dresser",
+      "seed": [
+        1435,
+        868
+      ]
+    },
+    {
+      "id": "basket",
+      "label": "Basket with bunny",
+      "seed": [
+        1271,
+        915
+      ]
+    }
+  ]
+}
