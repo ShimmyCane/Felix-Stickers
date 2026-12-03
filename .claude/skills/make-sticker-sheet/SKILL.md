@@ -62,6 +62,15 @@ Everything is in `tools/` (`python3 tools/intake.py --help`, `tools/README.md`).
   made stickers *smaller* than the plain landscape sheet; `MIN_MAIN_H = 0.5` made them ~24% bigger on a phone
   (the main scene still larger than on landscape). A finger target is ~44 px; 24 stickers can't all reach it,
   so small stickers get a 7.5%-of-width minimum, and a larger minimum leaves no layout that fits.
+- **A layout is a presentation, not a packing puzzle** (the user's design call). The main picture comes first and
+  as big as it can be: on portrait screens NO side columns (stickers in rows above and below, staggered a little
+  so it is not a spreadsheet); on wide screens the main picture sits on one side and the stickers fill the other.
+  Leave generous gaps, as on a printed sheet you would peel (`PAD = 28` px on a 1000 px canvas, double the first
+  attempt). A maximal-sticker-size objective gave a tidy grid that "fills the page but is not playful".
+- **Sticker count caps the main picture.** With 23 stickers and those gaps the main picture tops out near 70% of a
+  phone's width and 40% of an iPad landscape's; past that the stickers fit at no usable size. For a bigger hero,
+  ask ChatGPT for fewer stickers (12-16), or later split stickers over two pages. Tilting stickers like a real
+  sheet would need slot rotation in `js/app.js`; not built.
 - **Reflowed layouts are not wired into the site yet.** `js/sheets/layouts/` files are generated but not in
   `index.html`. Placed stickers are saved as percent of the page, so a layout switch mid-play would move them;
   save them relative to the main picture before switching layouts live.

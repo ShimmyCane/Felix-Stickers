@@ -10,34 +10,41 @@ file per shape:
 It does not touch index.html or the art, so nothing changes on the live site until a layout is wired in.
 The new sheet has no base picture; the page's plain sheet colour shows behind the pieces.
 
-Method: for each candidate size of the main picture (centred), the stickers are dealt into the strips
-left around it (top, bottom, left, right), balanced by area, and packed in centred rows. The largest
-sticker scale that fits wins. The lower-right corner stays clear for the gear button, and small
-stickers are enlarged to a minimum touch size. The result is self-checked (on the page, no overlaps,
-off the main picture, off the gear corner) before anything is written.
+Design (a sticker sheet is also a presentation, so the main picture comes first):
+  rows  portrait screens: the main picture is as big as it can be, with NO side columns; the stickers sit in
+        rows above and below it.
+  side  wide screens: the main picture sits on one side and the stickers fill the whole other side.
+The biggest main picture wins, as long as the stickers stay at least the preset's minimum scale. Gaps between
+stickers, and around the main picture, are generous (PAD), as on a printed sheet you would peel. Rows are
+staggered a little so they do not look like a spreadsheet. The lower-right corner stays clear for the gear
+button, small stickers are enlarged to a minimum touch size, and the result is self-checked (on the page, no
+overlaps, off the main picture, off the gear corner) before anything is written.
 
 Usage:
   python3 tools/reflow_sheet.py art/sheets/bedroom --name "Pink Princess Bedroom" --preset iphone-portrait
-  python3 tools/reflow_sheet.py art/sheets/bedroom --name "Pink Princess Bedroom" --all
+  python3 tools/reflow_sheet.py art/sheets/bedroom --name "Pink Princess Bedroom" --all [--mode rows|side]
 """
 import argparse
 import json
+import zlib
 from pathlib import Path
 
 from sheetlib import REPO, sheet_js
 
-# canvas size in pixels (only the shape matters; the app scales the sheet to fit), and where the
-# gear-button corner starts as shares of the canvas
+# canvas size in pixels (only the shape matters; the app scales the sheet to fit), the layout mode, the smallest
+# sticker scale to accept (canvas px per source px: the main picture grows until the stickers would drop below it),
+# and where the gear-button corner starts as shares of the canvas
 PRESETS = {
-    'iphone-portrait': dict(size=(1000, 1428), gear=(0.82, 0.90)),    # the play area left on a 390 x 664 pt phone (390 x 557)
-    'ipad-portrait': dict(size=(1000, 1432), gear=(0.89, 0.92)),     # 834 x 1194 pt
-    'ipad-landscape': dict(size=(1400, 980), gear=(0.92, 0.89)),     # 1194 x 834 pt
+    'iphone-portrait': dict(size=(1000, 1428), mode='rows', min_k=0.60, gear=(0.82, 0.90)),   # play area of a 390 x 664 pt phone
+    'ipad-portrait': dict(size=(1000, 1432), mode='rows', min_k=0.70, gear=(0.89, 0.92)),     # 834 x 1194 pt
+    'ipad-landscape': dict(size=(1400, 980), mode='side', min_k=0.60, gear=(0.92, 0.89)),     # 1194 x 834 pt
 }
 
-PAD = 14                 # px between stickers on the new canvas
-MIN_MAIN_H = 0.5         # the main picture keeps at least this share of the canvas height...
-MAX_MAIN_H = 0.85        # ...and at most this, so stickers have room above and below
+PAD = 28                 # px between stickers, and around the main picture and the page edge (twice the first version)
+STAGGER = 0.35           # rows are nudged up or down by up to this share of PAD (kept small so boxes never touch)
+MAX_MAIN_H = 0.92        # the main picture is at most this share of the canvas height
 MIN_SHORT_SIDE = 0.075   # smallest sticker side as a share of canvas width (a finger-sized target)
+SHIFTS = (0.0, -0.05, 0.05, -0.1, 0.1)   # rows mode: try the main picture a little above or below the middle
 
 
 def make_items(boxes, k, W):
@@ -49,28 +56,40 @@ def make_items(boxes, k, W):
     return items
 
 
-def layout_regions(W, H, aspect, fw, gear):
-    """The main picture (centred, width share fw) and the free strips around it, or None if it does not fit."""
-    mw = W * fw
-    mh = mw / aspect
-    if not MIN_MAIN_H * H <= mh <= MAX_MAIN_H * H:
-        return None
-    mx, my = round((W - mw) / 2), round((H - mh) / 2)
-    main = (mx, my, round(mw), round(mh))
+def clip_corner(region, gx, gy):
+    """Split a strip so it avoids the gear corner (the area right of gx and below gy)."""
+    x, y, w, h = region
+    if x + w <= gx or y + h <= gy:
+        return [region]
+    parts = []
+    if gy - PAD - y > 0:
+        parts.append((x, y, w, gy - PAD - y))                       # above the corner, full width
+    left_w, top = gx - PAD - x, max(y, gy)
+    if left_w > 0 and y + h - top > 0:
+        parts.append((x, top, left_w, y + h - top))                  # beside it, left of the corner
+    return parts
+
+
+def candidates(W, H, aspect, mode, gear):
+    """(main rectangle, free strips) from the biggest main picture down."""
     gx, gy = gear[0] * W, gear[1] * H
-    strips = [(0, 0, W, my), (0, my + main[3], W, H - my - main[3]),   # top, bottom
-              (0, my, mx, main[3]), (mx + main[2], my, W - mx - main[2], main[3])]   # left, right
-    regions = []
-    for x, y, w, h in strips:
-        x, y, w, h = x + PAD, y + PAD, w - 2 * PAD, h - 2 * PAD
-        if x < W and y < H and x + w > gx and y + h > gy:      # overlaps the gear corner
-            if y < gy:
-                h = gy - y - PAD                              # keep above it
-            elif x < gx:
-                w = gx - x - PAD                              # keep left of it
-        if w > 0 and h > 0:
-            regions.append((x, y, w, h))
-    return main, regions
+    for fw in (i / 100 for i in range(96, 29, -1)):
+        mw = W * fw
+        mh = mw / aspect
+        if mh > H * MAX_MAIN_H or mh > H - 2 * PAD:
+            continue
+        if mode == 'rows':
+            for shift in SHIFTS:
+                mx, my = round((W - mw) / 2), round((H - mh) / 2 + shift * H)
+                main = (mx, my, round(mw), round(mh))
+                strips = [(PAD, PAD, W - 2 * PAD, my - 2 * PAD),
+                          (PAD, my + main[3] + PAD, W - 2 * PAD, H - my - main[3] - 2 * PAD)]
+                yield main, [r for p in strips if p[2] > 0 and p[3] > 0 for r in clip_corner(p, gx, gy)]
+        else:   # side: the main picture on the left, every sticker on the right
+            main = (PAD, round((H - mh) / 2), round(mw), round(mh))
+            strip = (PAD + main[2] + PAD, PAD, W - main[2] - 3 * PAD, H - 2 * PAD)
+            if strip[2] > 0:
+                yield main, clip_corner(strip, gx, gy)
 
 
 def pack_region(items, region):
@@ -92,7 +111,8 @@ def pack_region(items, region):
     for r, row_h in zip(rows, heights):
         x = rx + (rw - (sum(i[1] for i in r) + PAD * (len(r) - 1))) / 2
         for key, w, h in r:
-            placed[key] = (x, y + (row_h - h) / 2)
+            nudge = (zlib.crc32(key.encode()) % 3 - 1) * PAD * STAGGER   # -, 0 or +, the same every run
+            placed[key] = (x, y + (row_h - h) / 2 + nudge)
             x += w + PAD
         y += row_h + PAD
     return placed
@@ -151,7 +171,7 @@ def self_check(W, H, main, gear, rects):
                 raise SystemExit(f'self-check: {key} overlaps {other}')
 
 
-def reflow(key_dir, name, preset):
+def reflow(key_dir, name, preset, mode=None):
     key_dir = Path(key_dir).resolve()
     data = json.loads((key_dir / 'pieces.json').read_text())
     key = key_dir.name
@@ -161,17 +181,24 @@ def reflow(key_dir, name, preset):
     aspect = mb['w'] / mb['h']
     boxes = [dict(id=p['id'], label=p['label'], file=p['file'], w=p['box']['w'], h=p['box']['h']) for p in data['pieces']]
 
-    best = None
-    for fw in (i / 100 for i in range(30, 96)):
-        layout = layout_regions(W, H, aspect, fw, gear)
-        if layout is None:
+    cfg = PRESETS[preset]
+    mode = mode or cfg['mode']
+    chosen = fallback = None
+    for main, regions in candidates(W, H, aspect, mode, gear):
+        k, placed = largest_scale(W, regions, boxes)
+        if k is None:
             continue
-        k, placed = largest_scale(W, layout[1], boxes)
-        if k is not None and (best is None or k > best[0]):
-            best = (k, fw, layout[0], placed)
-    if best is None:
+        if fallback is None or k > fallback[0]:
+            fallback = (k, main, placed)
+        if k >= cfg['min_k']:
+            chosen = (k, main, placed)
+            break
+    if chosen is None and fallback is None:
         raise SystemExit(f'{key}: no layout fits {preset}; try fewer stickers')
-    k, fw, main, placed = best
+    if chosen is None:
+        print(f'{key} {preset}: stickers cannot reach scale {cfg["min_k"]}; using the best that fits')
+    k, main, placed = chosen or fallback
+    fw = main[2] / W
 
     sizes = {i[0]: (i[1], i[2]) for i in make_items(boxes, k, W)}
     stickers = [dict(id=b['id'], label=b['label'],
@@ -194,7 +221,7 @@ def reflow(key_dir, name, preset):
     out = REPO / 'js' / 'sheets' / 'layouts'
     out.mkdir(parents=True, exist_ok=True)
     (out / f'{key}-{preset}.js').write_text(js)
-    print(f'{key} {preset}: sticker scale {k:.3f}, main {fw:.0%} of width, {len(boxes)} stickers, '
+    print(f'{key} {preset} ({mode}): sticker scale {k:.3f}, main {fw:.0%} of width, {len(boxes)} stickers, '
           f'wrote js/sheets/layouts/{key}-{preset}.js')
 
 
@@ -202,12 +229,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('key_dir', help='art/sheets/<key> folder with pieces.json')
     ap.add_argument('--name', required=True, help='sheet name, 3 or more words')
+    ap.add_argument('--mode', choices=('rows', 'side'), help='override the preset layout mode')
     group = ap.add_mutually_exclusive_group(required=True)
     group.add_argument('--preset', choices=sorted(PRESETS), help='one screen shape')
     group.add_argument('--all', action='store_true', help='every preset')
     args = ap.parse_args()
     for preset in (sorted(PRESETS) if args.all else [args.preset]):
-        reflow(args.key_dir, args.name, preset)
+        reflow(args.key_dir, args.name, preset, args.mode)
 
 
 if __name__ == '__main__':

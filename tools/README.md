@@ -6,7 +6,7 @@ One picture in, one playable sticker sheet out. Needs `pip install -r tools/requ
 | Tool | What it does |
 |---|---|
 | `intake.py new / detect / build / list` | Saves an input in `planning/input/<key>/`, finds the pieces, cuts them, writes `art/sheets/<key>/`, `js/sheets/<key>.js` and the `index.html` tag. Full usage: `python3 tools/intake.py --help`. |
-| `reflow_sheet.py` | Re-lays a built sheet for iPhone portrait, iPad portrait or iPad landscape (`js/sheets/layouts/`). Not wired into `index.html` yet. Also run by `intake.py build --layouts`. |
+| `reflow_sheet.py` | Re-lays a built sheet for iPhone portrait, iPad portrait or iPad landscape (`js/sheets/layouts/`): main picture first and big, stickers in staggered rows above and below (portrait) or beside it (landscape), generous gaps. `--mode rows|side` overrides. Not wired into `index.html` yet. Also run by `intake.py build --layouts`. |
 | `smoke_test.js` | Headless iPhone and iPad run over every sheet: page errors, missing files, frame shape, stickers off the page, overlaps, the gear corner. `NODE_PATH=$(npm root -g) node tools/smoke_test.js [--layouts] [--shots DIR]` |
 | `sheetlib.py` | Shared helpers (sheet file writer, safe quoting, ids). |
 
