@@ -62,9 +62,11 @@ Everything is in `tools/` (`python3 tools/intake.py --help`, `tools/README.md`).
   made stickers *smaller* than the plain landscape sheet; `MIN_MAIN_H = 0.5` made them ~24% bigger on a phone
   (the main scene still larger than on landscape). A finger target is ~44 px; 24 stickers can't all reach it,
   so small stickers get a 7.5%-of-width minimum, and a larger minimum leaves no layout that fits.
-- **A layout is a presentation, not a packing puzzle** (the user's design call). The main picture comes first and
-  as big as it can be: on portrait screens NO side columns (stickers in rows above and below, staggered a little
-  so it is not a spreadsheet); on wide screens the main picture sits on one side and the stickers fill the other.
+- **A layout is a presentation, not a packing puzzle** (the user's design call). The main picture comes first, as
+  big as it can be, and is always centred on the page ("general practice"): on portrait screens NO side columns
+  (stickers in rows above and below, staggered a little so it is not a spreadsheet); on wide screens, columns left
+  and right. Letting it sit off-centre fit more stickers but looked wrong. `--mode side` (hero on one side) is for
+  a very tall main picture only.
   Leave generous gaps, as on a printed sheet you would peel (`PAD = 28` px on a 1000 px canvas, double the first
   attempt). A maximal-sticker-size objective gave a tidy grid that "fills the page but is not playful".
 - **Sticker count caps the main picture.** With 23 stickers and those gaps the main picture tops out near 70% of a

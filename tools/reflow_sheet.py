@@ -11,9 +11,10 @@ It does not touch index.html or the art, so nothing changes on the live site unt
 The new sheet has no base picture; the page's plain sheet colour shows behind the pieces.
 
 Design (a sticker sheet is also a presentation, so the main picture comes first):
-  rows  portrait screens: the main picture is as big as it can be, with NO side columns; the stickers sit in
-        rows above and below it.
-  side  wide screens: the main picture sits on one side and the stickers fill the whole other side.
+  The main picture is always centred on the page (the general practice for a sheet). Then:
+  rows  portrait screens: NO side columns; the stickers sit in rows above and below it, so it can be bigger.
+  cols  wide screens: the stickers sit in columns left and right of it.
+  side  (optional, --mode side) a tall picture on one side, every sticker on the other.
 The biggest main picture wins, as long as the stickers stay at least the preset's minimum scale. Gaps between
 stickers, and around the main picture, are generous (PAD), as on a printed sheet you would peel. Rows are
 staggered a little so they do not look like a spreadsheet. The lower-right corner stays clear for the gear
@@ -22,7 +23,7 @@ overlaps, off the main picture, off the gear corner) before anything is written.
 
 Usage:
   python3 tools/reflow_sheet.py art/sheets/bedroom --name "Pink Princess Bedroom" --preset iphone-portrait
-  python3 tools/reflow_sheet.py art/sheets/bedroom --name "Pink Princess Bedroom" --all [--mode rows|side]
+  python3 tools/reflow_sheet.py art/sheets/bedroom --name "Pink Princess Bedroom" --all [--mode rows|cols|side]
 """
 import argparse
 import json
@@ -36,15 +37,14 @@ from sheetlib import REPO, sheet_js
 # and where the gear-button corner starts as shares of the canvas
 PRESETS = {
     'iphone-portrait': dict(size=(1000, 1428), mode='rows', min_k=0.60, gear=(0.82, 0.90)),   # play area of a 390 x 664 pt phone
-    'ipad-portrait': dict(size=(1000, 1432), mode='rows', min_k=0.70, gear=(0.89, 0.92)),     # 834 x 1194 pt
-    'ipad-landscape': dict(size=(1400, 980), mode='side', min_k=0.60, gear=(0.92, 0.89)),     # 1194 x 834 pt
+    'ipad-portrait': dict(size=(1000, 1432), mode='rows', min_k=0.60, gear=(0.89, 0.92)),     # 834 x 1194 pt
+    'ipad-landscape': dict(size=(1400, 980), mode='cols', min_k=0.60, gear=(0.92, 0.89)),     # 1194 x 834 pt
 }
 
 PAD = 28                 # px between stickers, and around the main picture and the page edge (twice the first version)
 STAGGER = 0.35           # rows are nudged up or down by up to this share of PAD (kept small so boxes never touch)
 MAX_MAIN_H = 0.92        # the main picture is at most this share of the canvas height
 MIN_SHORT_SIDE = 0.075   # smallest sticker side as a share of canvas width (a finger-sized target)
-SHIFTS = (0.0, -0.05, 0.05, -0.1, 0.1)   # rows mode: try the main picture a little above or below the middle
 
 
 def make_items(boxes, k, W):
@@ -78,13 +78,16 @@ def candidates(W, H, aspect, mode, gear):
         mh = mw / aspect
         if mh > H * MAX_MAIN_H or mh > H - 2 * PAD:
             continue
-        if mode == 'rows':
-            for shift in SHIFTS:
-                mx, my = round((W - mw) / 2), round((H - mh) / 2 + shift * H)
-                main = (mx, my, round(mw), round(mh))
+        if mode in ('rows', 'cols'):
+            mx, my = round((W - mw) / 2), round((H - mh) / 2)   # exactly centred
+            main = (mx, my, round(mw), round(mh))
+            if mode == 'rows':
                 strips = [(PAD, PAD, W - 2 * PAD, my - 2 * PAD),
                           (PAD, my + main[3] + PAD, W - 2 * PAD, H - my - main[3] - 2 * PAD)]
-                yield main, [r for p in strips if p[2] > 0 and p[3] > 0 for r in clip_corner(p, gx, gy)]
+            else:
+                strips = [(PAD, PAD, mx - 2 * PAD, H - 2 * PAD),
+                          (mx + main[2] + PAD, PAD, W - mx - main[2] - 2 * PAD, H - 2 * PAD)]
+            yield main, [r for p in strips if p[2] > 0 and p[3] > 0 for r in clip_corner(p, gx, gy)]
         else:   # side: the main picture on the left, every sticker on the right
             main = (PAD, round((H - mh) / 2), round(mw), round(mh))
             strip = (PAD + main[2] + PAD, PAD, W - main[2] - 3 * PAD, H - 2 * PAD)
@@ -229,7 +232,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('key_dir', help='art/sheets/<key> folder with pieces.json')
     ap.add_argument('--name', required=True, help='sheet name, 3 or more words')
-    ap.add_argument('--mode', choices=('rows', 'side'), help='override the preset layout mode')
+    ap.add_argument('--mode', choices=('rows', 'cols', 'side'), help='override the preset layout mode')
     group = ap.add_mutually_exclusive_group(required=True)
     group.add_argument('--preset', choices=sorted(PRESETS), help='one screen shape')
     group.add_argument('--all', action='store_true', help='every preset')
