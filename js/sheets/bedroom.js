@@ -1,12 +1,12 @@
-/* Sheet: Pink Princess Bedroom. Public picture, confirmed free to publish by the project owner (this session).
-   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by a flood fill of its cream
-   background. Cut-out files live in this folder (pieces/). */
+/* Sheet: Pink Princess Bedroom. Public picture, confirmed free to publish by the project owner (2026-11-29).
+   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by tools/intake.py
+   (flood fill of the cream background). Cut-out files live in art/sheets/bedroom/pieces/. */
 window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
   ref: { w: 1536, h: 1024 },
   id: 'bedroom-princess-room-01',
   key: 'bedroom',
   name: 'Pink Princess Bedroom',
-  mainFirst: true,   // the room or garden is drawn under the features, so a feature on its edge is still tappable
+  mainFirst: true,   // the main picture is drawn under the features, so a feature on its edge is still tappable
   native: {
     base: 'art/sheets/bedroom/base.png',
     art: {
@@ -35,7 +35,7 @@ window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
       basket: 'art/sheets/bedroom/pieces/p23.png',
       room: 'art/sheets/bedroom/pieces/main.png'
     },
-    // Placed stickers use the same cutouts (the piece has no cream halo, so the sheet and the play look match).
+    // Placed stickers use the same cutouts as the sheet.
     placed: {
       bed: 'art/sheets/bedroom/pieces/p01.png',
       teddy: 'art/sheets/bedroom/pieces/p02.png',

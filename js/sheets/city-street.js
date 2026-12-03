@@ -1,12 +1,12 @@
-/* Sheet: City Street at Dusk. Public picture, confirmed free to publish by the project owner (this session).
-   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by a flood fill of its cream
-   background (scratchpad cut script, sheet mode). */
+/* Sheet: City Street at Dusk. Public picture, confirmed free to publish by the project owner (2026-11-29).
+   Boxes are pixels of the picture (1536 x 1024). Pieces are cut from the picture by tools/intake.py
+   (flood fill of the cream background). Cut-out files live in art/sheets/city-street/pieces/. */
 window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
   ref: { w: 1536, h: 1024 },
   id: 'city-street-dusk-01',
   key: 'city-street',
   name: 'City Street at Dusk',
-  mainFirst: true,   // the room or garden is drawn under the features, so a feature on its edge is still tappable
+  mainFirst: true,   // the main picture is drawn under the features, so a feature on its edge is still tappable
   native: {
     base: 'art/sheets/city-street/base.png',
     art: {
@@ -36,7 +36,7 @@ window.FS_EXTRA_SHEETS = (window.FS_EXTRA_SHEETS || []).concat([{
       billboard: 'art/sheets/city-street/pieces/p24.png',
       street: 'art/sheets/city-street/pieces/main.png'
     },
-    // Placed stickers use the same cutouts (the piece has no cream halo, so the sheet and the play look match).
+    // Placed stickers use the same cutouts as the sheet.
     placed: {
       car_red: 'art/sheets/city-street/pieces/p01.png',
       taxi: 'art/sheets/city-street/pieces/p02.png',

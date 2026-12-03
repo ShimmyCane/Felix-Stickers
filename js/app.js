@@ -6,10 +6,24 @@
   var VERSION = '0.1.0';
   // All sheets on the page: Woods, plus the sheets in js/sheets/ (loaded by index.html).
   var SHEETS = [window.FS_SHEET].concat(window.FS_EXTRA_SHEETS || []);
+  // Layout files (js/sheets/layouts/<key>-<shape>.js, made by tools/reflow_sheet.py) are sheets of their own
+  // in the data, but on screen they are only another arrangement of the same sheet: they join their base sheet
+  // here, and the page picks the one whose shape is closest to the play area (see pickLayout).
+  (function joinLayouts() {
+    var all = SHEETS.slice();
+    SHEETS = all.filter(function (s) {
+      var m = /^(.+)-(iphone-portrait|ipad-portrait|ipad-landscape)$/.exec(s.key);
+      var base = m && all.filter(function (b) { return b.key === m[1]; })[0];
+      if (!base) return true;
+      (base.layouts = base.layouts || []).push({ key: s.key, ref: s.ref, main: s.main, stickers: s.stickers });
+      return false;
+    });
+  })();
   var startKey = '';
   try { startKey = (new URLSearchParams(window.location.search).get('sheet') || '').toLowerCase(); } catch (e) { startKey = ''; }
   var sheetIdx = Math.max(0, SHEETS.findIndex(function (s) { return s.key === startKey; }));
-  var SHEET = SHEETS[sheetIdx];
+  var BASE = SHEETS[sheetIdx];   // the sheet as made; SHEET below is BASE in the arrangement that fits this screen
+  var SHEET = BASE;
   var sheetMemo = {};   // per sheet key: its placed stickers and undo history, kept while you leaf through
   var KEYS = { prefs: 'fs.prefs.v1', creations: 'fs.creations.v1', notes: 'fs.notes.v1' };
   var MAX_UNDO = 50;
@@ -64,7 +78,7 @@
   var gesture = null;                     // {kind:'peel'|'move'|'rotate', ...}
   var gearTimer = null;
 
-  function snapshot() { return JSON.parse(JSON.stringify(state)); }
+  function snapshot() { state.layout = SHEET.layoutKey || ''; return JSON.parse(JSON.stringify(state)); }
   function pushUndo(before) {
     if (!before) return;
     undoStack.push(before);
@@ -75,6 +89,7 @@
     if (!undoStack.length) return;
     gesture = null; pointers.clear();
     state = undoStack.pop();
+    adaptState(state);
     render();
   }
   function updateUndo() {
@@ -818,7 +833,7 @@
     if (!state.placed.length) { toast('Add a sticker first'); return; }
     var list = creationsList();
     var c = {
-      id: 'c' + Date.now(), sheetId: SHEET.id, sheetName: SHEET.name, version: VERSION,
+      id: 'c' + Date.now(), sheetId: SHEET.id, sheetName: SHEET.name, version: VERSION, layout: SHEET.layoutKey || '',
       savedAt: new Date().toISOString(),
       items: state.placed.map(function (i) {
         return { stickerId: i.stickerId, x: round(i.x), y: round(i.y), rot: round(i.rot), committed: !!i.committed };
@@ -847,8 +862,10 @@
       placed: c.items.map(function (it) {
         return { uid: nextUid++, stickerId: it.stickerId, x: it.x, y: it.y, rot: it.rot, committed: !!it.committed };
       }),
-      used: c.items.map(function (it) { return it.stickerId; })
+      used: c.items.map(function (it) { return it.stickerId; }),
+      layout: c.layout || ''
     };
+    adaptState(state);
     render();
     closeSheet('#mine');
     toast('Opened. Tap Undo to go back.');
@@ -1076,6 +1093,58 @@
   }
 
   // The sheet picture's width on screen; placed stickers are sized from it.
+  // The arrangement of the sheet whose shape is closest to the play area (the plain sheet is one of them).
+  function pickLayout(base) {
+    var st = $('#stage');
+    var a = st.clientWidth / Math.max(1, st.clientHeight);
+    var best = null, bestD = Infinity;
+    [{ key: '', ref: base.ref }].concat(base.layouts || []).forEach(function (l) {
+      var d = Math.abs(Math.log(l.ref.w / l.ref.h / a)) + (l.key ? 0 : 0.02);   // a tie goes to the layout made for the shape
+      if (d < bestD) { bestD = d; best = l; }
+    });
+    return best;
+  }
+  function arrangement(base, lay) {
+    if (!lay.key) return base;
+    var nv = base.native;
+    return Object.assign({}, base, { ref: lay.ref, main: lay.main, stickers: lay.stickers, layoutKey: lay.key,
+      native: nv && { base: null, art: nv.art, placed: nv.placed } });   // the plain sheet's picture does not fit a new arrangement
+  }
+  function geometryOf(base, key) {
+    if (!key) return base;
+    var lay = (base.layouts || []).filter(function (l) { return l.key === key; })[0];
+    return lay ? arrangement(base, lay) : base;
+  }
+  // Put a state's stickers where they belong in the current arrangement. Positions are carried over relative to the
+  // main picture (0 to 1 across it), so a creature stays on its picture when the screen turns.
+  function adaptState(st) {
+    var from = geometryOf(BASE, st.layout || ''), to = SHEET;
+    if ((st.layout || '') === (to.layoutKey || '')) { st.layout = to.layoutKey || ''; return; }
+    var fm = from.main.box, tm = to.main.box;
+    st.placed.forEach(function (it) {
+      var u = (it.x * from.ref.w / 100 - fm.x) / fm.w, v = (it.y * from.ref.h / 100 - fm.y) / fm.h;
+      it.x = round(clamp((tm.x + u * tm.w) / to.ref.w * 100, 0, 100));
+      it.y = round(clamp((tm.y + v * tm.h) / to.ref.h * 100, 0, 100));
+    });
+    st.layout = to.layoutKey || '';
+  }
+  // Called on start, resize and turning. Returns true if the arrangement changed.
+  function refreshLayout() {
+    var next = arrangement(BASE, pickLayout(BASE));
+    if ((next.layoutKey || '') === (SHEET.layoutKey || '')) return false;
+    if (gesture || lift) return false;   // never move a sticker under a finger; the next resize tries again
+    SHEET = next;
+    indexStickers();
+    adaptState(state);
+    undoStack.forEach(adaptState);
+    return true;
+  }
+  function onResize() {
+    var changed = refreshLayout();
+    sizePage();
+    if (changed) render();
+  }
+
   function sizePage() {
     var st = $('#stage');
     var w = Math.min(st.clientWidth, st.clientHeight * SHEET.ref.w / SHEET.ref.h);
@@ -1134,12 +1203,16 @@
   function goSheet(i) {
     if (i === sheetIdx || i < 0 || i >= SHEETS.length) return;
     if (gesture || lift) { toast('Put the sticker down first'); return; }
-    sheetMemo[SHEET.key] = { state: state, undo: undoStack };
+    state.layout = SHEET.layoutKey || '';
+    sheetMemo[BASE.key] = { state: state, undo: undoStack };
     sheetIdx = i;
-    SHEET = SHEETS[i];
-    var memo = sheetMemo[SHEET.key];
+    BASE = SHEETS[i];
+    SHEET = BASE;
+    var memo = sheetMemo[BASE.key];
     state = memo ? memo.state : { placed: [], used: [] };
     undoStack = memo ? memo.undo : [];
+    refreshLayout();
+    if (memo) { adaptState(state); undoStack.forEach(adaptState); }
     indexStickers();
     $('#title').textContent = 'Felix Stickers – ' + SHEET.name;
     document.title = 'Felix Stickers – ' + SHEET.name;
@@ -1150,8 +1223,9 @@
   }
 
   function start() {
+    refreshLayout();
     sizePage();
-    window.addEventListener('resize', sizePage);
+    window.addEventListener('resize', onResize);
     $('#title').textContent = 'Felix Stickers – ' + SHEET.name;
     document.title = 'Felix Stickers – ' + SHEET.name;
     updatePager();

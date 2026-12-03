@@ -1,0 +1,4 @@
+# Python tools for sticker intake (Python 3.10+)
+pillow
+numpy
+scipy
