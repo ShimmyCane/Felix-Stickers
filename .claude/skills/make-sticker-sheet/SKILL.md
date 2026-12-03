@@ -52,12 +52,16 @@ Everything is in `tools/` (`python3 tools/intake.py --help`, `tools/README.md`).
   ones; for bad ones ask ChatGPT for a stronger outline.
 - **Sheets can be any shape.** The sheet frame takes its shape from `ref` in the sheet file (a hard-coded Woods
   shape squashed every 1536x1024 sheet until it was fixed). Never hard-code a picture size in CSS or JS.
-- **Place the gear and chrome in your head.** The gear button sits lower right over the sheet; keep stickers off
-  that corner. On a phone the title and footer leave only about 510 px of height, so a landscape sheet is
-  only ~390x260 and its smallest stickers are 12-18 px. That is the real reason to reflow for portrait.
+- **The gear and the bars take room.** The gear button sits lower right over the sheet; keep stickers off that
+  corner (the reflow script does). On a phone held upright the title and footer are now slim (CSS block at the
+  end of `css/app.css`), leaving a 390x557 play area on an iPhone 14, so the `iphone-portrait` canvas is
+  1000x1428 to match it; a landscape sheet there is only 390x260 with 12-18 px stickers. If the bars change,
+  change the preset shape in `tools/reflow_sheet.py` with them.
 - **Measure before claiming "bigger".** Compare screen pixels per source pixel (frame width / ref width x
-  sticker scale), not the reflow script's scale number. The first reflow made stickers *smaller* on a phone
-  because the frame was height-limited. A finger target is ~44 px; 24 stickers can't all reach it on a phone.
+  sticker scale), not the reflow script's scale number. A reflow that kept the main picture at 60% of the height
+  made stickers *smaller* than the plain landscape sheet; `MIN_MAIN_H = 0.5` made them ~24% bigger on a phone
+  (the main scene still larger than on landscape). A finger target is ~44 px; 24 stickers can't all reach it,
+  so small stickers get a 7.5%-of-width minimum, and a larger minimum leaves no layout that fits.
 - **Reflowed layouts are not wired into the site yet.** `js/sheets/layouts/` files are generated but not in
   `index.html`. Placed stickers are saved as percent of the page, so a layout switch mid-play would move them;
   save them relative to the main picture before switching layouts live.
