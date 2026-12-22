@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 planning/input/*/check/
+scenes/*.png

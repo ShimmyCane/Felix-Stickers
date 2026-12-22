@@ -19,3 +19,8 @@
    - Answer:
 3. Sound is still parked. A soft peel and press sound would add a lot. Add it?
    - Answer:
+
+## Scenes in the same tone (Jimmy, 2026-12-22)
+> Ok, love the graphics in the background. Can you create a script that will allow me to generate similar tone, but various subjects. If not maybe a prompt description for working with Claude to generate these types of graphics since normal graphics are typically weak
+
+A plain script cannot draw a new subject, so: a prompt (`planning/scene_prompt.md`), a command (`/make-scene`) and a checking script (`tools/render_scene.js`). Tested cold by two sub-agents: `scenes/harbour.svg` and `scenes/workshop.svg`; their complaints were fixed in the prompt.
