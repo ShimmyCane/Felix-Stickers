@@ -91,7 +91,7 @@
     N = normalize(N + vec3(-g * (puffy ? 3.6 : .55), 0.));
     vec3 col = t.rgb / max(t.a, .01);
     float dl = dot(N, L) / L.z;
-    col *= clamp(.55 + .45 * dl, .34, 1.12);
+    col *= clamp(.55 + .45 * dl, puffy ? .66 : .34, 1.12);
     vec2 lp = vUv * uSize;
     if (uFinish == 3) {
       vec2 q = lp / 13.; q.x += q.y * .5; vec2 cell = floor(q), f = fract(q);
@@ -102,9 +102,10 @@
       col = mix(col, 1. - (1. - col) * (1. - rb * .55), .42) + glint * .10;
     }
     if (uFinish == 4) {
-      vec2 cell = floor(lp / 2.1); float r = hash(cell), r2 = hash(cell + 91.7);
+      vec2 cell = floor(lp / 1.9); float r = hash(cell), r2 = hash(cell + 91.7);
+      float fleck = smoothstep(.52, .18, length(fract(lp / 1.9) - .5));
       float tw = pow(max(0., sin(r * 40. + dot(vWorld, vec2(.05, .037)) * (r2 + .4) + N.x * 9.)), 14.);
-      col = col * (.93 + .14 * r) + tw * step(.45, r2) * vec3(1., .97, .88) * .85;
+      col = col * (.95 + .10 * r) + tw * fleck * step(.45, r2) * vec3(1., .97, .88) * .75;
     }
     float w = window(N, puffy ? .07 : .05);
     if (uFinish == 1) col += (hash(floor(lp)) - .5) * .035;
