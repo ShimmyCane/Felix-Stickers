@@ -26,7 +26,8 @@ Times and tokens are the sub-agent figures the harness reported. "Elements" coun
 | Jungle river scene | scene | session model at launch (not checked per run) | ~154k | 30 | 2.3 min | 11 KB, 81 elements | Log bridge sits on the water, not across it |
 | Snow village scene | scene | session model at launch (not checked per run) | ~113k | 23 | 2.9 min | 10 KB, 85 elements | Foreground drifts flat; tone checker false alarms on snow |
 | Harbour sticker redraw | set | session model at launch (not checked per run) | ~141k | 6 | 1.4 min | **stopped**, file unchanged | Misread the request (it was about scenes) |
-| Four scene redraws (farm, snow village, jungle river, autumn park) | scene | session model at launch (not checked per run) | pending | pending | pending | pending | Thin scenes; target 170+ elements, 30 to 50 KB |
+| Scene redraws: farm (550 elements, 49 KB), snow village (573, 47 KB), jungle river (308, 50 KB), autumn park (381, 32 KB) | scene | session model at launch (not checked per run) | ~139k / 128k / 143k / 135k | 20 / 15 / 14 / 18 | 4.5 / 3.7 / 4.5 / 3.9 min | all four up to the 170+ target and committed | Hay bales read as yellow balls; snow pines crowd the foreground; waterfall reads as a pale wall; near crowns look blobby |
+| Harbour and workshop sticker redraws | set | session model at launch | ~141k / 166k | 6 / 5 | 1.4 / 3.9 min | both stopped on request; files unchanged | Misread request: the user meant the scenes |
 
 ## What we learned
 - **Detail follows the prompt, not the model.** The earlier sticker sets made about 75 to 130 parts per sticker. The later two made 15 to 22, which was too thin. The brief's 25 to 80 range is the floor, and the checker doesn't enforce it.
@@ -41,6 +42,5 @@ Times and tokens are the sub-agent figures the harness reported. "Elements" coun
 Ideas: 193 idea · 4 scene drawn (farm, snow-village, jungle-river, autumn-park) · 2 set (harbour, workshop) · total 200.
 
 ## Next runs
-- Finish the four scene redraws and record them above.
 - Decide whether the four scenes get sticker sets (12 each).
 - Test a Haiku-only run on a bank idea, using the same brief, and compare its scene and element count with the earlier runs.
