@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Felix Stickers">
+  <meta name="theme-color" content="#c79b6d">
+  <link rel="icon" href="data:,">
+  <title>Felix Stickers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css?v=2.0.0">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="table" aria-hidden="true"></canvas>
+    <div id="desk"><canvas id="paper" aria-hidden="true"></canvas><canvas id="still" aria-hidden="true"></canvas><canvas id="gl"></canvas></div>
+    <p id="oops" hidden></p>
+  </main>
+
+  <footer id="bar">
+    <button id="btnMy" class="btn" type="button" aria-label="My Creations"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"/></svg><span>My Creations</span></button>
+    <button id="btnSave" class="btn" type="button" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.100-5.500L4 9.700l5.600-.7z"/></svg><span>Save</span></button>
+    <div class="pager">
+      <button id="btnPrev" class="btn round" type="button" aria-label="Previous sheet"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="pagerPos" aria-live="polite">1 / 1</span>
+      <button id="btnNext" class="btn round" type="button" aria-label="Next sheet"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button id="btnUndo" class="btn" type="button" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 010 9h-3"/></svg><span>Undo</span></button>
+    <button id="gear" class="btn round" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/></svg></button>
+  </footer>
+
+  <div id="drawer" class="cover" hidden role="dialog" aria-label="Settings">
+    <div class="card allow-scroll">
+      <div class="cardHead"><strong>Settings</strong><button id="btnClose" class="btn small" type="button">Close</button></div>
+      <details open><summary>Options</summary>
+        <label class="toggle"><input id="tgUndo" type="checkbox"> Show the Undo button</label>
+        <label class="toggle"><input id="tgErrors" type="checkbox"> Show errors at the bottom</label>
+      </details>
+      <details><summary>Start again</summary>
+        <p>Takes every sticker off this page and puts it back on the sheet. Undo can bring them back.</p>
+        <button id="btnReset" class="btn small" type="button">Put every sticker back</button>
+      </details>
+      <details><summary>Notes for improvement</summary>
+        <p>Your note is saved with the sticker you last touched.</p>
+        <textarea id="noteText" rows="3" maxlength="500" placeholder="For example: the peel is too slow"></textarea>
+        <button id="btnNote" class="btn small" type="button">Save note</button>
+        <ul id="noteList" class="list"></ul>
+      </details>
+      <details><summary>Family database</summary>
+        <p>Sign in to keep a copy of creations and notes in the family database. Status: <span id="famStatus">checking</span></p>
+        <div id="famSignedOut">
+          <input id="famEmail" type="email" autocomplete="username" placeholder="Family email" aria-label="Family email">
+          <input id="famPass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+          <button id="btnFamIn" class="btn small" type="button">Sign in</button>
+        </div>
+        <button id="btnFamOut" class="btn small" type="button" hidden>Sign out</button>
+      </details>
+      <details><summary>Full screen on iPad</summary><p>Tap Share, then “Add to Home Screen”. The page then opens full screen, and an edge swipe is less likely to go back.</p></details>
+      <details><summary>First version</summary><p>The first Felix Stickers, with its seven picture sheets and everything saved in it, is still here.</p><a class="btn small" href="v1/index.html">Open version 1</a></details>
+      <details><summary>Info and errors</summary><p>Version <span id="ver"></span> · Errors this visit: <span id="errCount">0</span></p><ul id="errList" class="list"></ul></details>
+      <p class="credit">Stickers drawn and framework built with Claude</p>
+    </div>
+  </div>
+
+  <div id="mine" class="cover" hidden role="dialog" aria-label="My Creations">
+    <div class="card allow-scroll">
+      <div class="cardHead"><strong>My Creations</strong><button id="btnMineClose" class="btn small" type="button">Close</button></div>
+      <ul id="creationList" class="list creations"></ul>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="errorBar" hidden role="alert"></div>
+
+  <script src="js/sets/woods.js?v=2.0.0"></script>
+  <script src="js/sets/reef.js?v=2.0.0"></script>
+  <script src="js/sets/garden.js?v=2.0.0"></script>
+  <script src="js/sets/diggers.js?v=2.0.0"></script>
+  <script src="js/config.js?v=2.0.0"></script>
+  <script src="js/family.js?v=2.0.0"></script>
+  <script src="js/stage.js?v=2.0.0"></script>
+  <script src="js/desk.js?v=2.0.0"></script>
+  <script src="js/app.js?v=2.0.0"></script>
+</body>
+</html>
