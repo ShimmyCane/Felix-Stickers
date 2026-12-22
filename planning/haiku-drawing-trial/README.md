@@ -26,6 +26,10 @@ Faults left: grass on the roof, bulging path, leaf sprays floating in the air, b
 
 Round 1's winner, re-scored alongside, stayed at 8: one lucky run in three. The brushes' main gain is that the bad runs went away.
 
+## Final check
+Two new Haiku artists used only the installed `/make-scene` and a corrected plan (`plan-autumn-park.md`). Both (`final/`) beat every trial picture: about 8.5 each, judged openly, not blind. Posts upright, steps joined, path edge natural.
+Left over: both are over the size guide (125 and 128 KB), middle trees share one shape, benches a little flat.
+
 ## What works, in order of effect
 1. Give it the drawing tools, not a description of them.
 2. Give it one complete, good script to learn from.
