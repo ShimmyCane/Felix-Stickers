@@ -1,7 +1,10 @@
 ---
 name: make-sticker-sheet
-description: Turn a sticker-sheet picture the user supplies into a playable Felix Stickers sheet. Use when the user gives a picture (or says "make a sheet / new images / more sticker sheets"), asks for a ChatGPT prompt for sheet pictures, or wants a sheet reflowed for iPhone or iPad. Saves the input in planning/input/<key>/, cuts the pieces, wires the sheet into index.html and checks it headlessly.
+description: Turn a sticker-sheet picture the user supplies into a playable sheet for Felix Stickers version 1 (the archive in v1/). Use when the user gives a picture (or says "make a sheet / new images / more sticker sheets"), asks for a ChatGPT prompt for sheet pictures, or wants a sheet reflowed for iPhone or iPad. Saves the input in planning/input/<key>/, cuts the pieces, wires the sheet into index.html and checks it headlessly.
 ---
+
+> **Version 1 only.** Everything this skill touches moved to `v1/` on 2026-12-22. Run the commands below from inside `v1/`; every path below is relative to it.
+> Version 2 sticker sets are drawn as SVG: see `planning/art-brief.md`.
 
 # Make a sticker sheet from a picture
 
