@@ -44,8 +44,9 @@ Draws a new background scene in the same soft storybook tone as the book's own s
 
 - **Example:** `/make-scene a snowy village at first light, with a small church with a spire`
 - **Writes:** `scenes/<key>.svg`, plus PNG previews (git-ignored).
-- **Checks:** `tools/render_scene.js` (valid SVG, allowed elements, tone measured against the book's scenes, drawn-element count).
+- **Checks:** `tools/render_scene.js` (valid SVG, allowed elements, tone measured against the book's scenes, missing texture).
 - **Method:** Claude sets out a short plan (horizon, light, landmark, leading shape), draws, looks at the picture, and redraws the weakest parts at least three times.
+- **Draws with:** `tools/draw.js` (guide: `planning/scene_tools.md`). These tools are what let a small model draw close to the book's own scenes; the trial is in `planning/haiku-drawing-trial/`.
 - **Also in the repo:** `planning/scene_prompt.md`, the same instructions for pasting into any other Claude chat.
 
 Files: `.claude/skills/make-scene/SKILL.md`

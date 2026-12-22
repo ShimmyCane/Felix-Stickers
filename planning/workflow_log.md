@@ -19,8 +19,8 @@ Times and tokens are the sub-agent figures the harness reported. "Elements" coun
 | Diggers | set | Opus 5.6 | ~162k | 13 | 2.7 min | 55 KB scene, 258 elements; stickers ~11.5 KB | Hard hat simplified; roller drum looks like a wheel |
 | Harbour scene (cold test) | scene | Opus 5.6 | ~113k | 15 | 4.2 min | 67 KB, 300 elements | Foreground puddle pasted on; lighthouse cut by edge |
 | Workshop scene (cold test) | scene | Opus 5.6 | ~114k | 13 | 4.0 min | 53 KB, 313 elements | Lower right crowded; no eye level given indoors |
-| Harbour set | set | Opus 5.6 | ~117k | 10 | 3.4 min | 86 KB; stickers ~1.5 KB, ~15 parts each | Gull legs stick-like; repeats the scene |
-| Workshop set | set | Opus 5.6 | ~123k | 16 | 3.8 min | 80 KB; stickers ~2.2 KB, ~22 parts each | Saw thin; plane flat; repeats the scene |
+| Harbour set | set | Haiku 5.5 | ~117k | 10 | 3.4 min | 86 KB; stickers ~1.5 KB, ~15 parts each | Gull legs stick-like; repeats the scene |
+| Workshop set | set | Haiku 5.5 | ~123k | 16 | 3.8 min | 80 KB; stickers ~2.2 KB, ~22 parts each | Saw thin; plane flat; repeats the scene |
 | Farm scene | scene | Haiku 5.5 | ~99k | 16 | 2.1 min | 11 KB, 110 elements | Barn side flat; sky empty |
 | Autumn park scene | scene | Haiku 5.5 | ~105k | 31 | 2.2 min | 12 KB, 127 elements | Trunks look like pillars; crowns stamped |
 | Jungle river scene | scene | Haiku 5.5 | ~154k | 30 | 2.3 min | 11 KB, 81 elements | Log bridge sits on the water, not across it |
@@ -28,10 +28,12 @@ Times and tokens are the sub-agent figures the harness reported. "Elements" coun
 | Harbour sticker redraw | set | Haiku 5.5 | ~141k | 6 | 1.4 min | **stopped**, file unchanged | Misread the request (it was about scenes) |
 | Scene redraws: farm (550 elements, 49 KB), snow village (573, 47 KB), jungle river (308, 50 KB), autumn park (381, 32 KB) | scene | Haiku 5.5 | ~139k / 128k / 143k / 135k | 20 / 15 / 14 / 18 | 4.5 / 3.7 / 4.5 / 3.9 min | all four up to the 170+ target and committed | Hay bales read as yellow balls; snow pines crowd the foreground; waterfall reads as a pale wall; near crowns look blobby |
 | Harbour and workshop sticker redraws | set | Haiku 5.5 | ~141k / 166k | 6 / 5 | 1.4 / 3.9 min | both stopped on request; files unchanged | Misread request: the user meant the scenes |
+| Four new sticker sets: farm, snow village, autumn park, jungle river | set | Haiku 5.5 | ~146k / 139k / 176k / 239k | 14 / 10 / 11 / 17 | 5.4 / 4.8 / 4.9 / 6.4 min | drafts, not in the book | Simple objects good; squirrel, mitten, sledge, bananas, monstera, dragonfly wrong; farm repeats things from its scene |
+| Drawing trial, autumn park, 20 pictures | scene | Haiku 5.5 | ~91k to 134k each | 17 to 40 | 1 to 3.5 min each | average 3.8 to 7.8 out of 10 | `planning/haiku-drawing-trial/` |
 
 ## What we learned
-- **Correction: the model mattered.** An earlier note here said detail follows the prompt, not the model. The transcripts show Opus 5.6 drew woods, reef, garden, diggers, harbour and workshop, and Haiku 5.5 drew farm, snow village, jungle river and autumn park. Part count is not what separates them either. See `planning/haiku-drawing-trial/`.
-- **Thin scenes are the same problem.** The four scenes came in at 81 to 127 elements, against 167 to 258 for the book's scenes. The checker warns "few elements" but doesn't stop the run.
+- **Correction: the model mattered.** An earlier note here said detail follows the prompt, not the model. The transcripts show Opus 5.6 drew the first four sets and the harbour and workshop scenes; Haiku 5.5 drew everything after that, including the thinner harbour and workshop stickers. Part count is not what separates them either. See `planning/haiku-drawing-trial/`.
+- **Counting parts was the wrong measure.** Four times the parts looked no better. What matters is traced outlines with texture clipped inside, and `tools/render_scene.js` now warns when that is missing.
 - **Runs are quicker when the artist has a reference.** Redrawing a scene against the book's own scene file works better than starting from a blank page.
 - **Crowding and repeats.** Stickers that copy objects already in their scene look like duplicates. The brief should say so.
 - **Usage limit.** Four parallel runs hit the 5-hour limit once; they resumed with a message and no work was lost.
@@ -42,5 +44,6 @@ Times and tokens are the sub-agent figures the harness reported. "Elements" coun
 Ideas: 193 idea · 4 scene drawn (farm, snow-village, jungle-river, autumn-park) · 2 set (harbour, workshop) · total 200.
 
 ## Next runs
-- Decide whether the four scenes get sticker sets (12 each).
-- Test a Haiku-only run on a bank idea, using the same brief, and compare its scene and element count with the earlier runs.
+- Redraw farm, snow village, jungle river and autumn park with the new method.
+- Try it on a bank idea with no trees or path (indoors, sea), where fewer brushes apply.
+- Build the same kind of tools and example for stickers, then fix the weak stickers in the four draft sets.

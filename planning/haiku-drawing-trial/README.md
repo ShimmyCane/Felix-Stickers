@@ -1,4 +1,4 @@
-# Teaching Haiku to draw: trial notes (work in progress)
+# Teaching Haiku to draw: trial notes
 Question: which instructions get Haiku closest to the finish of the woods and garden scenes, which Opus drew? One subject throughout (autumn park), every artist Haiku 5.5, three rounds of fixing each.
 
 ## Why the originals look better
@@ -17,5 +17,23 @@ Opus first wrote itself drawing tools (smooth outline, ragged edge, soft light, 
 E2 skipped its parts step, so it counts as D. The repo's autumn park scored 6, not blind. Small groups: a direction, not proof.
 Faults left: grass on the roof, bulging path, leaf sprays floating in the air, bell-shaped trunks, a bandstand with no posts (a late fix deleted them).
 
-## Round 2 (unfinished: stopped by the usage limit)
-F = D + a checklist of those faults. G = F + ready-made brushes (tree, trunk, path, foliage, scatter). H = G + a measured plan by Opus. Three runs each; artists keep every version and hand in the best.
+## Round 2 (three runs each; scored before opening the key, but the layout plan makes H easy to recognise)
+| Instructions | Runs | Average | Worst |
+|---|---|---|---|
+| F round 1's winner + a checklist of the faults | 7, 7.5, 4.5 | 6.3 | 4.5 |
+| G + brushes: tree, trunk, foliage, path, scatter | 8, 7, 7.5 | 7.5 | 7 |
+| H + a measured plan by Opus | 8.5, 8, 7 | 7.8 | 7 |
+
+Round 1's winner, re-scored alongside, stayed at 8: one lucky run in three. The brushes' main gain is that the bad runs went away.
+
+## What works, in order of effect
+1. Give it the drawing tools, not a description of them.
+2. Give it one complete, good script to learn from.
+3. Do the hard, repeated things once, as brushes.
+4. Let a stronger model write the plan as measurements. Check its sums: H's slanted posts came from a plan that made the roof wider than the floor and did not say the posts stay upright.
+5. Three looks, a list of known faults, keep every version, hand in the best.
+
+What did not help: asking for more elements (four times as many looked no better), an element limit, longer descriptions, drawing the parts alone first.
+Still weak: buildings, and anything no brush covers. Not tested: other subjects, animals, stickers. One judge (Opus), small groups.
+
+Files: `round1/` and `round2/` hold the instructions (`kit/`) and every picture. The method as installed: `tools/draw.js`, `planning/scene_tools.md`, `/make-scene`.

@@ -14,9 +14,10 @@ if (/(href|src)="(?!#)|url\((?!["']?#)/.test(svg)) bad.push('it points at someth
 const vb = (svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/) || []).slice(1).map(Number);
 if (vb.length !== 2) bad.push('it needs viewBox="0 0 W H"');
 if (!/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(svg)) bad.push('it needs xmlns="http://www.w3.org/2000/svg"');
-if (svg.length > 70 * 1024) note.push(`${svg.length >> 10} KB is heavy (aim for 70)`);
+if (svg.length > 110 * 1024) note.push(`${svg.length >> 10} KB is heavy (aim for 110 or less)`);
 const body = svg.replace(/<(defs|clipPath)\b[\s\S]*?<\/\1>/g, ''), drawn = (body.match(/<(path|circle|ellipse|rect|line|polyline|polygon|use)\b/g) || []).length;
-if (drawn < 120) note.push('few elements: it may look flat');
+if (!/<clipPath/.test(svg)) note.push('no clipPath: surface texture (bark, grain, stone) is probably missing');
+if ((body.match(/<circle\b/g) || []).length > 25) note.push('many circles: natural shapes should be traced outlines (tools/draw.js)');
 (async () => {
   if (bad.length) { console.log('PROBLEMS\n  ' + bad.join('\n  ')); process.exit(1); }
   const [W, H] = vb, b = await pw.chromium.launch({ args: ['--no-sandbox'] }), p = await b.newPage();

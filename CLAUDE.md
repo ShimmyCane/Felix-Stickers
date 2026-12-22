@@ -12,7 +12,7 @@ How to run: open `index.html` (no server or build).
 Code map: `index.html` (page, bar, panels), `css/app.css`, `js/stage.js` (WebGL2 sticker: curl, light, materials, die-cut edge), `js/desk.js` (layout; table, book page and sheet), `js/app.js` (gestures, undo, saving, panels), `js/sets/<key>.js` (one sticker set each: 12 SVG stickers and a scene), `js/family.js` + `js/config.js` (optional family copy).
 
 Add a set: follow `planning/art-brief.md`, check it with `node tools/preview_set.js <key> <out-folder>`, add its script tag to `index.html`.
-Draw a new background in the same tone: `/make-scene <subject>` (prompt in `planning/scene_prompt.md`, results in `scenes/`, checked by `tools/render_scene.js`).
+Draw a new background in the same tone: `/make-scene <subject>` (prompt in `planning/scene_prompt.md`, drawing tools `tools/draw.js` with guide `planning/scene_tools.md`, results in `scenes/`, checked by `tools/render_scene.js`).
 Test: `node tools/play_test.js [shots-folder] [screen]` plays it with real touches at five sizes; give a screen name to run the sizes side by side.
 
 Project rules:

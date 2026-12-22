@@ -1,6 +1,6 @@
 # Scene prompt
 
-Makes a background picture in the same tone as the Felix Stickers scenes, for any subject. In Claude Code, `/make-scene <subject>` uses this for you.
+Makes a background picture in the same tone as the Felix Stickers scenes, for any subject. In Claude Code, use `/make-scene <subject>` instead: it adds the drawing tools (`planning/scene_tools.md`), which matter more than this text, above all for smaller models.
 In any other Claude chat, copy the block below, fill in the first three lines and send it. If the first picture is close but not there, use a line from "Asking for changes".
 
 Subjects that work best name a **place, a time and one landmark**: "a fishing harbour on a still morning, with a stone lighthouse" beats "the sea".
@@ -42,7 +42,9 @@ DRAWING
   few small highlights. Puddles, patches of light and shadows lie flat: wide, soft-edged, and drawn in the ground's perspective. Ground every object with a soft contact shadow made from a radial gradient that fades to nothing.
 - Irregular on purpose: no two stones, trees or clouds the same; vary size, spacing and tilt. Define a detail once and repeat it with <use>, scaled, flipped and tinted.
 - Scatter small true details, thickly near the viewer and thinly far away: tufts, pebbles, fallen leaves, nail heads, tyre marks.
-- About 100 to 350 drawn elements (gradients and stops do not count, each <use> does), 70 KB at most, one decimal place. Fewer is fine if each one is well made.
+- Few objects, each a true silhouette: one path through 8 to 20 hand-placed points with smooth curves. Never build natural things by stacking circles or rectangles.
+- Texture goes inside: clip to the object's outline and draw 20 to 50 short curved strokes in one path, then a few lighter ones. Many small leaves or grass blades also go in one path, reused with <use>.
+- Do not count elements. 110 KB at most, one decimal place.
 
 Keep coordinates relative and short to save space.
 
