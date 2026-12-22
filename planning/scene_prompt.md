@@ -42,7 +42,7 @@ DRAWING
   few small highlights. Puddles, patches of light and shadows lie flat: wide, soft-edged, and drawn in the ground's perspective. Ground every object with a soft contact shadow made from a radial gradient that fades to nothing.
 - Irregular on purpose: no two stones, trees or clouds the same; vary size, spacing and tilt. Define a detail once and repeat it with <use>, scaled, flipped and tinted.
 - Scatter small true details, thickly near the viewer and thinly far away: tufts, pebbles, fallen leaves, nail heads, tyre marks.
-- About 150 to 350 drawn elements (gradients and stops do not count, each <use> does), 70 KB at most, one decimal place.
+- About 100 to 350 drawn elements (gradients and stops do not count, each <use> does), 70 KB at most, one decimal place. Fewer is fine if each one is well made.
 
 Keep coordinates relative and short to save space.
 

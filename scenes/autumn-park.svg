@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eedf"/><stop offset="0.6" stop-color="#f5e9cc"/><stop offset="1" stop-color="#f4dcb2"/></linearGradient>
+<radialGradient id="gl" cx="0.2" cy="0.12" r="0.6"><stop offset="0" stop-color="#fff8dc" stop-opacity="0.95"/><stop offset="0.5" stop-color="#fff8dc" stop-opacity="0.3"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+<linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0d9a4"/><stop offset="0.35" stop-color="#cfc27a"/><stop offset="0.75" stop-color="#b0a65c"/><stop offset="1" stop-color="#97934c"/></linearGradient>
+<radialGradient id="pl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff6cf" stop-opacity="0.5"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
+<linearGradient id="vfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e5526" stop-opacity="0"/><stop offset="1" stop-color="#5e5526" stop-opacity="0.12"/></linearGradient>
+<radialGradient id="vg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5e5526" stop-opacity="0"/><stop offset="0.7" stop-color="#5e5526" stop-opacity="0.08"/><stop offset="1" stop-color="#5e5526" stop-opacity="0.22"/></radialGradient>
+<linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8dcb8"/><stop offset="1" stop-color="#cdb27c"/></linearGradient>
+<linearGradient id="trk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8a084"/><stop offset="0.5" stop-color="#8a6e55"/><stop offset="1" stop-color="#63493a"/></linearGradient>
+<radialGradient id="sh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3b3420" stop-opacity="0.45"/><stop offset="1" stop-color="#3b3420" stop-opacity="0"/></radialGradient>
+<linearGradient id="rf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f9e86"/><stop offset="0.5" stop-color="#5a7b64"/><stop offset="1" stop-color="#3f5e4c"/></linearGradient>
+<g id="cr"><circle r="90"/><circle cx="-70" cy="20" r="70"/><circle cx="70" cy="15" r="72"/><circle cx="-30" cy="-60" r="70"/><circle cx="45" cy="-55" r="62"/><circle cx="-100" cy="-20" r="48"/><circle cx="105" cy="-25" r="50"/><circle cx="0" cy="-100" r="55"/></g>
+<g id="cr2"><circle cx="-40" cy="-70" r="40"/><circle cx="-95" cy="-10" r="30"/><circle cx="25" cy="-90" r="28"/></g>
+<g id="col"><rect width="8" height="58" fill="#f1e8d2"/><rect x="5" width="3" height="58" fill="#cbbd98"/></g>
+<g id="gd"><ellipse rx="3" ry="1.8"/><ellipse cx="2" cy="-1" rx="1.4" ry="1"/></g>
+<g id="tf" fill="none" stroke-width="2" stroke-linecap="round"><path d="M0 0 Q-3 -9 -8 -14"/><path d="M0 0 Q1 -12 0 -20"/><path d="M0 0 Q4 -9 9 -12"/></g>
+<path id="lf" d="M0 -5 C4 -3 4 3 0 5 C-4 3 -4 -3 0 -5Z"/>
+</defs>
+
+<!-- sky and warm glow -->
+<rect width="1200" height="560" fill="url(#sky)"/>
+<rect width="1200" height="560" fill="url(#gl)"/>
+
+<!-- far tree line, pale -->
+<g fill="#d3ceaa">
+<circle cx="40" cy="492" r="34"/><circle cx="168" cy="466" r="52"/><circle cx="268" cy="494" r="30"/><circle cx="402" cy="474" r="47"/><circle cx="612" cy="482" r="36"/><circle cx="744" cy="470" r="50"/><circle cx="905" cy="492" r="31"/><circle cx="1010" cy="462" r="44"/><circle cx="1140" cy="486" r="38"/>
+</g>
+<path d="M0 500 C60 470 110 478 160 492 C200 470 240 455 290 480 C340 455 380 470 430 500 C480 478 530 470 590 492 C640 470 700 462 760 488 C820 466 880 470 930 492 C980 470 1040 462 1200 488 L1200 560 L0 560 Z" fill="#d9d4b2"/>
+<path d="M0 520 C90 500 150 512 220 528 C300 505 360 516 430 532 C520 510 580 520 660 534 C740 515 800 520 880 536 C960 512 1040 520 1200 530 L1200 560 L0 560Z" fill="#c8c393"/>
+
+<!-- lawn, middle and near -->
+<rect y="552" width="1200" height="648" fill="url(#lawn)"/>
+<ellipse cx="320" cy="820" rx="380" ry="120" fill="url(#pl)"/>
+<rect x="0" y="880" width="1200" height="320" fill="url(#vfade)"/>
+
+<!-- far autumn tree, left of path -->
+<path d="M322 420 L330 562 L342 562 L346 420 Z" fill="#a88466"/>
+<ellipse cx="336" cy="566" rx="34" ry="6" fill="url(#sh)"/>
+<use href="#cr" fill="#c49a6a" transform="translate(330 330) scale(0.9)"/>
+<use href="#cr" fill="#dcb27a" transform="translate(322 320) scale(0.78)"/>
+<use href="#cr2" fill="#f1d7a0" opacity="0.8" transform="translate(316 306) scale(0.7)"/>
+
+<!-- mid-distance tree, small, to bridge the depth -->
+<path d="M520 500 L524 548 L530 548 L532 500 Z" fill="#a88466"/>
+<use href="#cr" fill="#b9864f" transform="translate(526 470) scale(0.42)"/>
+<use href="#cr" fill="#cf9d58" transform="translate(522 462) scale(0.36)"/>
+
+<!-- bandstand, right of centre, seen whole -->
+<g transform="translate(860 600) scale(1.25) translate(-860 -586)">
+<ellipse cx="860" cy="590" rx="170" ry="18" fill="url(#sh)"/>
+<rect x="745" y="556" width="230" height="30" fill="#e9e0c8"/>
+<rect x="745" y="556" width="230" height="5" fill="#fbf6e8"/>
+<rect x="745" y="580" width="230" height="6" fill="#b8aa86"/>
+<rect x="840" y="586" width="40" height="6" fill="#d6cbab"/>
+<use href="#col" transform="translate(760 498)"/>
+<use href="#col" transform="translate(788 498)"/>
+<use href="#col" transform="translate(816 498)"/>
+<use href="#col" transform="translate(904 498)"/>
+<use href="#col" transform="translate(932 498)"/>
+<use href="#col" transform="translate(960 498)"/>
+<rect x="760" y="528" width="200" height="5" fill="#f6efdc"/>
+<rect x="735" y="494" width="250" height="10" fill="#3c5a48"/>
+<path d="M738 500 C752 470 800 446 860 436 C920 446 968 470 982 500 Z" fill="url(#rf)"/>
+<path d="M760 482 C790 462 830 450 856 446 C820 462 790 476 766 496 Z" fill="#9fbb9f" opacity="0.4"/>
+<rect x="857" y="418" width="6" height="20" fill="#c9a25a"/>
+<circle cx="860" cy="414" r="5" fill="#d7b06a"/>
+</g>
+
+<!-- gravel path, lazy S, narrow at horizon -->
+<path d="M430 1200 C400 1060 540 960 510 820 C485 700 640 660 668 552 L702 552 C735 650 800 700 785 820 C770 950 880 1060 820 1200 Z" fill="url(#gv)" stroke="#a49a58" stroke-width="6" stroke-opacity="0.3" stroke-linejoin="round"/>
+<g fill="#8f7d55" opacity="0.7">
+<use href="#gd" transform="translate(560 930)"/><use href="#gd" transform="translate(610 1010)"/><use href="#gd" transform="translate(700 1080)"/><use href="#gd" transform="translate(650 1150)"/><use href="#gd" transform="translate(520 1120)"/><use href="#gd" transform="translate(740 1170)"/><use href="#gd" transform="translate(600 860)"/><use href="#gd" transform="translate(700 880)"/><use href="#gd" transform="translate(640 760)"/><use href="#gd" transform="translate(720 720)"/><use href="#gd" transform="translate(600 700)"/><use href="#gd" transform="translate(690 618)"/><use href="#gd" transform="translate(650 596)"/><use href="#gd" transform="translate(560 1060)"/><use href="#gd" transform="translate(680 1000)"/><use href="#gd" transform="translate(630 820)"/><use href="#gd" transform="translate(745 850)"/><use href="#gd" transform="translate(790 1100)"/>
+</g>
+<g fill="#f3ead2" opacity="0.7">
+<use href="#gd" transform="translate(575 980) scale(0.8)"/><use href="#gd" transform="translate(660 940) scale(0.8)"/><use href="#gd" transform="translate(620 1100) scale(0.9)"/><use href="#gd" transform="translate(700 760) scale(0.7)"/>
+</g>
+
+<!-- near tufts -->
+<g stroke="#8a7a3c">
+<use href="#tf" transform="translate(120 1120) scale(1.6)"/><use href="#tf" transform="translate(260 1180) scale(1.9)"/><use href="#tf" transform="translate(380 1050) scale(1.3)"/><use href="#tf" transform="translate(900 1150) scale(1.8)"/><use href="#tf" transform="translate(1010 1080) scale(1.4)"/><use href="#tf" transform="translate(1150 1130) scale(1.7)"/><use href="#tf" transform="translate(60 980) scale(1.2)"/><use href="#tf" transform="translate(980 960) scale(1.1)"/><use href="#tf" transform="translate(360 900) scale(1.0)"/><use href="#tf" transform="translate(1100 900) scale(1.2)"/><use href="#tf" transform="translate(240 700) scale(0.9)"/><use href="#tf" transform="translate(1000 660) scale(0.8)"/><use href="#tf" transform="translate(180 630) scale(0.7)"/><use href="#tf" transform="translate(440 600) scale(0.6)"/>
+</g>
+
+<!-- left near trunk and crown, cut by edge -->
+<path d="M40 420 C60 600 75 800 62 980 C90 1040 150 1120 175 1200 L-10 1200 L-10 420 Z" fill="url(#trk)"/>
+<path d="M70 470 C84 600 90 760 86 900 M100 520 C110 640 112 760 104 860 M62 700 C72 780 76 880 70 960" fill="none" stroke="#3d2c20" stroke-width="2" stroke-opacity="0.3" stroke-linecap="round"/>
+<use href="#cr" fill="#6a3720" transform="translate(132 176) scale(1.9) rotate(-6)"/>
+<use href="#cr" fill="#8e4a2c" transform="translate(110 150) scale(1.9) rotate(-6)"/>
+<use href="#cr" fill="#b06a3e" transform="translate(96 132) scale(1.7) rotate(-6)"/>
+<use href="#cr2" fill="#d59a5c" opacity="0.8" transform="translate(84 116) scale(1.45)"/>
+<g fill="#6e3a22" opacity="0.5"><use href="#lf" transform="translate(40 120) rotate(20) scale(2.2)"/><use href="#lf" transform="translate(210 220) rotate(-30) scale(2)"/><use href="#lf" transform="translate(255 110) rotate(50) scale(2.2)"/><use href="#lf" transform="translate(60 260) rotate(-10) scale(2)"/><use href="#lf" transform="translate(150 50) rotate(70) scale(1.8)"/></g>
+
+<!-- right near trunk and crown, gold -->
+<path d="M1085 420 C1098 600 1100 800 1085 1000 C1080 1080 1060 1140 1040 1200 L1210 1200 L1210 420 Z" fill="url(#trk)"/>
+<path d="M1120 480 C1132 600 1130 740 1124 860 M1150 640 C1156 720 1158 800 1150 900" fill="none" stroke="#3d2c20" stroke-width="2" stroke-opacity="0.3" stroke-linecap="round"/>
+<use href="#cr" fill="#7a5a2c" transform="translate(1080 186) scale(1.8) rotate(5)"/>
+<use href="#cr" fill="#9a7440" transform="translate(1060 160) scale(1.8) rotate(5)"/>
+<use href="#cr" fill="#b9914e" transform="translate(1050 146) scale(1.6) rotate(5)"/>
+<use href="#cr2" fill="#dcb46a" opacity="0.8" transform="translate(1040 130) scale(1.4)"/>
+<g fill="#7a5a2c" opacity="0.5"><use href="#lf" transform="translate(960 120) rotate(30) scale(2)"/><use href="#lf" transform="translate(1140 80) rotate(-20) scale(2.2)"/><use href="#lf" transform="translate(1090 260) rotate(60) scale(2)"/><use href="#lf" transform="translate(985 230) rotate(-50) scale(1.8)"/></g>
+
+<!-- fallen leaves on the lawn and path -->
+<g fill="#c2622b"><use href="#lf" transform="translate(300 760) rotate(30) scale(1.2)"/><use href="#lf" transform="translate(420 880) rotate(-40) scale(1.4)"/><use href="#lf" transform="translate(980 760) rotate(70) scale(1.2)"/><use href="#lf" transform="translate(860 1040) rotate(20) scale(1.6)"/><use href="#lf" transform="translate(180 1080) rotate(-15) scale(1.5)"/></g>
+<g fill="#e0a03a"><use href="#lf" transform="translate(620 1000) rotate(55) scale(1.3)"/><use href="#lf" transform="translate(240 900) rotate(-60) scale(1.1)"/><use href="#lf" transform="translate(1040 1130) rotate(10) scale(1.7)"/><use href="#lf" transform="translate(720 1140) rotate(-25) scale(1.4)"/><use href="#lf" transform="translate(470 660) rotate(40) scale(1.0)"/><use href="#lf" transform="translate(560 1160) rotate(80) scale(1.5)"/></g>
+<g fill="#a3402a"><use href="#lf" transform="translate(140 700) rotate(15) scale(1.1)"/><use href="#lf" transform="translate(940 900) rotate(-50) scale(1.2)"/><use href="#lf" transform="translate(800 1200) rotate(35) scale(1.6)"/><use href="#lf" transform="translate(330 1200) rotate(-70) scale(1.4)"/></g>
+<g fill="#c9a86a"><use href="#lf" transform="translate(680 820) rotate(10) scale(1.0)"/><use href="#lf" transform="translate(1100 1180) rotate(-30) scale(1.5)"/><use href="#lf" transform="translate(90 1190) rotate(60) scale(1.4)"/></g>
+
+<!-- leaves falling through the air -->
+<g fill="#d9863a">
+<use href="#lf" transform="translate(250 200) rotate(20) scale(1.3)"/><use href="#lf" transform="translate(420 300) rotate(-35) scale(1.1)"/><use href="#lf" transform="translate(560 170) rotate(60) scale(1.2)"/><use href="#lf" transform="translate(700 330) rotate(-10) scale(1.4)"/><use href="#lf" transform="translate(640 460) rotate(45) scale(1.0)"/><use href="#lf" transform="translate(190 420) rotate(-50) scale(1.2)"/>
+</g>
+<g fill="#b8522a">
+<use href="#lf" transform="translate(360 470) rotate(15) scale(1.1)"/><use href="#lf" transform="translate(500 420) rotate(-70) scale(1.0)"/><use href="#lf" transform="translate(790 230) rotate(30) scale(1.2)"/><use href="#lf" transform="translate(880 340) rotate(-20) scale(1.0)"/>
+</g>
+</svg>
