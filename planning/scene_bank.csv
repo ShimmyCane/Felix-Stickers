@@ -1,0 +1,201 @@
+key,category,subject,status
+meadow-sunrise,nature,meadow at sunrise; stone wall with ivy,idea
+pine-forest-winter,nature,pine forest in winter; frozen stream,idea
+bluebell-wood,nature,spring bluebell wood; old oak tree,idea
+palm-oasis,nature,desert oasis at dusk; stone well,idea
+alpine-lake,nature,mountain lake at dawn; snowy peak,idea
+sunflower-field,nature,late summer sunflower field; windmill,idea
+lavender-hills,nature,lavender hills; stone farmhouse,idea
+rainforest-canopy,nature,rainforest treetop walkway; hanging vines,idea
+bamboo-grove,nature,misty bamboo path; small pagoda roof,idea
+savanna-sunset,nature,savanna at sunset; acacia tree; distant animals,idea
+arctic-tundra,nature,tundra under aurora; lone pine,idea
+orchard-spring,nature,cherry orchard in spring; wooden ladder,idea
+marsh-reeds,nature,marsh with reeds; heron on a post,idea
+waterfall-pool,nature,rock pool under a waterfall; fern cliff,idea
+red-canyon,nature,red sandstone canyon; natural arch,idea
+hedgerow-lane,nature,country lane between hedgerows; gate,idea
+hill-sheep,nature,green hills with grazing sheep; dry stone wall,idea
+mossy-clearing,nature,forest clearing in fog; moss-covered stones,idea
+beech-wood-autumn,nature,beech wood in autumn; fallen leaves,idea
+mangrove-swamp,nature,mangrove swamp at low tide; egret,idea
+volcano-island,nature,green volcanic island; thin smoke; calm bay,idea
+glacier-valley,nature,glacier valley; meltwater stream,idea
+heather-moor,nature,purple heather moor; standing stone,idea
+grass-dunes,nature,grass-covered sand dunes at evening; wooden fence,idea
+primrose-stream,nature,spring woodland stream; primroses on the bank,idea
+toadstool-wood,nature,mushroom wood; dappled light; toadstool ring,idea
+willow-pond,nature,pond under a weeping willow; ducks,idea
+poppy-meadow,nature,wildflower meadow with poppies; butterflies,idea
+saguaro-desert,nature,cactus desert at sunset; red mesa,idea
+limestone-hills,nature,rounded limestone hills; winding river,idea
+jungle-temple,nature,jungle temple steps; vines and mossy stone,idea
+fern-gully,nature,fern gully; tree-fern canopy; stream,idea
+mossy-log-stream,nature,forest stream; mossy logs; stepping stones,idea
+puffin-cliffs,nature,seabird cliffs in summer; grass tops,idea
+village-green,town,village green in summer; duck pond; bench,idea
+market-square,town,market square in the morning; striped stalls; church clock,idea
+cobbled-street,town,old cobbled street; hanging lanterns; flower boxes,idea
+station-platform,town,country station platform; steam train arriving,idea
+canal-bridge,town,stone canal bridge; narrowboat,idea
+city-evening,town,city skyline at evening; lit windows,idea
+fire-station,town,fire station with a red engine; tall doors,idea
+bakery-street,town,bakery on a sunrise street; bread in the window,idea
+library-steps,town,library steps; tall arched windows,idea
+playground-park,town,playground in a park; slide and swings,idea
+zoo-gate,town,zoo entrance gate; winding paths,idea
+school-yard,town,school yard; bell tower; climbing frame,idea
+ice-rink-town,town,town ice rink at dusk; skaters; lamp posts,idea
+fairground-night,town,fairground at night; ferris wheel,idea
+castle-hill-town,town,hill town below a castle; red roofs,idea
+windmill-village,town,windmill village; sails turning,idea
+town-fountain,town,town square with a fountain; benches,idea
+canal-locks,town,canal locks; narrowboats; lock gates,idea
+glasshouse,town,botanical glasshouse; palm trees; paths,idea
+museum-steps,town,museum steps with columns; statues,idea
+viaduct,town,stone railway viaduct; arches; river below,idea
+bell-tower-square,town,square with a bell tower; pigeons,idea
+christmas-street,town,shopping street at Christmas; lights,idea
+mountain-chalets,town,mountain village of chalets in snow,idea
+kitchen-morning,home,kitchen in morning sun; wooden table; window,idea
+living-room-fire,home,cosy living room at dusk; fireplace; rug,idea
+bedroom-stars,home,child bedroom at night; star lamp; window,idea
+bathroom-bubbles,home,bathroom with blue tiles; bubbles; rubber duck,idea
+backyard-trampoline,home,back garden with trampoline; washing line,idea
+attic-playroom,home,attic playroom; sloped ceiling; toy shelves,idea
+conservatory,home,glass conservatory full of plants; wicker chairs,idea
+front-porch,home,front porch with swing; hanging baskets,idea
+nursery-moon,home,nursery with a moon lamp; soft clouds,idea
+birthday-dining,home,dining room with birthday cake; balloons,idea
+laundry-day,home,laundry day; washing line; garden gate,idea
+reading-nook,home,window reading nook; cushions; bookshelves,idea
+winter-cottage,home,cottage interior in winter; fire; snowy window,idea
+craft-room,home,craft room; paint pots; hanging paper,idea
+kitchen-baking,home,kitchen baking day; cookies cooling,idea
+art-studio,home,kids art studio; easels; paint splashes,idea
+music-room,home,music room with a piano; sheet music; sunlight,idea
+pantry-jars,home,pantry with jars; baskets; sunlight,idea
+hallway-coats,home,hallway with coat hooks; boots; wallpaper,idea
+sunroom-breakfast,home,sunroom breakfast; teapot; bright sky,idea
+toy-shop-window,home,toy shop window at night; teddy bears,idea
+blanket-den,home,blanket fort den; fairy lights,idea
+kelp-forest,sea,kelp forest; sunlit water; fish,idea
+rockpools,sea,rocky shore rockpools at low tide; anemones,idea
+sandy-beach-sunset,sea,sandy beach at sunset; sandcastle; footprints,idea
+sailing-bay,sea,sailing yacht in a bay; white sails,idea
+pirate-cove,sea,pirate cove; wooden ship; treasure chest,idea
+ocean-whales,sea,ocean surface; whales breaching,idea
+polar-ice,sea,polar ice floes; seals,idea
+pier-evening,sea,fishing pier at evening; gulls,idea
+promenade,sea,seaside promenade; deckchairs; bunting,idea
+shipwreck,sea,underwater shipwreck; coral and sponges,idea
+river-kayak,sea,river bend; kayak; willows,idea
+cove-village,sea,seaside village in a cove; fishing boats,idea
+dolphin-sea,sea,open sea with dolphins jumping,idea
+surf-beach,sea,surf beach; lifeguard tower; kites,idea
+sunken-city,sea,sunken city in a lagoon; glowing coral,idea
+ferry-port,sea,ferry port; ferry at the quay; cranes,idea
+boatyard,sea,boatyard; wooden hulls; ropes,idea
+turtle-beach,sea,turtle nesting beach at night; moon,idea
+jellyfish-lagoon,sea,jellyfish lagoon; soft light,idea
+moon-earthrise,sky,moonscape with Earth rising; craters,idea
+ringed-planet,sky,planet with rings; distant stars,idea
+balloon-dawn,sky,hot air balloons at dawn; valley mist,idea
+rainbow-meadow,sky,meadow after rain; double rainbow,idea
+starry-hills,sky,hills under a starry night sky; shooting star,idea
+cloud-city,sky,city above the clouds at sunset,idea
+aurora-forest,sky,forest under aurora; frozen lake,idea
+kite-hill,sky,hill with kites flying; wind; sheep,idea
+observatory,sky,observatory dome at night; telescope; comet,idea
+ridge-sunrise,sky,mountain ridge at sunrise; clouds in valleys,idea
+hillside-sun,sky,hillside under a big sun; wildflowers,idea
+bridge-moon,sky,stone bridge under a full moon,idea
+vineyard-harvest,farm,vineyard at harvest; rows of vines; cart,idea
+chicken-yard,farm,chicken yard; hen house; feeder,idea
+pumpkin-patch,farm,pumpkin patch in October; scarecrow,idea
+strawberry-field,farm,strawberry field; straw bales; sun,idea
+dairy-cows,farm,dairy farm with cows; milk churn; barn,idea
+beehives,farm,beekeeper meadow; hives; clover,idea
+corn-maze,farm,corn field; scarecrow; crows,idea
+pig-pen,farm,muddy pig pen; wooden gate; puddles,idea
+market-stall,farm,vegetable market stall; crates of fruit,idea
+ice-cream-van,farm,ice cream van in a park; children,idea
+picnic-meadow,farm,picnic blanket in a meadow; basket; tree,idea
+roadside-fruit,farm,roadside fruit stall; honesty box,idea
+pond-picnic,farm,fishing pond; picnic table; reeds,idea
+village-oven,farm,village bread oven; flour sacks,idea
+candy-shop,farm,candy shop street; striped awning,idea
+steam-countryside,transport,steam train through countryside; bridge,idea
+red-bus-street,transport,red bus on a city street; shops,idea
+dinghy-lake,transport,sailing dinghy on a lake; reeds,idea
+tractor-harvest,transport,tractor in a harvest field; trailer,idea
+airfield,transport,small plane at an airfield; hangar,idea
+tram-street,transport,tram on a tree-lined street,idea
+river-ferry,transport,ferry crossing a river; banks with houses,idea
+tugboat-river,transport,tugboat on a river; barges,idea
+bike-lane,transport,bicycle path through a park; bikes,idea
+cable-car,transport,cable car over a mountain valley,idea
+rescue-helicopter,transport,helicopter over a field; landing pad,idea
+vintage-garage,transport,vintage car in a garage; tools; oil drum,idea
+snowplough,transport,snowplough on a winter road; snowbanks,idea
+rocket-pad,transport,rocket on a launch pad; clouds of steam,idea
+airship-hangar,transport,airship in a hangar; ropes; workers,idea
+regatta,transport,motorboat regatta on a river; flags,idea
+spring-puddles,weather,spring rain; puddles; umbrellas,idea
+summer-storm,weather,summer thunderstorm over a field; lightning,idea
+frost-trees,weather,winter frost on trees; low sun,idea
+autumn-rain-street,weather,autumn rain on a street; lamp posts; reflections,idea
+snowy-night-forest,weather,snowy forest at night; lantern on a path,idea
+sandstorm,weather,sandstorm across a desert; sun through haze,idea
+foggy-moor,weather,foggy moor at dawn; standing stones,idea
+rainy-city-night,weather,rainy city at night; neon reflections,idea
+heat-haze-road,weather,country road in heat haze; poppies,idea
+first-frost,weather,first frost on a garden; cobwebs,idea
+mountain-blizzard,weather,mountain cabin in a blizzard; warm window,idea
+spring-thaw,weather,spring thaw; river breaking ice,idea
+fireflies,weather,summer evening with fireflies; lanterns,idea
+winter-lake,weather,frozen lake with skaters; warm huts,idea
+monsoon-village,weather,monsoon village; wet roofs; river,idea
+dragon-valley,fantasy,friendly dragon in a valley; cave; flowers,idea
+fairy-glade,fantasy,fairy woodland glade; glowing mushrooms,idea
+unicorn-meadow,fantasy,unicorn meadow; rainbow; flowers,idea
+giant-mushrooms,fantasy,forest of giant mushrooms; tiny doors,idea
+castle-clouds,fantasy,castle above the clouds,idea
+magic-library,fantasy,magic library; floating candles; tall shelves,idea
+crystal-cave,fantasy,underground crystal cave; soft glow,idea
+floating-islands,fantasy,floating islands; waterfalls; bridges,idea
+lantern-tree,fantasy,tree hung with lanterns at night,idea
+wizard-tower,fantasy,wizard tower on a hill; stars,idea
+moonlit-orchard,fantasy,enchanted orchard in moonlight; glowing fruit,idea
+storybook-castle,fantasy,storybook castle with a moat; drawbridge,idea
+candy-hills,fantasy,candy land hills; lollipop trees,idea
+clockwork-town,fantasy,clockwork town square; giant clock,idea
+ruins-meadow,fantasy,castle ruins in a meadow; sheep,idea
+dinosaur-ferns,fantasy,dinosaur valley; giant ferns; river,idea
+palm-island,fantasy,tropical island with palms; lagoon,idea
+night-market,fantasy,night market with lanterns; stalls,idea
+farm,farm,sunny farmyard; red barn; hay bales; wooden fence,scene-drawn
+snow-village,town,snowy village at first light; small church with spire,scene-drawn
+jungle-river,nature,jungle river at dawn; fallen log bridge; waterfall,scene-drawn
+autumn-park,town,city park in autumn; bandstand; curved path,scene-drawn
+harbour,sea,fishing harbour on a still morning; stone lighthouse,set
+workshop,home,toy maker's workshop; afternoon sun,set
+forest-picnic,nature,forest picnic clearing; hollow log; birds,idea
+glacier-cave,nature,ice cave in a glacier; blue light,idea
+tea-garden,home,Japanese tea garden; stone lantern; koi pond,idea
+tree-farm,farm,Christmas tree farm; rows of firs; sledge,idea
+river-island,nature,river island with a single tree; geese,idea
+rice-terraces,nature,rice terraces at dawn; farmers' huts,idea
+harbour-market,town,fish market on the quay; crates; gulls,idea
+prairie-barn,farm,prairie farm; grain silo; windmill,idea
+cliff-path,nature,coastal cliff path; gorse; sea below,idea
+flower-market,town,flower market stall; buckets of tulips,idea
+forest-train,transport,toy train through a forest tunnel; trees,idea
+alpine-meadow,nature,alpine meadow with gentian; cowbells; peak,idea
+seaweed-cove,sea,rock cove with seaweed; crabs; tide,idea
+space-garden,sky,garden on a space station; plants; Earth through glass,idea
+lake-dock,nature,wooden lake dock at dusk; rowboat; loons,idea
+city-rooftops,town,rooftops at dawn; pigeons; chimney pots,idea
+castle-garden,fantasy,castle garden; topiary animals; fountain,idea
+hot-spring,nature,hot spring; steam; snowy banks,idea
+vintage-seaside,sea,vintage seaside pier with bathing huts; sand; bunting,idea
