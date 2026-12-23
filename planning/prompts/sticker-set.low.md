@@ -48,7 +48,7 @@ STEP 6. Name the two weakest. Delete their drawing code and write it again with 
 
 STEP 7. Do STEP 6 once more, with the two that are weakest now. Copy to v3.js.
 
-STEP 8. The six together must stay under 48 KB, about 8 KB each. If over, use fewer fur strokes, never fewer parts.
+STEP 8. The six together must stay under the limit the build prints (64 to 80 KB). Simple things take 4 to 8 KB, furry animals 12 to 18. If over, use fewer fur strokes, never fewer parts.
 
 STEP 9. Finish when the last line of the build says "ok".
 

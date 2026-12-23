@@ -1,82 +1,48 @@
-const {S,A,R,furry,leaves,tuft,flow,mix}=require('../../tools/draw.js');
-const a=A(1200,1200);
-
-// 1. Sky: soft blue at the top to pale peach-cream at the horizon (y 470); one long thin cloud bank y 330-380
-a.raw(`<rect width="1200" height="1200" fill="${a.lg(0,0,0,470,['#7fb2d6',0],['#b9d6e6',.45],['#e4eee9',.78],['#fbe6cf',1])}"/>`);
-a.soft(1260,440,420,230,'#fff3da',1);
-a.streak(600,356,1240,30,'#fff8f0',.95).streak(420,344,760,16,'#fffdf7',.8).streak(900,368,640,12,'#e9d3c8',.45);
-
-// 2. Far: a row of low snowy mountains, 60-110 high, x 0-700, pale blue with cream sunlit right faces
-a.ridge(-20,720,470,62,'#c9dde9',{peaks:7,rough:1});
-a.peak([110,372],470,-30,250,{col:['#b3cde0','#fbeedb'],snow:.5,air:'#e6eff4'});
-a.peak([300,394],470,170,420,{col:['#b9d2e2','#fbf0de'],snow:.5,air:'#e6eff4'});
-a.peak([470,360],470,330,620,{col:['#b0c9de','#fbeedb'],snow:.6,air:'#e6eff4'});
-a.peak([640,386],470,520,760,{col:['#bcd3e3','#fcf2e2'],snow:.5,air:'#e6eff4'});
-
-// 3. Sea: calm, from y 470 down; blue-grey far, deep green-blue near, with thin flat horizontal glints
-const sea=S([[-20,470,1],[1220,470,1],[1220,1220,1],[-20,1220,1]]);
-a.p(sea,a.lg(0,470,0,1200,['#b4cbd3',0],['#8fb4bf',.2],['#4f8d97',.55],['#23636d',1]));
-{let lit='',dark='';for(let i=0;i<70;i++){const u=R(),y=470+730*u*u,k=(y-470)/730,x=R(-20,1200),w=10+46*k*R(.6,1.2);const t=`M${Math.round(x)} ${Math.round(y)}h${Math.round(w)}`;i%3?lit+=t:dark+=t}
- a.clip(sea,()=>{a.line(lit,'#eef9fb',2.5,.7);a.line(dark,'#1b5661',2.5,.5)})}
-
-// 5. Small arch berg, x 160-330, waterline y 560, 90 high (drawn before the big berg: it is further off in the same sea)
-{const out=S([[160,560],[166,520],[186,490],[220,472],[258,474],[292,492],[316,520],[330,560],[246,566]]);
- const hole=S([[204,574],[206,532],[222,512],[245,504],[268,512],[284,532],[286,574]]);
- a.soft(140,566,90,12,'#3d6f84',.45);
- a.p(out.d+' '+hole.d,a.lg(160,0,330,0,['#c2e9ee',0],['#f7fcfa',.45],['#e4f5f4',.7],['#8fcad2',1]),'fill-rule="evenodd"');
- a.clip(out,()=>{a.soft(176,540,26,60,'#5fb1bd',.6).soft(318,540,22,50,'#fbfdf8',.8);a.line('M212 500L222 522L214 540','#8fc7d0',2,.8).line('M296 520L290 540','#8fc7d0',2,.7)});
- a.soft(245,564,110,14,'#2f8f97',.6);}
-
-// 4. Large iceberg, middle distance: waterline y 600, top peak (820,300), second lower peak (1000,410)
-// Eight to ten flat facets, fanned from one inner point: cream where they face right, blue to turquoise where they face left
-const RIM=[[690,600],[748,430],[820,300],[900,372],[1000,410],[1064,510],[1090,600],[990,604],[870,602],[760,602]];
-const berg=S(RIM.map(p=>[p[0],p[1],1]));
-const C=[860,520];
-// glow under the water and the shadow the berg throws to the left
-a.soft(640,650,120,42,'#3f6f8c',.4);
-a.soft(900,650,230,62,'#6ff0e0',.75).soft(750,640,120,36,'#8ff3e6',.6);
-a.p(S([[700,606,1],[1090,606,1],[1100,640],[1010,668],[880,668],[760,652],[700,630]]),a.lg(0,600,0,680,['#5fd0c8',0],['#4fbfc0',.55],['#2f8f9a',1]),'opacity=".55"');
-// facet colours, left to right, lightly varied
-const FC=['#8ed2d4','#b3e3e6','#dff1ee','#fbf3dc','#fdf6e4','#f4e6c6','#f9efd6','#f2eddb','#c9ebeb','#9ad9da'];
-for(let i=0;i<RIM.length;i++){const p=RIM[i],q=RIM[(i+1)%RIM.length];
- a.p(S([[C[0],C[1],1],[p[0],p[1],1],[q[0],q[1],1]]),mix(FC[i],'#ffffff',R(0,.12)))}
-// wave-cut notch along the waterline, clipped inside the berg
-a.clip(berg,()=>{const top=[[690,596],[760,592],[830,598],[900,590],[980,596],[1040,590],[1090,596]],bot=[[1090,612],[1040,606],[980,614],[900,606],[830,616],[760,606],[690,612]];
- a.p(S(top.concat(bot)),'#5fb0bb','opacity=".7"');a.line('M690 614Q760 608 830 618T980 616T1090 612','#ffffff',3,.6)});
-// broken reflection under the berg
-{let c='',d='';for(let i=0;i<14;i++){const x=R(730,1060),y=R(618,690),w=R(20,70),t=`M${Math.round(x)} ${Math.round(y)}h${Math.round(w)}`;i%2?c+=t:d+=t}a.line(c,'#fff1d2',3.5,.6).line(d,'#7fe0d6',3,.6)}
-
-// 6. Ice floes: flat plates with a blue-green side edge 8-25 thick, bigger as they come nearer (far to near)
-const floe=(cx,cy,w,t)=>{const h=w*.3,P=[];for(let i=0;i<11;i++){const q=i/11*6.2832;P.push([cx+w/2*Math.cos(q)*(1+R(-.1,.06)),cy+h/2*Math.sin(q)*(1+R(-.16,.16))])}
- a.soft(cx-w*.42,cy+t+h*.35,w*.36,h*.4,'#2f5f73',.35);
- a.p(S(P.map(p=>[p[0],p[1]+t])),a.lg(cx-w/2,0,cx+w/2,0,['#2f7f88',0],['#5cb7b7',1]));
- a.p(S(P),a.lg(cx-w/2,0,cx+w/2,0,['#d7ecef',0],['#ffffff',.55],['#fbf4e4',1]));
- a.line(`M${Math.round(cx-w*.2)} ${Math.round(cy-h*.12)}q${Math.round(w*.1)} ${Math.round(-h*.12)} ${Math.round(w*.22)} ${Math.round(-h*.04)}`,'#9fcfd6',2,.7);};
-floe(470,612,90,8);
-floe(590,690,170,12);
-floe(180,715,230,16);
-floe(960,735,270,18);
-floe(700,800,300,22);
-floe(330,850,420,25);
-
-// 7. Foreground: big snow-covered ice shelf from y 930 (left) to 1010 (right) down, front edge with a turquoise cut 30 high
-const top=[[-20,934],[120,940],[260,948],[420,958],[600,970],[780,984],[940,996],[1080,1004],[1220,1014]];
-a.p(S(top.concat([[1220,1220,1],[-20,1220,1]])),a.lg(0,930,0,1220,['#ffffff',0],['#f1f7fa',.4],['#d4e5ee',1]));
-const cutTop=top.map((p,i)=>i===0||i===top.length-1?[p[0],p[1],1]:p),cutBot=top.slice().reverse().map((p,i,arr)=>{const q=[p[0],p[1]+30];return i===0||i===arr.length-1?[q[0],q[1],1]:q});
-a.p(S(cutTop.concat(cutBot)),a.lg(0,926,0,960,['#8fdcd5',0],['#55b9b8',1]));
-a.line(S(top,false),'#ffffff',2,.8);
-const shelf=S(top.concat([[1220,1220,1],[-20,1220,1]]));a.clip(shelf,()=>{a.fur(shelf,70,-4,26,'#c3d7e2',2,.35,{jit:8,gap:14});a.fur(shelf,14,-2,34,'#ffffff',2.5,.7,{jit:6,gap:30})});
-// wind ridges in the snow (right and bottom, kept off the middle), and sparkling points
-{const rd=['M760 1050Q930 1028 1200 1058','M820 1150Q1000 1126 1200 1160','M640 1192Q860 1178 1100 1200','M1000 1010Q1100 1002 1200 1020'];
- a.line(rd.join(''),'#c3d7e2',4,.8);a.line('M600 1080Q700 1066 800 1084M660 1020Q760 1008 880 1024M940 1210Q1050 1194 1200 1200','#c9dbe5',3,.7);a.line(rd.map(s=>s.replace(/(\d+) (\d+)/g,(m,x,y)=>`${x} ${+y-3}`)).join(''),'#ffffff',2,.8);}
-for(let i=0;i<22;i++){const x=i<16?R(780,1190):R(560,760),y=i<16?R(1030,1190):R(1150,1200);a.e(x,y,2.6,1.6,'#ffffff',0,.9)}
-for(const[x,y]of[[900,1040],[1140,1080],[1040,1170],[600,1196]])a.line(`M${x-7} ${y}h14M${x} ${y-7}v14`,'#ffffff',1.6,.85);
-// seal breathing hole at (860,1100), 150 wide: dark water inside a wet rim
-{const rim=[],hole=[];for(let i=0;i<10;i++){const q=i/10*6.2832;rim.push([860+80*Math.cos(q),1100+31*Math.sin(q)]);hole.push([860+75*Math.cos(q),1100+25*Math.sin(q)])}
- a.soft(860,1104,96,40,'#fbfffd',.6);
- a.p(S(rim),'#a9e6e2','opacity=".95"');
- a.p(S(hole),a.rg(850,1094,90,'#2a6b7a','#0d2e3d'));
- a.line('M790 1090Q860 1066 934 1088','#ffffff',3,.7);
- a.line('M800 1110Q860 1126 926 1108','#7fd4d0',3,.8);}
-
+// Arctic bay, pale low sun outside the picture on the right: warm cream on right faces, blue on left faces, shadows fall to the left. The far shore and the bergs are really mirrored in the calm water.
+const {S,A,R,furry,leaves,tuft,flow,mix,n,inPoly}=require('../../tools/draw.js');
+const a=A(1200,1200),r=Math.round;
+// 1. sky
+a.raw(`<rect width="1200" height="500" fill="${a.lg(0,0,0,470,['#6fa6d3',0],['#aacfe6',.42],['#e3e9e6',.76],['#fce3c6',1])}"/>`);a.soft(1230,420,520,260,'#fff0cd',1);
+a.streak(620,354,1300,34,'#fff4e6',.9).streak(340,338,760,18,'#fffdf7',.75).streak(900,372,680,12,'#e3c3bd',.45).streak(260,150,520,22,'#ffffff',.4).streak(840,90,420,14,'#ffffff',.35);
+// 2. sea first, then everything that stands in it is drawn with its mirror image
+a.raw(`<rect y="470" width="1200" height="740" fill="${a.lg(0,470,0,1100,['#e6d9cc',0],['#a9c9d3',.14],['#5f9cab',.42],['#256a7a',.75],['#17505f',1])}"/>`);
+a.reflect(470,()=>{const pk=(x0,x1,px,py,c)=>{const s=S([[x0,470,1],[x0+(px-x0)*.4,470-(470-py)*.45],[px-8,py+6],[px,py,1],[px+(x1-px)*.35,470-(470-py)*.55],[x1,470,1]]);a.p(s,a.lg(0,py,0,470,c[0],c[1]));a.clip(s,()=>{a.p(S([[px,py,1],[px-6,py+22],[px+6,py+44],[px-8,py+70],[px+4,472,1],[x1,472,1],[x1,py,1]]),'#fdf0db','opacity=".9"');let d='',l='';for(let i=0;i<7;i++){const x=R(x0+20,px),y=R(py+30,460);d+=`M${r(x)} ${r(y)}l-12 16l3 14`;const X=R(px,x1-10),Y=R(py+36,460);l+=`M${r(X)} ${r(Y)}l10 14l-3 14`}a.line(d,'#8fb0cf',4,.6).line(l,'#d9c9c3',4,.6)})};
+ a.ridge(-20,1220,472,40,'#c6d8e6',{peaks:9,rough:.8});for(const q of[[-60,150,40,366],[110,330,226,350],[290,470,372,384],[420,640,520,362],[600,760,680,404]])pk(...q,['#c3d9ea','#a5c3dc']);a.soft(330,468,420,14,'#fdeedd',.85)},{op:.5,squash:.55});
+{const L=['','',''];for(let i=0;i<90;i++){const u=R(),y=484+520*u*u,k=(y-470)/520,x=R(-20,1180),w=R(16,60)*(.3+k),h=.6+2.500*k;L[i%3]+=`M${r(x)} ${r(y)}q${r(w/2)} ${n(-h)} ${r(w)} 0q${r(-w/2)} ${n(h)} ${r(-w)} 0`}a.p(L[0]+L[1],'#f3fbf9','opacity=".55"').p(L[2],'#174f5e','opacity=".45"');a.soft(1120,560,260,60,'#fff0cf',.75)}
+// a berg is planes of ice: a warm sunlit side, a pale top, a blue shaded side, then cracks and a wet notch at the water
+const face=(p,c0,c1,x)=>{const s=S(p.map(q=>[q[0],q[1],1]));const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);a.p(s,a.lg(Math.min(...xs),Math.min(...ys),x?Math.max(...xs):Math.min(...xs),Math.max(...ys),c0,c1));return s};
+// 5. arch berg, far left
+a.soft(228,574,150,18,'#3f97a5',.5);
+a.reflect(560,()=>{const o='M150 560L158 516L176 486L196 474L214 446L250 438L278 452L306 462L322 494L338 520L346 560H298L294 534L280 512L256 502L232 510L216 530L210 560Z';a.p(o,a.lg(150,0,346,0,['#8fc3db',0],['#c9e4ee',.4],['#fbf6ea',.72],['#fff0d6',1]));a.p('M214 446L250 438L278 452L306 462L270 470L232 466L196 474Z','#ffffff').p('M210 560L216 530L232 510L256 502L280 512L294 534L298 560L286 560L280 536L262 520L240 526L230 542L228 560Z','#6fb6c9');a.line('M176 486l10 26l-8 30M306 462l-6 24l12 20M322 494l-10 22','#a9cfdd',2.500,.8);a.line('M150 557H212M296 557H346','#4f9fae',5,.7)},{op:.42,squash:.5});
+// 4. great berg
+a.soft(880,640,260,54,'#5fe0d3',.7);
+a.reflect(604,()=>{
+ face([[676,604],[700,520],[724,500],[748,420],[786,366],[806,300],[826,330],[820,410],[838,500],[826,604]],'#9ccbe2','#5fa9c4');
+ face([[806,300],[846,322],[874,376],[918,400],[930,470],[906,540],[914,604],[826,604],[838,500],[820,410],[826,330]],'#fffaf0','#f0dcc3',1);
+ face([[914,604],[906,540],[930,470],[964,424],[996,404],[1000,470],[984,540],[992,604]],'#b9dcea','#79bace');
+ face([[996,404],[1040,424],[1064,486],[1092,520],[1108,604],[992,604],[984,540],[1000,470]],'#fff9ec','#f3dfc6',1);
+ face([[676,604],[700,520],[724,500],[742,540],[738,604]],'#c6e3ee','#7fbdd2');face([[724,500],[748,420],[768,470],[742,540]],'#d6ecf3','#9ccbe0');face([[846,322],[874,376],[918,400],[884,430],[856,390]],'#ffffff','#fff6e4');face([[838,500],[884,430],[906,540],[870,570]],'#f6e3cb','#e9cfb6');face([[1040,424],[1064,486],[1034,520],[1016,456]],'#ffffff','#fdf0dc');face([[786,366],[806,300],[820,410],[800,440]],'#bfdfec','#8fc3d9');
+ a.line('M748 420l20 50l-26 70M786 366l14 74l-12 60l14 60M700 520l24 24M874 376l-18 54l28 40l-14 60M930 470l-24 70M1016 456l18 64l-14 50M964 424l8 50l-16 60','#7fb3c9',2.200,.55).line('M808 304l20 30l-4 70M848 324l26 52l42 24M998 406l42 18l24 62','#ffffff',4,.9);
+ a.p('M676 604L680 590L738 586L826 592L914 586L992 592L1104 588L1108 604Z','#4fb0ba','opacity=".8"');a.line('M680 589L738 585L826 591L914 585L992 591L1104 587','#eafcf8',3,.9)},{op:.45,squash:.62});
+a.line('M664 610h470M690 622h120M900 618h150','#eafcf8',3,.6);
+{let d='';for(let i=0;i<22;i++){const y=R(626,780),x=R(690,1060);d+=`M${r(x)} ${r(y)}q${r(R(20,44))} -3 ${r(R(50,96))} 0`}a.line(d,'#4f9fae',4,.5)}
+// 6. floes: broken plates, angular, snow on top, a thick wet edge below, a few with a hummock
+const floe=(cx,cy,w,t,sd)=>{const h=w*.27,m=11,P=[];for(let i=0;i<m;i++){const g=i/m*6.283+R(-.16,.16),u=R(.84,1.1);P.push([cx+Math.cos(g)*w/2*u,cy+Math.sin(g)*h/2*u,i%3?1:0])}const dn=k=>P.map(p=>[p[0]*1,p[1]+k,p[2]]);
+ a.soft(cx-w*.06,cy+t*2.200+h*.3,w*.56,h*.5,'#7fe3da',.45);a.p(S(dn(t*1.900)),'#8fe6de','opacity=".5"');a.p(S(dn(t)),a.lg(cx-w/2,0,cx+w/2,0,['#2f7f95',0],['#4fb0ba',.5],['#b9ecdf',1]));a.line(S(dn(t*.5)),'#eafcf8',n(t*.14),.35);
+ const s=S(P);a.p(s,a.lg(cx-w/2,cy-h/2,cx+w/2,cy+h/2,['#d3e6f1',0],['#f6fafb',.45],['#fff6e6',1]));a.clip(s,()=>{for(let i=0;i<4;i++)a.soft(cx+R(-.35,.2)*w,cy+R(-.3,.3)*h,w*.2,h*.12,i%2?'#ffffff':'#b3d0e2',.7,-3);let d='';for(let i=0;i<Math.round(w/40);i++){const x=cx+R(-.4,.2)*w,y=cy+R(-.35,.4)*h;d+=`M${r(x)} ${r(y)}q${r(w*.08)} ${n(-h*.06)} ${r(w*.18)} ${n(R(-.02,.05)*h)}`}a.line(d,'#a9c9dc',n(1+w/200),.7)});a.line(s,'#ffffff',n(1+w/190),.8);
+ if(sd){const X=cx+sd*w*.24,Y=cy-h*.12,q=w*.12;face([[X-q,Y],[X-q*.5,Y-q*.7],[X+q*.1,Y-q],[X+q*.1,Y+q*.12]],'#b3d6e8','#8fc0d8');face([[X+q*.1,Y-q],[X+q*.7,Y-q*.5],[X+q,Y],[X+q*.1,Y+q*.12]],'#fffdf6','#f6e3cb')}};
+floe(470,622,96,6,0);floe(80,650,130,8,1);floe(610,690,180,10,-1);floe(1130,716,190,11,0);floe(196,742,250,14,1);floe(930,768,250,14,0);floe(660,838,250,16,1);floe(330,872,410,22,-1);floe(1080,880,220,17,0);
+for(let i=0;i<22;i++){const y=R(620,900),x=R(20,1180),q=(y-540)/360*R(6,14);a.p(`M${n(x-q)} ${n(y)}l${n(q*.6)} ${n(-q*.5)}l${n(q)} ${n(q*.1)}l${n(q*.5)} ${n(q*.45)}l${n(-q*1.200)} ${n(q*.35)}Z`,i%3?'#f3faf9':'#b9dcea')}
+// 7. ice shelf: lip, turquoise cut, sculpted snow
+const top=[[-20,934,1],[70,928],[160,944,1],[260,938],[380,960,1],[500,956],[610,976,1],[740,972],[850,994,1],[980,990],[1090,1012,1],[1220,1006,1]];
+const cut=S([...top,[1220,1070,1],[1090,1066,1],[850,1046,1],[610,1026,1],[380,1006,1],[160,988,1],[-20,976,1]]);
+a.soft(560,962,700,24,'#0f4a5c',.45,3);a.p(cut,a.lg(0,930,0,1060,['#e3f6f3',0],['#7fd6d3',.4],['#2f95a5',1]));a.clip(cut,()=>{let d='',l='';for(let i=0;i<50;i++){const x=R(-10,1200),y=930+x*.07+R(8,40);d+=`M${r(x)} ${r(y)}l${r(R(-6,6))} ${r(R(10,30))}`;if(i%2)l+=`M${r(x+5)} ${r(y)}l${r(R(-6,6))} ${r(R(8,22))}`}a.line(d,'#1f7f92',2.500,.5).line(l,'#f3fffc',2.500,.6)});
+const lip=top.map(p=>[p[0],p[1]+22+R(-3,8),p[2]]);
+a.land(lip.map(p=>[p[0],p[1]]),['#ffffff','#eaf2f8','#bcd4e6'],{blades:0,mottle:0,horizon:860});a.line(S(lip,false),'#ffffff',9,.95);
+// drifts: long low forms, blue on the left side, cream on the right
+for(const[x,y,w,h]of[[170,1040,230,24],[520,1060,210,20],[1010,1070,190,22],[330,1130,330,34],[760,1176,360,34],[1150,1150,200,34],[60,1180,240,34]]){const s=S([[x-w/2,y,1],[x-w*.2,y-h*.7],[x+w*.1,y-h],[x+w*.32,y-h*.5],[x+w/2,y,1],[x,y+h*.35]]);a.p(s,a.lg(x-w/2,0,x+w/2,0,['#a9c8e0',0],['#dbe8f2',.45],['#fffaf0',.7],['#fdf0dc',1]),'opacity=".85"');a.line(`M${n(x-w*.2)} ${n(y-h*.7)}Q${x} ${n(y-h*1.050)} ${n(x+w*.32)} ${n(y-h*.5)}`,'#ffffff',3,.9)}
+{let d='',l='';for(let i=0;i<44;i++){const x=R(-20,1160),y=R(1030,1195),w=R(50,150);d+=`M${r(x)} ${r(y)}q${r(w/2)} ${r(R(-9,-3))} ${r(w)} ${r(R(-2,4))}`;l+=`M${r(x+5)} ${r(y+4)}q${r(w/2)} ${r(R(-9,-3))} ${r(w*.9)} ${r(R(-2,4))}`}a.line(d,'#a9c6dd',2.200,.55).line(l,'#ffffff',2.500,.8)}
+// breathing hole: thick broken rim, dark water, slush
+{const e=(q,k,j,dy=0)=>S([0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>{const g=i/13*6.283,u=q*(1+R(-j,j));return[866+Math.cos(g)*u,1106+dy+Math.sin(g)*u*k]}));a.soft(850,1114,130,44,'#8fb8d3',.55);a.p(e(102,.37,.06),a.lg(764,0,968,0,'#b9d6e8','#ffffff','#fff6e6'));a.p(e(80,.33,.05),a.lg(0,1078,0,1136,['#3f97a5',0],['#a9e6e0',1]));const h=e(73,.3,.05,5);a.p(h,a.lg(0,1086,0,1134,['#0c2c3c',0],['#1f6272',1]));a.clip(h,()=>a.line('M806 1112q30-7 62 0M860 1124q30-6 60 0M850 1100q20-4 40 0','#b9ecea',3,.7));for(let i=0;i<9;i++){const g=R(0,6.28);a.e(866+Math.cos(g)*92,1108+Math.sin(g)*36,R(4,8),R(3,5),'#ffffff')}}
+{let d='';for(const[x,y,q]of[[640,1100,8],[960,1180,9],[1100,1104,8],[430,1186,7],[230,1080,7],[1050,1040,6]])d+=`M${x} ${y-q}Q${x+1} ${y-1} ${x+q} ${y}Q${x+1} ${y+1} ${x} ${y+q}Q${x-1} ${y+1} ${x-q} ${y}Q${x-1} ${y-1} ${x} ${y-q}Z`;a.p(d,'#ffffff')}
 module.exports=a;

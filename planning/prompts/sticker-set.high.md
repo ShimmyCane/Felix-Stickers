@@ -8,7 +8,7 @@ Read first: planning/sticker_tools.md (its Traps section is why past stickers fa
 
 Before drawing each one, decide its silhouette: the pose or angle that shows what is unique, and what it might be mistaken for. Trace that outline yourself wherever a frame in tools/draw_life.js would flatten it; use a frame only when the animal truly stands, sits or perches the way the frame does, and then build the species over it.
 
-Write art/KEY/stickers-PART.js with six stickers. Spend the 48 KB (all six together) where the eye goes: head, hands, working parts.
+Write art/KEY/stickers-PART.js with six stickers. Spend the size limit (the build prints it, 64 to 80 KB for all six) where the eye goes: head, hands, working parts.
 
 Check with `node tools/build_set.js KEY look PART /tmp/fs-scratch/KEY-PART` and open the PNG it names; the black shapes are the silhouettes. Put an id last to see one large, and look at every sticker large at least once. Redraw from the outline whatever is weakest until no sticker is clearly worse than the others. Keep a copy of each round in /tmp/fs-scratch/KEY-PART. Finish with the build printing "ok".
 

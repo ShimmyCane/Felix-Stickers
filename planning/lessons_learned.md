@@ -3,9 +3,21 @@
 What the batch of 20 new sets (December 23) taught us. Written for the next person who draws a set, and for anyone asked to help improve the prompts. The prompts themselves are in `planning/prompts/` and open from the settings page (Prompts for new sets).
 
 ## Where things stand
-- **Scenes:** 12 of 20 drawn. Eight sets have a scene and both sticker halves (bamboo-grove, dinosaur-ferns, fire-station, grass-airfield, polar-ice, savanna-sunset, storybook-castle, willow-pond). Four have a scene only (baking-kitchen, cactus-desert, kelp-forest, rockpool-shore). Eight have nothing yet (alpine-meadow, blossom-orchard, lake-camp, market-stall, moon-walk, rainforest-canopy, sandy-beach, station-platform).
+- **Backgrounds come first.** The scene is what makes a set; stickers follow it.
+- **Scenes:** 18 of 20 drawn. Left: alpine-meadow and blossom-orchard. Plainest now: grass-airfield, fire-station and baking-kitchen.
+- **Stickers:** 12 sets have both halves. The rest have none: baking-kitchen, cactus-desert, kelp-forest, rockpool-shore, moon-walk, rainforest-canopy, alpine-meadow, blossom-orchard.
+- **Before these can go in the book:** four halves are over the size limit (bamboo-grove a 95 KB, dinosaur-ferns a 88, savanna-sunset a 111, storybook-castle a 87). Three stickers touch the edge of their box (arctic fox, lion, meerkat).
+- **Weak stickers to redraw:** market stall (peppers look like teeth, radishes, cauliflower), sandy beach (beach ball, deckchair).
 - **Not in the book.** None of the 20 sets is in `index.html` yet, so the book plays as it did before.
-- **Weak stickers to redraw:** polar ice (walrus, seal pup, arctic fox, beluga, puffin), savanna (elephant), willow pond (ducklings), fire station (helmet, one truck), dinosaur ferns (velociraptor), airfield (glider, propeller), castle (war-horse, shield), bamboo (snow monkey).
+
+## What the background round taught us (three tiers, side by side)
+1. **The medium tier matched the best scenes** (lake-camp, station-platform) when its plan had one strong idea: a sunset mirrored in a lake, a railway running away from us. Perspective and one light did more than detail.
+2. **The low tier followed the plan's numbers and stopped there.** Its scenes were correct lists of objects on flat ground: an oval pool, a pill-shaped moat, a sand patch like a rug. Its prompt now gives the layers in order and a list of shapes that failed.
+3. **Weak scenes were weak in the ground, not in the objects.** Rolls of land (`a.land`), real mirrors (`a.reflect`) and one good drawing placed many times (`a.sym`, `a.place`) fixed most of them.
+4. **Point to a finished scene of the same kind.** The one woods example did not help with water, buildings or ice. The guide now has a table of which scene to read.
+5. **The limit of 105 KB was starving the scenes.** It is now 160 KB, 290 KB for the whole set file.
+6. **A tool bug hid paint.** A name such as `b1` given to a part could clash with an automatic name, and a whole sand floor vanished. Automatic names now end in `_`.
+7. The new prompts have not been run by another model yet.
 
 ## What worked
 1. **Frames and brushes beat free drawing.** A sticker drawn from a frame (`a.quad`, `a.sit`, `a.bird`, `a.fish`, `a.wheel`) comes out with a real body. Without one, the same model gave blobs and stick legs. The trial in `planning/haiku-drawing-trial/` said the same.
@@ -15,7 +27,7 @@ What the batch of 20 new sets (December 23) taught us. Written for the next pers
 5. **Look sheets for every set.** `tools/build_set.js KEY look` draws all six stickers on one picture. Reviewing one sheet at a time caught most problems in one glance.
 
 ## What went wrong
-1. **The size limit was too tight, then loosened.** Sticker halves started at 44 KB and the frames need about 8 KB each for quad animals. The whole set file must stay under 200 KB, so the half limit is now 48 KB, and scenes stay at 105 KB.
+1. **The size limit was too tight, then loosened.** Sticker halves started at 44 KB and the frames need about 8 KB each for quad animals. The whole set file must stay under 200 KB, so the half limit became 48 KB and scenes 105 KB. Both were raised again after the background round; the build prints the current limit.
 2. **Tree and fur brushes cost a lot.** One `a.tree` costs about 14 KB, so ten trees do not fit. Reuse one drawn tree through `a.def` and `a.use`, and keep far trees simple.
 3. **Shapes without a frame still come out wrong.** Falcon (reads as a crow), shield (keep reads as a hand), propeller, glider, helmet, velociraptor and snow monkey all needed a second round or a redraw. Write the frame or a worked outline for these before drawing.
 4. **Lying and sitting animals.** Heads were pasted onto bodies, and mouths were drawn as smile lines. The rule now: no smile lines, and use `a.sit` for animals on their haunches.

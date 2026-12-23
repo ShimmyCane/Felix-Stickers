@@ -8,7 +8,7 @@ Standard: real things, true to life. Real proportions, anatomy, markings, colour
 2. In art/KEY/plan.md, read the table "Stickers, part PART". Use its ids, labels, finishes, w and h exactly. Read the Scene part too: do not repeat an object that is already in the scene.
 3. Above each sticker's code, write one comment with: (a) five facts a naturalist or engineer would check, (b) what it could be mistaken for, (c) the mark that prevents that.
 4. Choose the method for each. Standing, sitting or perching animal: a frame from tools/draw_life.js, with its numbers changed until the outline is the species, then at least three species parts built over it. Lying, hanging, flying or two-legged animal, and every made thing: trace your own outline, 20 to 34 points for the main shape.
-5. Write art/KEY/stickers-PART.js. Size limit 48 KB for the six together, about 8 KB each.
+5. Write art/KEY/stickers-PART.js. The build prints the size limit for the six together (64 to 80 KB). Simple things take 4 to 8 KB, furry animals 12 to 18. For rounded bodies use `a.form(shape,[lit,own,shade],{marks(){...}})`.
 6. Look: `node tools/build_set.js KEY look PART /tmp/fs-scratch/KEY-PART`. Open the PNG it names. The small black shape beside each sticker is its silhouette.
 7. Then look at every sticker large, one at a time, by adding its id as a last argument. For each, say in one sentence what a stranger would call it and what looks wrong, then fix that.
 8. Do three rounds of steps 6 and 7. In each round, redraw the two weakest from their outlines rather than nudging them. Copy the file to /tmp/fs-scratch/KEY-PART/vN.js before each round, and go back to the copy if a redraw is worse.

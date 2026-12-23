@@ -32,7 +32,7 @@ const uri = x => 'data:image/svg+xml;base64,' + Buffer.from(x).toString('base64'
     const s = scene(); file = path.join(out, key + '-scene.png'); console.log(kb(s), 'KB (limit 160)'); if (s.length > 160 * 1024) bad.push('scene over 160 KB: fewer leaves, gravel or tufts; not fewer objects');
     await p.setContent(`<body style="margin:0"><img width="1200" src="${uri(doc(s, 1200, 1200))}">`); await p.waitForTimeout(150);
     if (!(await p.evaluate(() => document.images[0].naturalWidth))) bad.push('the SVG does not parse');
-    if (only) { const [x, y, w, h] = only.split(',').map(Number); await p.setViewportSize({ width: 1200, height: Math.round(1200 * h / w) }); await p.setContent(`<body style="margin:0;overflow:hidden"><img style="position:absolute;width:${1200 * 1200 / w}px;left:${-x * 1200 / w}px;top:${-y * 1200 / w}px" src="${uri(doc(s, 1200, 1200, 2))}">`); file = path.join(out, key + '-crop.png'); }
+    if (only) { const [x, y, w, h] = only.split(',').map(Number); await p.setViewportSize({ width: 1200, height: Math.round(1200 * h / w) }); await p.setContent(`<body style="margin:0;overflow:hidden"><img style="position:absolute;width:${1200 * 1200 / w}px;left:${-x * 1200 / w}px;top:${-y * 1200 / w}px" src="${uri(doc(s, 1200, 1200, 2))}">`); file = path.join(out, key + '-crop-' + only.replace(/,/g, '-') + '.png'); }
     await p.waitForTimeout(150); await p.screenshot({ path: file });
   } else {
     const lim = room(); let l = half(part), t = l.reduce((n, s) => n + s.svg.length, 0); console.log(l.map(s => `${s.id} ${kb(s.svg)}`).join(', '), '=', (t / 1024).toFixed(0), `KB (limit ${lim})`);

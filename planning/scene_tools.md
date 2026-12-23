@@ -1,5 +1,18 @@
 # Scene drawing tools: `tools/draw.js`
-Read this, then `planning/scene_example_woods.js`, the complete script behind the woods scene: borrow its methods, not its subject.
+Read this, then `planning/scene_example_woods.js`, the complete script behind the woods scene: borrow its methods, not its subject. Then open the finished scene nearest to yours:
+
+| Your scene has | Read |
+|---|---|
+| still water, dusk, a fire | `art/lake-camp/scene.js` |
+| a street, building or railway running away from us | `art/station-platform/scene.js` |
+| stone walls, towers, a landmark on a hill | `art/storybook-castle/scene.js` |
+| forest, mist, many upright stems, a path | `art/bamboo-grove/scene.js` |
+| treetops, a bridge, big near leaves | `art/rainforest-canopy/scene.js` |
+| pond, reeds, hanging branches, a jetty | `art/willow-pond/scene.js` |
+| under water | `art/kelp-forest/scene.js` |
+| bare ground, rocks, hard light | `art/moon-walk/scene.js` |
+| ice, snow, sea | `art/polar-ice/scene.js` |
+| dry grass, low sun | `art/savanna-sunset/scene.js` |
 
 The reference pictures were made with these tools. Use them for everything; do not write your own shape helpers, and do not draw natural things from circles or rectangles.
 ```js
@@ -20,11 +33,10 @@ const a=A(1200,1200);            // the picture. Later calls paint on top.
 | `a.def('id',path)` then `a.use('id',x,y,scale,colour,{rot,flat,flip,op})` | reuse a drawing. |
 | `a.e(cx,cy,rx,ry,paint,rot,op)` `a.raw('<rect .../>')` | plain ellipse; raw SVG for sawn or built things |
 | `R(lo,hi)` | random number |
-| `a.save('.../scene.svg')` | write the file |
 
 A solid object is: `const s=S([...]); a.soft(contact shadow); a.p(s,a.lg(lit to shade)); a.clip(s,()=>{ bark or grain: 20-50 short curved strokes joined in one path, dark at .45; a third as many light ones at .6 });`
 
-Do not count elements; few, well-made shapes beat many simple ones. Up to 105 KB.
+Do not count elements; few, well-made shapes beat many simple ones. Up to 160 KB.
 
 # Brushes: the hard things, already right. Prefer these to building your own.
 | Call | What you get |
@@ -51,6 +63,17 @@ Do not count elements; few, well-made shapes beat many simple ones. Up to 105 KB
 | `a.courses(wall,w,h,[light,dark],{kind:'brick'})` | brick or `stone` courses over a wall you have already painted, clipped to it |
 
 Example: `a.def('t',tuft(13,60)); a.scatter(40,540,[path,[700,400,980,640]],(x,y,k,i)=>a.use('t',x,y,k,['#7f8f45','#a7ae5c'][i%2]));`
+## Whole-picture brushes: use these first
+| Call | What you get |
+|---|---|
+| `a.land([[x,y],...],[lit,own,deep],{blades:90,fringe:12,mottle:8,horizon:540,bottom:1215})` | a roll of ground from its top edge down, x from -20 to 1220, with a lit crest, pools of light and shade, and grass strokes that grow toward us. Lay two to five over one another, far to near. `blades:0` for sand, mud, snow or dust. `bottom` must reach below the next roll, or the page shows through |
+| `a.reflect(y,()=>{...},{op:.5,squash:.9})` | draws something, and again upside down below the waterline y. Everything that stands in or behind still water goes inside it. Paint the water first, then this, then thin ripples |
+| `a.sym('fern',()=>{...})` then `a.place('fern',x,y,scale,{flip,rot,flat,op})` | draw one thing well round 0,0, in full colour, then place it 5 to 40 times for a few bytes each: trees, ferns, reeds, flowers, boulders. This is how a rich scene stays small |
+| `a.form(shape,[lit,own,shade],{k:.26,marks(){...}})` | a rounded solid whose shading follows its own outline: rock arch, termite mound, stone basin, sandcastle |
+| `a.net(shape,size,colour,width,opacity,{flat:.4})` | joined cells: sunlight on the bottom of clear water (opacity .15 to .3), cracked mud |
+
+`a.limb(points,colour)` returns a shape; do not chain another call after it. Sizes that surprise: `a.tree` 14 KB, `a.umbrella` 8, `a.cloud` 2, `a.rock` 2. Draw each once with `a.sym`.
+
 Shapes may be given as plain point lists anywhere. Everything the brushes do not cover (buildings, benches, lamps) you build with the tools above.
 
 # Check at every look (each of these spoiled a trial picture)
@@ -64,3 +87,11 @@ Shapes may be given as plain point lists anywhere. Everything the brushes do not
 8. It is a particular place: four to six smaller things that belong there, at true sizes, the middle left open.
 9. Bands of light, hills, shores and water run past BOTH edges of the picture (from x = -20 to 1220); nothing stops short.
 10. Near things are richer and more detailed than far things.
+11. One light. The plan says where the sun is; every lit side, shadow and glow agrees with it, even when these notes say "upper left".
+12. No lone blobs. A pond, sand patch, moat or clearing with a smooth outline all round looks like a sticker or a rug. Let it run off an edge, or break its outline with rocks, plants and a nearer roll of ground.
+13. Land rolls. One flat gradient under scattered tufts is a lawn. Use two to five `a.land` rolls.
+14. Repeats differ. The same tree or rock in a row at one size and one spacing looks stamped. Vary size, spacing and flip; overlap some.
+15. Rows of stems, posts or masts run off the top or end in leaves. Cut-off tops look like fence boards.
+16. Hard edges only where the thing is hard. Light beams, haze and water depth fade out; foam and leaves are uneven, never saw-toothed.
+17. The landmark shows at least two sides: a lit face and a shaded face, with a top or a base seen in perspective. A flat front view looks like cardboard.
+18. No white gaps. Look along all four edges and where two rolls of ground meet.

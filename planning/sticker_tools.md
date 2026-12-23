@@ -78,7 +78,7 @@ Made things: straight and true. Wheels are circles with tyre, rim, hub and spoke
 - Fill the box: the art comes within 5 to 8 px of its four sides, never closer than 4 (the builder tells you if it is cut off). One connected shape, no hair-thin loose parts.
 - No white outline, no ground shadow, no background: the app adds them. Bits of ground, twig or water only if the plan asks.
 - `foil` stickers get a rainbow sheen from the app: paint their true colours, not rainbows.
-- Six stickers together at most 48 KB (the whole set file stays under 200 KB): about 8 KB each. If over, use fewer fur strokes, not fewer parts.
+- Six stickers together within the limit the build prints (64 to 80 KB; the whole set file stays under 290 KB). Simple things take 4 to 8 KB, furry animals 12 to 18. If over, use fewer fur strokes, not fewer parts.
 
 ## Check at every look
 The small black shape beside each sticker is its silhouette. Cover the colour picture and name the black shape. If you cannot, the outline is wrong, and no amount of detail inside will help.
@@ -89,3 +89,6 @@ The small black shape beside each sticker is its silhouette. Cover the colour pi
 4. Is the eye in the right place, the head the right size for the body?
 5. Is it flat? Then it lacks the shade under the belly, behind the front leg, under the chin or rim.
 6. Does each look equally finished? The weakest one gets the next round.
+
+## Rounded solids: `a.form`
+`a.form(shape,[lit,own,shade],{k:.26,marks(){...}})` fills your outline and shades it so that the light and dark follow the edge. Use it for bodies, helmets, fruit and stones. `marks` draws fur, stripes or panels inside the outline, under the shading. `k` is how far the shading reaches in, as a part of the size. It returns nothing to draw on; keep your shape in a const if you need it again.

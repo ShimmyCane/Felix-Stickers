@@ -10,7 +10,7 @@ const set = w.FS2_SETS[0], bad = [];
 const OK = new Set('g path circle ellipse rect line polyline polygon defs linearGradient radialGradient stop clipPath use'.split(' '));
 const lint = (id, s) => { for (const m of s.matchAll(/<([a-zA-Z]+)/g)) if (!OK.has(m[1])) bad.push(`${id}: <${m[1]}> is not allowed`); };
 if (set.key !== key) bad.push('key does not match the file name');
-if (src.length > 200 * 1024) bad.push(`file is ${src.length >> 10} KB (limit 200)`);
+if (src.length > 290 * 1024) bad.push(`file is ${src.length >> 10} KB (limit 290)`);
 if (set.stickers.length !== 12) bad.push(`${set.stickers.length} stickers, want 12`);
 lint('scene', set.scene);
 let area = 0; const ids = new Set();

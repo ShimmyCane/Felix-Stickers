@@ -1,4 +1,4 @@
-const {S,A,R,furry,leaves,tuft,flow,mix}=require('../../tools/draw.js');
+const {S,A,R,furry,leaves,tuft,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const a=A(1200,1200);
 const Rc=(x0,y0,x1,y1)=>`M${x0} ${y0}H${x1}V${y1}H${x0}Z`;
 const lerp=(p,q,t)=>p+(q-p)*t;
@@ -25,12 +25,14 @@ a.line('M970 170V154M970 170L983 177','#5e4e3c',3,.9);
 a.p(Rc(956,240,984,270),'#7f8f8c','opacity=".85"');
 
 // 7. ground: warm grey cobbles in perspective, each row larger toward the viewer
-a.p(Rc(-20,990,1220,1220),a.lg(0,990,0,1220,['#d4c8b0',0],['#b9ab92',1]));
-const stone=(x,y,k)=>{const w=17*k,h=10*k;a.p(S([[x-w,y+h*.1],[x-w*.7,y-h*.7],[x-w*.1,y-h],[x+w*.6,y-h*.85],[x+w,y-h*.1],[x+w*.6,y+h*.8],[x-w*.3,y+h]]),'#a39782');a.p(S([[x-w*.6,y-h*.25],[x-w*.25,y-h*.8],[x+w*.3,y-h*.7],[x+w*.2,y-h*.15],[x-w*.4,y+h*.05]]),'#dcd2bf','opacity=".7"')};
-a.scatter(170,990,[],(x,y,k)=>stone(x,y,k),{near:.85});
+a.p(Rc(-20,990,1220,1220),a.lg(0,990,0,1220,['#9a8c76',0],['#7d705e',1]));
+// cobbles laid in rows: each row a little taller and wider than the one behind, joints staggered
+{let y=996,j=0;while(y<1215){const k=(y-880)/330,h=7+k*24,w=h*1.900;const D=['','',''];let hi='';for(let x=-20-(j%2)*w*.5,i=0;x<1230;x+=w,i++){const X=600+(x-600)*(1+R(-.002,.002)),q=w*.93,z=h*.86,o=()=>R(-.05,.05)*w;D[Math.floor(R(0,3))]+=`M${n(X+q*.12)} ${n(y+o()*.4)}Q${n(X+q*.5)} ${n(y-z*.12)} ${n(X+q*.88)} ${n(y+o()*.4)}Q${n(X+q*1.030)} ${n(y+z*.45)} ${n(X+q*.9)} ${n(y+z*.9)}Q${n(X+q*.5)} ${n(y+z*1.080)} ${n(X+q*.1)} ${n(y+z*.9)}Q${n(X-q*.02)} ${n(y+z*.45)} ${n(X+q*.12)} ${n(y+o()*.4)}Z`;hi+=`M${n(X+q*.2)} ${n(y+z*.2)}Q${n(X+q*.45)} ${n(y+z*.02)} ${n(X+q*.7)} ${n(y+z*.16)}`}a.p(D[0],'#cdbfa6').p(D[1],'#b9aa92').p(D[2],'#dccfb8').line(hi,'#fff6e0',n(1+k*2),.6);y+=h;j++}}
 a.soft(330,1090,320,60,'#fff6d4',.5);
 a.soft(600,1060,560,36,'#5d5040',.45);
 
+// inside of the stall: a canvas back in shade, so the shelf and the trays stand out
+a.p('M212 250H988V800H212Z',a.lg(0,250,0,760,['#8f7457',0],['#c4a57a',.35],['#ead2a4',1]));{let d='',l='';for(let x=250;x<980;x+=66){d+=`M${x} 400Q${x+R(-6,6)} 520 ${x+R(-4,4)} 660`;l+=`M${x+10} 400Q${x+10+R(-6,6)} 520 ${x+10+R(-4,4)} 660`}a.line(d,'#7f6244',10,.3).line(l,'#fff0cf',7,.35)}a.soft(600,440,420,50,'#5a4330',.55);
 // 3. back posts, thinner, x 220 and 980, from the back bar down to the shelf
 for(const x of[220,980]){a.p(Rc(x-7,250,x+7,640),a.lg(x-7,0,x+7,0,['#f3e4c2',0],['#c7ad85',1]));a.line(`M${x} 262V630`,'#8a7050',1.5,.45)}
 
@@ -68,8 +70,8 @@ a.line('M262 512H338','#9a7a34',2);
 const tier=(yb,yf,bl,br,fl,fr)=>{
   const g=yf-14,lft=y=>lerp(bl,fl,(y-yb)/(g-yb)),rgt=y=>lerp(br,fr,(y-yb)/(g-yb));
   a.p(`M${bl} ${yb}H${br}L${rgt(g)-8} ${g}H${lft(g)+8}Z`,a.lg(0,yb,0,g,['#c6e39a',0],['#a5cc78',1]));
-  let d='';for(let i=0;i<16;i++){const y=R(yb+10,g-8),x=R(lft(y)+10,rgt(y)-10);d+=`M${x.toFixed(1)} ${y.toFixed(1)}q${R(-5,5).toFixed(1)} ${R(-10,-5).toFixed(1)} ${R(-3,3).toFixed(1)} ${R(-18,-12).toFixed(1)}`}
-  a.line(d,'#7fae5c',1.6,.6);
+  a.clip(`M${bl} ${yb}H${br}L${rgt(g)-8} ${g}H${lft(g)+8}Z`,()=>{for(const[c,m,w]of[['#6f9f4e',60,3],['#d9f0a8',60,2.400]]){let d='';for(let i=0;i<m;i++){const y=R(yb+4,g+6),x=R(lft(y),rgt(y));d+=`M${n(x)} ${n(y)}q${n(R(-9,9))} ${n(R(-12,-5))} ${n(R(-14,14))} ${n(R(-8,4))}`}a.line(d,c,w,.7)}a.soft((bl+br)/2,yb,(br-bl)*.6,12,'#4a5a2c',.6)});
+  for(let i=1;i<4;i++){const t=i/4,x0=lerp(bl,br,t),x1=lerp(fl,fr,t);a.p(`M${n(x0-4)} ${yb-4}H${n(x0+4)}L${n(x1+6)} ${g+1}H${n(x1-6)}Z`,'#c99c5f').line(`M${n(x0-3)} ${yb-3}L${n(x1-4)} ${g}`,'#f3d9a8',2,.8);a.soft(n((x0+x1)/2+10),n((yb+g)/2),10,(g-yb)*.5,'#4a5a2c',.35)}
   a.p(Rc(bl-6,yb-6,br+6,yb+3),'#b08553');
   a.p(Rc(fl,g,fr,yf),a.lg(fl,0,fr,0,['#e5c08c',0],['#c99c5f',.6],['#9b7246',1]));
   a.p(Rc(fl,g,fr,g+3),'#f0d9a8','opacity=".7"');

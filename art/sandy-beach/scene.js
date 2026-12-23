@@ -1,4 +1,4 @@
-const {S,A,R,furry,leaves,tuft,flow,mix}=require('../../tools/draw.js');
+const {S,A,R,furry,leaves,tuft,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const a=A(1200,1200);
 const r=v=>Math.round(v);
 const at=(P,Q,v)=>[P[0]+(Q[0]-P[0])*v,P[1]+(Q[1]-P[1])*v];
@@ -18,16 +18,13 @@ a.cloud(930,380,210,34,{lit:'#ffffff',shade:'#d4e6ee',op:.9});
 a.p(S([[-20,400,1],[1220,400,1],[1220,700,1],[980,688],[700,672],[420,690],[160,676],[-20,684,1]]),
   a.lg(0,400,0,700,['#2a6aab',0],['#2f93bf',.3],['#4cbfc6',.6],['#9fe2cf',.88],['#c6f0d2',1]));
 // 2. two gentle rolling waves at y 540 and 600: translucent green face, curling white crest, nearly full width
-const wave=(y,amp,ph,k)=>{const top=[],bot=[];for(let x=-20;x<=1220;x+=120){const c=y+10*Math.sin((x+ph)/k);top.push([x,c]);bot.push([x,c+amp*1.5]);}
-  const face=S(top.concat(bot.reverse()));
-  a.p(face,a.lg(0,y,0,y+amp*1.5,['#b4f0dc',0],['#63c9b0',.55],['#2f9d95',1]),'opacity=".55"');
-  a.fur(face,50,0,14,'#eafff6',2,.5,{jit:30,gap:10});
-  a.line(S(top,false),'#f6fffa',9,.95);
-  a.line(S(top.map(([x,c])=>[x+8,c+5]),false),'#ffffff',3,.8);
-  let cu='';for(let x=60;x<1200;x+=180){const c=y+10*Math.sin((x+ph)/k);cu+=`M${x} ${r(c)}q12 -12 26 -2q-10 6 -26 2`}
-  a.line(cu,'#ffffff',3,.85);};
-wave(540,30,0,260);
-wave(600,34,80,300);
+// 2. rollers: a line that swells and dies away, a green face under it, foam that breaks unevenly, and a lace of foam behind
+const wave=(y,amp,seed,w0)=>{const P=[];for(let x=-20;x<=1240;x+=60)P.push([x,y+6*Math.sin(x/170+seed)+4*Math.sin(x/61+seed*2)]);const H=x=>Math.max(.12,.55+.45*Math.sin(x/210+seed));
+  a.p(S([...P.map(p=>[p[0],p[1]-amp*.5*H(p[0])]),...P.slice().reverse().map(p=>[p[0],p[1]+amp*.8*H(p[0])])]),a.lg(0,y-amp*.5,0,y+amp*.8,['#8fe6d6',0],['#35aeb0',.6],['#2590a5',1]));
+  const lo=[];for(let x=1240;x>-20;x-=26)lo.push([x+R(-7,7),y+6*Math.sin(x/170+seed)+4*Math.sin(x/61+seed*2)+w0*H(x)*R(.35,1.4)]);a.p(S([...P.map(p=>[p[0],p[1]-amp*.12*H(p[0])]),...lo]),'#ffffff');
+  let d='';for(let i=0;i<60;i++){const x=R(-10,1200);d+=`M${r(x)} ${n(y+w0*1.200+R(4,30))}q${r(R(8,16))} ${r(R(-5,-2))} ${r(R(20,40))} 0`}a.line(d,'#f3fffa',2.200,.65)};
+wave(478,14,1.200,5);wave(532,30,2.700,12);wave(604,44,.4,20);
+{let d='';for(let i=0;i<60;i++){const y=R(412,470),k=(y-400)/70;d+=`M${r(R(-10,1190))} ${r(y)}h${r(R(8,34)*(.4+k))}`}a.line(d,'#a9dcea',1.800,.6)}
 
 // 3. Headland at the left, x 0-330, y 300-420: chalk cliff with vertical shading under a green top
 const cliff=S([[-20,360,1],[100,372],[200,384],[280,394],[340,404,1],[300,418],[200,416],[90,420],[-20,424,1]]);
@@ -87,7 +84,7 @@ a.line('M692 708L700 646M735 708L740 650M772 706L776 648','#a98a5a',7);
     a.p(S([[x0+30,622,1],[x0+50,622,1],[x0+50,700,1],[x0+30,700,1]]),dk);
     a.line(`M${x0+40} 622V700`,'#1f3a3e',1.5,.7);
     a.e(x0+37,664,1.6,1.6,'#f5efd9').e(x0+43,664,1.6,1.6,'#f5efd9');
-    for(const wx of [x0+18,x0+62]){a.e(wx,594,7,7,'#fbf7ea').e(wx,594,5,5,'#8fb9c9').e(wx,594,2.5,2.5,'#3d6f86',0,.7);}
+    a.p(`M${x0+27} 700V616H${x0+53}V700H${x0+50}V619H${x0+30}V700Z`,'#fbf7ea');a.p(`M${x0+33} 588h14v12h-14z`,'#fbf7ea').p(`M${x0+35} 590h10v8h-10z`,'#5f93ab');
     a.p(S([[x0-4,556,1],[x0+84,556,1],[x0+84,566,1],[x0-4,566,1]]),'#fbf7ea');
     a.p(S([[x0-4,566,1],[x0+40,500,1],[x0+84,566,1]]),roof);
     a.p(S([[x0-4,566,1],[x0+40,500,1],[x0+40,566,1]]),mix(roof,'#000000',.22));
@@ -95,14 +92,12 @@ a.line('M692 708L700 646M735 708L740 650M772 706L776 648','#a98a5a',7);
   });
 
 // 7. A half-built sand mound at (330,960), 260 wide and 90 high, with a shallow moat round it
-const moat=S([[150,1000],[190,1048],[330,1068],[470,1048],[510,1000],[470,952],[330,938],[190,952]]);
-a.p(moat,'#c4a56c','opacity=".55"');
-a.line(S([[190,1048],[330,1068],[470,1048]],false),'#e8f4f0',3,.35);
-const dome=[];for(let x=200;x<=460;x+=26){dome.push([x,1012-94*Math.sqrt(Math.max(0,1-((x-330)/130)**2))]);}
-const mound=S(dome.concat([[460,1016],[330,1022],[200,1016]]));
-a.soft(330,1022,190,22,'#6f5c34',.45);
-a.p(mound,a.lg(200,918,460,1012,['#fbefcb',0],['#f0dba6',.5],['#d4b374',1]));
-a.clip(mound,()=>{let d='';for(let i=0;i<40;i++){const x=R(200,460),y=R(930,1010);d+=`M${r(x)} ${r(y)}l${R(3,6).toFixed(1)} ${R(-1,1).toFixed(1)}`}a.line(d,'#c9a866',1.8,.45);});
+a.soft(350,1040,240,30,'#8a6a34',.45);
+{const dg=S([[150,1010],[200,986],[290,1000],[370,990],[470,996],[540,1022],[500,1052],[410,1062],[320,1056],[230,1064],[170,1046]]);a.p(furry(dg,9,4,.2),a.lg(0,986,0,1064,'#c49a58','#e3c081'));
+ const m=S([[196,1034,1],[214,990],[232,966],[246,930],[262,922,1],[330,918],[352,924,1],[364,948],[392,956],[404,944,1],[446,942],[460,950,1],[474,990],[506,1030,1],[420,1046],[300,1048]]);
+ a.form(m,['#fff0c4','#e6c27e','#a57f45'],{k:.24,marks(){let d='',l='';for(let i=0;i<70;i++){d+=`M${r(R(200,500))} ${r(R(930,1040))}h.1`;l+=`M${r(R(200,440))} ${r(R(925,1036))}h.1`}a.line(d,'#a57f45',3.500,.55).line(l,'#fff8dc',3,.7)}});
+ a.p('M246 930Q300 940 358 930L352 922Q300 912 256 922Z','#fff6d6').p('M396 954Q430 960 464 954L456 946Q430 940 404 945Z','#fff6d6');a.p('M286 1040V1004Q300 984 314 1004V1042Z',a.lg(0,990,0,1042,'#7d5a2e','#b98d50'));a.line('M250 960Q300 974 366 960M222 992Q300 1010 380 994','#b38c4c',2.500,.6);
+ for(const[x,y,k]of[[180,1052,1],[530,1046,1],[250,1068,.8],[470,1070,.8]])a.p(`M${x-20*k} ${y}Q${x-8*k} ${y-20*k} ${x+2} ${y-20*k}Q${x+12*k} ${y-14*k} ${x+22*k} ${y}Q${x} ${y+7*k} ${x-20*k} ${y}Z`,a.lg(x-20,0,x+20,0,'#fff0c4','#c49a58'))}
 
 // 7. Striped towel laid flat in perspective, lower right (820-1120, y 960-1090), cream and blue
 const TL=[830,962],TR=[1100,958],BR=[1130,1090],BL=[800,1086];

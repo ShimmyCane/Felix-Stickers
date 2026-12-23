@@ -46,7 +46,7 @@ branch, shelf). None of the sticker subjects may already be in it. 60 to 200 ele
 - `finish` is a real sticker material: `vinyl` (glossy, the default), `paper` (matte), `puffy` (padded), `foil` (rainbow
   prism), `glitter`. Use 5-7 vinyl, 2 puffy, 1-2 foil, 1-2 glitter, 1-2 paper, matched to the subject (wet or shiny things
   foil; round plump things puffy).
-- Whole file at most 200 KB, coordinates at one decimal at most. No brand names or logos, no copied artwork, no real people.
+- Whole file at most 290 KB, coordinates at one decimal at most. No brand names or logos, no copied artwork, no real people.
 
 ## Check your work
 `node tools/preview_set.js <key> <out-folder>` validates the file and writes `<key>-stickers.png`, `<key>-scene.png`. Look at them with the Read tool,

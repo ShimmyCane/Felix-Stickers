@@ -1,4 +1,4 @@
-const {S,A,R,furry,leaves,tuft,flow,mix}=require('../../tools/draw.js');
+const {S,A,R,furry,leaves,tuft,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const a=A(1200,1200);
 const r=v=>Math.round(v);
 const ST='stroke-linecap="round" stroke-linejoin="round"';
@@ -12,20 +12,12 @@ a.streak(300,170,440,14,'#ffffff',.75).streak(860,110,360,11,'#fff9ec',.65).stre
 // 2. Far: pale lilac mountain range, 60 high, behind the buttes
 a.ridge(-20,1220,600,60,'#c9b7d8',{peaks:6,rough:1});
 
-// 2a. Butte left: x 120-420, flat top at y 400. Left face orange, right face mauve, banded layers
-const bandRock=(s,x0,x1,top,bot)=>{
-  a.p(s,a.lg(x0,0,x1,0,['#ea8c4e',0],['#eba26c',.42],['#c27f86',.6],['#9a6b9c',1]));
-  a.clip(s,()=>{let d='',e='';for(let y=top+8,i=0;y<bot;i++,y+=R(12,20)){const t=`M${x0-20} ${r(y)}Q${r((x0+x1)/2)} ${r(y+R(-6,6))} ${x1+20} ${r(y+R(-5,5))}`;i%2?d+=t:e+=t}a.line(d,'#fbe0b8',3,.5).line(e,'#6d4a72',3,.4)});
-};
-const bA=S([[112,600,1],[116,520],[120,440],[124,404,1],[270,398],[414,404,1],[420,440],[416,478],[434,508],[466,538],[498,568],[532,600,1]]);
-bandRock(bA,112,496,404,600);
-// rubble skirt at the foot of the butte
-[[132,598,26,14],[178,600,34,18],[236,598,22,12],[300,600,30,16],[372,599,26,14],[440,600,24,12],[462,590,26,15],[500,596,22,13],[526,600,18,10]].forEach(([x,b,w,h])=>a.rock(x,b,w,h,{col:['#f0b48a','#d98c64','#9c6a7a']}));
-
-// 2b. Thin spire: x 466-552, top y 440
-const bB=S([[466,600,1],[482,540],[492,490],[500,452],[506,440,1],[514,452],[522,490],[534,540],[552,600,1]]);
-bandRock(bB,466,552,440,600);
-a.soft(470,604,120,12,'#6e5590',.4);
+// 2a, 2b. Butte and spire: a hard cap, a wall of columns, a ledge, then a long skirt of rubble. Left faces lit, right faces mauve
+const butte=(cap,sk,x0,x1,y0)=>{const k=S(sk);a.p(k,a.lg(x0-90,0,x1+90,0,['#f6b585',0],['#d98b69',.5],['#94698f',1]));a.clip(k,()=>{let d='',l='';for(let i=0;i<34;i++){const x=R(x0-80,x1+80),y=R(520,590),q=(x-(x0+x1)/2)*.12;d+=`M${r(x)} ${r(y)}l${r(q)} ${r(R(12,34))}`;l+=`M${r(x-5)} ${r(y)}l${r(q)} ${r(R(10,26))}`}a.line(d,'#8a5672',3,.45).line(l,'#ffd9ae',2.500,.5)});
+ const s=S(cap);a.p(s,a.lg(x0,0,x1,0,['#ffb06e',0],['#e98a55',.45],['#b56a72',.68],['#7f5a8c',1]));a.clip(s,()=>{let d='',l='',b='';for(let x=x0+6;x<x1;x+=R(12,24)){d+=`M${r(x)} ${r(y0+R(10,24))}l${r(R(-3,3))} ${r(R(60,130))}`;l+=`M${r(x+6)} ${r(y0+R(10,20))}l${r(R(-3,3))} ${r(R(50,110))}`}a.line(d,'#7a4560',5,.42).line(l,'#ffd0a0',4,.42);for(const[y,h,c]of[[y0+4,9,'#ffd9ae'],[y0+40,7,'#7a4560'],[y0+84,11,'#ffd0a0'],[y0+116,6,'#7a4560']])a.line(`M${x0-10} ${y}Q${(x0+x1)/2} ${y+R(-6,6)} ${x1+10} ${y+R(-4,4)}`,c,h,.35)})};
+butte([[116,540,1],[122,470],[118,424],[126,404,1],[180,398],[196,404,1],[270,396],[350,400],[362,410,1],[410,406,1],[420,440],[414,480],[424,540,1],[270,552]],[[20,604,1],[70,576],[108,532],[270,536],[430,530],[466,566],[540,604,1]],118,422,400);
+butte([[486,548,1],[490,500],[496,462],[506,440,1],[516,436],[524,446,1],[530,490],[540,548,1]],[[430,604,1],[466,576],[486,536],[540,538],[566,580],[610,604,1]],486,540,438);
+a.soft(300,600,360,16,'#fbd9b8',.6);
 
 // 5. Three far saguaros, hazy, drawn before the ground so their feet sit at the horizon
 const sag=(x,b,h,c,o)=>{const w=h*.15,t=b-h;
@@ -38,11 +30,10 @@ sag(352,604,84,'#a9b6a6',.7);
 sag(1140,606,120,'#9fb59a',.8);
 
 // 3. Ground: rose-sand far, warm ochre near
-const gnd=S([[-20,600,1],[300,597],[640,601],[1000,597],[1220,600,1],[1220,1220,1],[-20,1220,1]]);
-a.p(gnd,a.lg(0,600,0,1220,['#e2a592',0],['#e4a878',.3],['#d4975a',.62],['#bf7c44',1]));
-a.soft(260,700,300,34,'#f8e0b4',.55).soft(830,770,330,40,'#f3cfa0',.45).soft(1020,930,300,60,'#7a5a86',.2).soft(250,1120,320,60,'#ffe6b8',.35).soft(-20,700,220,160,'#fff2c8',.4);
-// ripples and low swells
-{let lit='',shd='';for(let y=640;y<1200;y+=R(26,44)+(y-600)*.04){for(let x=-20;x<1220;x+=R(200,380)){const w=R(60,140)*(.6+(y-600)/600),q=R(-6,6);lit+=`M${r(x)} ${r(y)}q${r(w/2)} ${r(-4+q)} ${r(w)} ${r(q/2)}`;shd+=`M${r(x+R(-30,30))} ${r(y+4)}q${r(w/2)} ${r(4)} ${r(w*.8)} ${r(q/2)}`}}a.line(lit,'#f5dcb4',3,.3).line(shd,'#a86a3c',2.5,.2)}
+a.land([[-20,600],[300,597],[640,601],[1000,597],[1220,600]],['#f3bfa0','#e2a37c','#cf8a5c'],{blades:0,bottom:800,mottle:7,horizon:570});
+a.land([[-20,668],[180,654],[420,664],[640,656],[900,668],[1220,652]],['#f6c596','#dd9c66','#c07c48'],{blades:0,bottom:1000,mottle:8,horizon:570});
+a.land([[-20,790],[140,776],[380,800],[620,792],[820,806],[1010,788],[1220,800]],['#f8cb92','#dc9a5c','#b06a3a'],{blades:0,bottom:1215,mottle:10,horizon:570});
+{let lit='',shd='',g='';for(let i=0;i<70;i++){const y=R(626,1195),k=(y-590)/610,x=R(-40,1160),w=R(50,130)*(.4+k);shd+=`M${r(x)} ${r(y)}q${r(w/2)} ${n(-2-4*k)} ${r(w)} 0`;lit+=`M${r(x+4)} ${r(y+3+3*k)}q${r(w/2)} ${n(-2-4*k)} ${r(w*.9)} 0`;g+=`M${r(R(0,1200))} ${r(y)}h.1M${r(R(0,1200))} ${r(y+6)}h.1`}a.line(shd,'#9a5a34',2.200,.35).line(lit,'#ffe3b8',2.200,.45).line(g,'#8a4e30',3.500,.4)}
 // long violet shadows fall to the right of the tall things
 a.p(S([[918,956],[1040,964],[1100,976],[1010,980],[920,972]]),'#6e5590','opacity=".22"');
 a.soft(246,834,74,6,'#6e5590',.22,-4);
@@ -52,39 +43,17 @@ a.soft(1000,968,110,10,'#6e5590',.3);
 a.way([[640,604],[626,640],[598,690],[566,760],[548,820],[500,900],[470,980],[446,1060],[420,1206]],600,170,'#f3e3c6',{verge:'#d8b48a',grit:['#b48d6a','#fff6e6']});
 
 // 4. Giant saguaro at base (880,960), 620 high, trunk 84 wide, rounded top
-// arms first; the trunk covers their roots
-a.line('M842 640L750 640L750 482','#7aa35a',50,1,ST);
-a.line('M842 656L756 656L756 490','#466f3f',14,.5,ST);
-a.line('M836 626L752 626L752 492','#c4df92',9,.5,ST);
-a.line('M920 560L1010 560L1010 402','#7aa35a',46,1,ST);
-a.line('M920 574L1014 574L1014 410','#466f3f',12,.5,ST);
-a.line('M918 548L1004 548L1004 414','#c4df92',8,.5,ST);
-// arm ribs and spine dots, so the arms read as the same plant as the trunk
-a.line('M744 500L744 628M762 500L762 610M786 630L832 630M938 552L1000 552M996 412L996 548','#2f5530',2.2,.35).line('M752 500L752 610M1018 412L1018 548','#e3f2b8',2,.35);
-{let d='';for(const[x,y]of[[734,520],[752,560],[800,640],[820,652],[1000,440],[1016,470],[1000,530],[960,570],[940,548]])d+=`M${x} ${y}l-3 -4M${x} ${y}l3 -4M${x} ${y}l0 -5`;a.line(d,'#f6f0d6',1.6,.85)}
-// flowers crowning both arm tips
-for(let i=0;i<10;i++){const x=750+R(-24,24),y=472+R(-12,8);a.e(x,y,5.5,4.2,'#fffdf6').e(x,y,1.7,1.7,'#f1c03c')}
-for(let i=0;i<10;i++){const x=1010+R(-22,22),y=394+R(-12,8);a.e(x,y,5.5,4.2,'#fffdf6').e(x,y,1.7,1.7,'#f1c03c')}
-// trunk: planes from light left to shade right
-const TR=S([[838,964,1],[839,700],[841,440],[850,372],[866,346],[880,340],[894,346],[910,372],[919,440],[921,700],[922,964,1]]);
-a.soft(878,972,70,14,'#5b4a7e',.5);
-a.p(TR,a.lg(838,0,922,0,['#c4df92',0],['#9ac276',.35],['#73a157',.7],['#4f7a45',1]));
-a.clip(TR,()=>{
-  // 11 vertical ribs: light and dark bands; spine clusters along the light ridges
-  let L='',D='',Sp='';
-  for(let i=0;i<11;i++){
-    const x=838+(i+.5)*84/11,t=`M${r(x)} 964L${r(880+(x-880)*.9)} 350`;
-    if(i%2){D+=t}else{L+=t;for(let y=390+R(0,20);y<940;y+=44+R(-6,6))Sp+=`M${r(x-3)} ${r(y)}l-2 -4M${r(x)} ${r(y)}l0 -5M${r(x+3)} ${r(y)}l2 -4M${r(x-3)} ${r(y+8)}l-2 -3M${r(x+3)} ${r(y+8)}l2 -3`}
-  }
-  a.line(L,'#e3f2b8',7.6,.35).line(D,'#2f5530',7.6,.3).line(Sp,'#f6f0d6',1.8,.9);
-  a.soft(922,700,30,320,'#5b4a7e',.35);
-  a.line('M847 380L847 950','#e6f5c4',5,.4).line('M850 420L850 900','#f2fbe0',2,.35);
-});
+// every limb is a stack of thinner and thinner strokes, dark and light by turns: that gives ribs that bend with the limb
+const C1=['#3f6a3c','#5f8f4c','#8ab764','#c9e08c'];
+const ribs=(d,w,sh)=>{a.line(d,'#2f5530',w+3,1,ST).line(d,C1[1],w,1,ST);for(let i=1,q=w;i<5;i++){q=w*(1-i*.2);a.line(d,'#38623a',n(q),.6,ST).line(d,i<3?'#76a557':'#9cc572',n(q-w*.075),1,ST)}a.line(d,'#dff0a6',n(w*.07),.8,`${ST} transform="translate(${n(-w*.27)} -2)"`).line(d,'#274a35',n(w*.26),.3,`${ST} transform="translate(${n(w*.33)} 3)"`);a.line(d,'#fff8dc',5,.85,'stroke-dasharray="1.500 15"').line(d,'#fff8dc',5,.7,`stroke-dasharray="1.500 17" transform="translate(${n(-w*.3)} 5)"`).line(d,'#fff8dc',5,.6,`stroke-dasharray="1.500 16" transform="translate(${n(w*.3)} 8)"`)};
+a.p(S([[848,960,1],[940,950],[1090,976],[1216,1000,1],[1216,1026,1],[1080,1000],[930,984]]),'#6a3f62','opacity=".4"');
+a.soft(890,966,96,14,'#5b3a50',.55);
+ribs('M880 716C800 716 752 708 748 640Q746 560 750 500',48);ribs('M880 622C960 624 1010 612 1012 546Q1012 470 1008 420',44);ribs('M886 790C930 792 960 780 962 744V716',34);
+a.clip('M780 300H980V958Q880 978 780 958Z',()=>ribs('M880 1010Q882 640 880 384',82));
+const crown=(x,y,w)=>{for(let i=0;i<9;i++){const g=-160+i*17.500,q=g/57.3,X=x+Math.cos(q)*w*.52,Y=y+Math.sin(q)*w*.42;a.e(X,Y+6,5,8,'#7ea55a',g+90);a.p([0,72,144,216,288].map(t=>{const z=t/57.3;return`M${n(X+Math.cos(z)*5-4)} ${n(Y+Math.sin(z)*4)}a4 3.500 0 1 0 8 0a4 3.500 0 1 0-8 0`}).join(''),'#fffdf2');a.e(X,Y,3,2.500,'#f3b93a')}};
+crown(750,491,46);crown(1008,411,42);crown(880,366,78);
 // woodpecker hole at y 520
 a.e(864,520,9,11,'#e9dcb4').e(865,521,6.5,8,'#2f2216').e(862,517,3,2,'#8a7050',0,.7);
-// crown of small white flowers on the trunk top
-for(let i=0;i<16;i++){const x=880+R(-30,30),y=340+R(-14,10);a.e(x,y,5.5,4.2,'#fffdf6').e(x,y,1.7,1.7,'#f1c03c')}
-
 // 5b. Ocotillo at (180,820), 230 high: a fan of thin wands with red tips
 a.soft(180,828,70,10,'#5b4a7e',.4);
 [[-44,228],[-30,214],[-18,232],[-6,206],[6,226],[20,214],[34,230],[46,200]].forEach(([deg,L])=>{
@@ -106,7 +75,7 @@ const padFill=a.lg(1000,0,1200,0,['#c3dc8c',0],['#82a863',.5],['#4f7a44',1]);
 const pads=[[1040,950,52,76,-.35],[1110,940,54,80,.3],[1080,1010,58,82,.05],[1150,1000,50,74,-.5],[1010,1010,48,70,.45],[1060,1070,56,78,-.15],[1125,1070,52,76,.2],[1180,1060,46,70,.6],[1090,1120,52,72,0]];
 const padPts=(cx,cy,w,h,t)=>{const p=[];for(let i=0;i<8;i++){const q=i/8*6.283,x=Math.cos(q)*w/2,y=Math.sin(q)*h/2;p.push([r(cx+x*Math.cos(t)-y*Math.sin(t)),r(cy+x*Math.sin(t)+y*Math.cos(t))])}return p};
 a.soft(1140,1110,130,28,'#5b4a7e',.35);
-pads.forEach(([x,y,w,h,t])=>a.p(S(padPts(x,y,w,h,t)),padFill));
+pads.forEach(([x,y,w,h,t])=>{const q=S(padPts(x,y,w,h,t));a.p(q,a.lg(x-w*.5,y-h*.4,x+w*.5,y+h*.4,['#d3ea96',0],['#86b062',.5],['#456f42',1])).line(q,'#eaf6b8',2.500,.55)});
 pads.forEach(([x,y,w,h,t])=>{let d='';for(const[u,v]of[[-.22,-.3],[.2,-.22],[0,0],[-.25,.18],[.22,.2],[0,.36],[-.1,-.1]]){const X=u*w,Y=v*h;d+=`M${r(x+X*Math.cos(t)-Y*Math.sin(t))} ${r(y+X*Math.sin(t)+Y*Math.cos(t))}h.1`}a.line(d,'#f5efcf',2.6,.85,'stroke-linecap="round"')});
 a.e(1030,906,8,11,'#c93a80',-20).e(1140,966,7,10,'#d4438c',-10);
 
@@ -123,12 +92,8 @@ a.def('tf',tuft(9,36));
 [[250,760,.9],[640,800,.8],[410,880,.9],[780,930,1],[740,1040,1.1],[870,1080,1.2],[1040,1190,1.5],[400,1190,1.4]].forEach(([x,y,k],i)=>a.use('tf',x,y,k,['#b4a46a','#9a8f5c'][i%2]));
 
 // 7. Rock group lower left, x 0-260, y 960-1140: layered red sandstone, one flat top
-const mesa=S([[-20,960,1],[236,962,1],[250,1000],[238,1040],[258,1080],[232,1112],[262,1140],[150,1150],[60,1152],[-20,1146,1]]);
-a.soft(60,1160,160,18,'#5a3f5c',.4);
-a.p(mesa,a.lg(0,960,250,0,['#f0ab82',0],['#d7805e',.45],['#a95a48',1]));
-a.clip(mesa,()=>{let d='',e='';for(let y=972,i=0;y<1150;i++,y+=R(16,24)){const t=`M-20 ${r(y)}Q120 ${r(y+R(-5,5))} 270 ${r(y+R(-4,4))}`;i%2?d+=t:e+=t}a.line(d,'#f8cfa6',3,.5).line(e,'#7b3c36',3.5,.4);a.soft(270,1060,80,120,'#5f3f6a',.35)});
-a.rock(96,1148,84,50,{col:['#f0b08a','#d08262','#8a4a40']});
-a.rock(206,1150,64,38,{col:['#eda780','#c9785a','#84443c']});
+a.soft(130,1150,220,24,'#5a3040',.5);
+for(const[x,y,w,h]of[[40,1090,190,150],[176,1110,150,96],[70,1156,170,92],[214,1158,110,58],[270,1164,56,30]]){a.p(S([[x-w*.2,y,1],[x+w*.4,y-h*.4,1],[x+w*.95,y+6],[x+w*.4,y+12,1]]),'#6a3f62','opacity=".4"');a.rock(x,y,w,h,{col:['#ffc191','#cf7a55','#84424a'],noShadow:1})}
 // sun-bleached dead branch lying in front
 a.branch([[40,1178],[110,1170],[170,1176],[236,1162]],10,4,['#eee3cc','#cdbf9f','#9f917a']);
 a.line('M122 1171L104 1150','#dcd0b4',5,1,'stroke-linecap="round"').line('M188 1174L204 1152','#dcd0b4',4,1,'stroke-linecap="round"');
