@@ -40,15 +40,15 @@ a.line('M10 58Q60 60 140 58Q170 60 188 58','#22120a',1,.6);
 // brass buckle at the right end
 a.p(S([[178,40,1],[190,40,1],[190,66,1],[178,66,1]]),a.lg(178,40,190,66,'#f6dc86','#8a6321'));
 a.p(S([[182,45,1],[187,45,1],[187,61,1],[182,61,1]]),'#3a2412');
-// padded leather eye surrounds
-[Lc,Rc].forEach(c=>{const o=ring(c[0],c[1],44,42,18);a.p(S(o),a.rg(c[0]-12,c[1]-14,48,'#9c6a40','#3e2212'));a.line(S(ring(c[0],c[1],40,38,18)),'#c79a62',1.1,.65)});
-// brass rims
-[Lc,Rc].forEach(c=>{a.e(c[0],c[1],35,35,a.lg(c[0]-30,c[1]-30,c[0]+30,c[1]+30,['#fbe6a0',0],['#c39a3e',.5],['#7b5a1e',1]))});
-// amber lenses, sun-tinted, with a glint
-[Lc,Rc].forEach(c=>{a.e(c[0],c[1],28,28,a.rg(c[0]-8,c[1]-9,30,'#fbe7b0','#a46a2a'));
- a.soft(c[0]+10,c[1]+12,16,14,'#7a4316',.45,0);
- a.e(c[0]-10,c[1]-11,10,7,'#ffffff',-30,.75);a.e(c[0]-16,c[1]-4,3,2,'#ffffff',-30,.9);
- a.line(S(ring(c[0],c[1],26,26,14)),'#7b5a1e',1,.6)});
+// padded leather eye surrounds: lighter top, dark underside, a stitched seam
+[Lc,Rc].forEach(c=>{const o=ring(c[0],c[1],45,43,24);a.p(S(o),a.lg(c[0]-40,c[1]-40,c[0]+30,c[1]+40,['#b47c4a',0],['#8a5a33',.5],['#4a2a14',1]));a.soft(c[0]-14,c[1]-22,22,8,'#e0b282',.55,-30);a.line(S(ring(c[0],c[1],40,38,24)),'#d8a86e',1.3,.7)});
+// brass rims, slimmer
+[Lc,Rc].forEach(c=>{a.e(c[0],c[1],34,34,a.lg(c[0]-30,c[1]-30,c[0]+30,c[1]+30,['#fdeba6',0],['#c99c3e',.5],['#7b5a1e',1]))});
+// clear-tinted glass: pale centre, sky-blue then amber rim, with a dark inner edge and glints
+[Lc,Rc].forEach(c=>{a.e(c[0],c[1],28,28,a.rg(c[0]-6,c[1]-7,30,'#f7fdff','#8fb9c7'));
+ a.soft(c[0]+12,c[1]+14,18,14,'#c9782c',.55,0);
+ a.line(S(ring(c[0],c[1],27,27,18)),'#2b3e4a',1.6,.7);
+ a.e(c[0]-9,c[1]-10,10,6,'#ffffff',-30,.9);a.e(c[0]-16,c[1]-2,2.6,2,'#ffffff',-30,.9);a.e(c[0]+8,c[1]+12,5,2.4,'#ffffff',-30,.45)});
 // bridge between the lenses
 a.p(S([[92,48,1],[106,48],[106,60],[92,60,1]]),a.lg(92,48,106,60,'#f1d68a','#8a6321'));
 // stitching on the padding
@@ -94,10 +94,14 @@ list.push({id:'fuel-truck',label:'Little fuel truck',finish:'vinyl',w:258,h:148,
 const a=A(178,108);
 const up=S([[8,54,1],[46,40],[92,28],[140,18],[170,12,1],[150,40],[136,50,1],[104,56],[60,58]]);
 const lo=S([[8,54,1],[60,50],[104,52],[136,58,1],[150,68],[170,96,1],[140,90],[92,80],[46,68]]);
-a.p(lo,a.lg(8,50,170,96,['#e4eaf1',0],['#b1bccb',.6],['#8a97a8',1]));
-a.clip(lo,()=>{a.soft(120,80,40,8,'#6c7a8e',.55,-12).soft(40,62,30,6,'#ffffff',.6,0)});
-a.p(up,a.lg(8,30,170,70,['#ffffff',0],['#f1f4f8',.5],['#d2dbe5',1]));
-a.clip(up,()=>{a.soft(80,36,40,6,'#ffffff',.9,-12).soft(140,46,30,5,'#aab6c4',.6,4)});
+a.p(lo,a.lg(8,50,170,96,['#d3dbe6',0],['#9aa8ba',.55],['#5f6e83',1]));
+a.clip(lo,()=>{a.soft(120,84,44,9,'#3e4c60',.7,-12).soft(46,66,30,6,'#ffffff',.75,0).soft(150,80,16,8,'#f4f7fb',.5,-20)});
+a.p(up,a.lg(8,30,170,70,['#ffffff',0],['#f7f9fc',.4],['#c9d4e0',1]));
+a.clip(up,()=>{a.soft(80,36,44,6,'#ffffff',.95,-12).soft(140,46,30,6,'#8e9db0',.65,4).soft(60,46,24,4,'#e6edf5',.6,0)});
+// card edge: a firm dark rim so the paper reads against the page
+a.line(lo,'#4b5870',1.2,.75).line(up,'#4b5870',1.2,.75);
+// folded tip of each wing, flipped and lit
+a.p(S([[150,40],[170,12,1],[158,30]]),'#ffffff','opacity=".85"').p(S([[150,68],[170,96,1],[158,78]]),'#8e9db0','opacity=".8"');
 // nose folds: a wedge on top of each wing
 a.p(S([[8,54,1],[60,40],[70,54]]),'#ffffff','opacity=".5"').p(S([[8,54,1],[60,68],[70,54]]),'#c6d0dc','opacity=".5"');
 // crisp creases and outline

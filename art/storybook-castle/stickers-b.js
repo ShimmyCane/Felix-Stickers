@@ -37,7 +37,7 @@ for(const[x,y]of[[90,156],[150,156],[106,42],[130,42],[60,86],[246,28],[96,124],
 list.push({id:'trebuchet',label:'Wooden siege engine',finish:'vinyl',w:260,h:222,svg:a.out()});
 }
 { // ---- treasure chest: oak, iron bands, open arched lid, gold coins, goblet, pearls. Checked: lid rides on the back, coins heaped above the front rim, bands and lock on the front
-const a=A(212,164),iron='#2e2d33';
+const a=A(212,164),iron='#2e2d33';a.raw('<g transform="translate(106 82) scale(.9) translate(-106 -82)">');
 const oak=a.lg(0,80,0,160,['#c2894a',0],['#93582a',.5],['#5b3217',1]);
 const gold=a.lg(0,50,0,100,['#fff0a0',0],['#e0a526',.5],['#8a5a0c',1]);
 const lid=S([[8,98],[12,62],[40,28],[106,12],[172,28],[200,62],[204,98],[192,98],[186,70],[160,46],[106,36],[52,46],[26,70],[20,98]]);
@@ -62,7 +62,7 @@ a.e(107,113,2.600,2.600,'#2a1a08').line('M107 115V123',"#2a1a08",3);
 // pearls spilling over the front
 for(const[x,y]of[[46,94],[53,99],[61,103],[70,105],[79,105],[88,104]])a.e(x,y,3.100,3.100,a.rg(x-1,y-1,4,'#ffffff','#b9c2c9'));
 a.line('M42 90Q56 106 92 102','#e9e3d6',.8,.9);
-list.push({id:'treasure-chest',label:'Treasure chest',finish:'glitter',w:212,h:164,svg:a.out()});
+a.raw('</g>');list.push({id:'treasure-chest',label:'Treasure chest',finish:'glitter',w:212,h:164,svg:a.out()});
 }
 { // ---- jester's hat: velvet points in red, yellow and green, each with a gold bell, on a blue velvet band. Checked: points curl out and droop at the tips, folds run along each point, bells hang from the tips
 const a=A(192,154);
@@ -161,14 +161,17 @@ const perch=S([[4,204,1],[12,198],[134,198],[141,204,1],[141,210],[134,215],[12,
 a.p(perch,a.lg(0,196,0,216,['#e5c08a',0],['#a86a34',.6],['#6e3c18',1]));
 a.line('M30 199V214M112 199V214','#6e3c18',1.600,.7);
 a.line('M8 203H136','#fff0d0',1,.5);
-const b=a.bird({x:72,y:112,L:124,tilt:68,fat:.5,head:.16,bill:[.14,.075,.7],billCol:['#3a3d44','#1a1c21'],tail:.34,tailW:.3,legs:1,legW:.05,legCol:['#e6c25a','#a07a22'],perch:200,wingL:.9,
+const b=a.bird({x:72,y:112,L:124,tilt:68,fat:.5,head:.16,bill:[.14,.075,.7],billCol:['#3a3d44','#1a1c21'],tail:.34,tailW:.3,perch:200,
  col:['#6e7785','#4d5664','#2c323c'],belly:['#f4f1ea','#dcd6c9','#9f988b'],wing:['#5a6370','#3f4854','#232a33'],headCol:['#3c4450','#262c35','#14181e'],tailCol:['#56606d','#3a434f','#222831'],
  marks(part,s,{T,C,hr,N}){
    if(part==='body'){for(let i=0;i<7;i++){const v=-.1+i*.11;const[x1,y1]=T(-.42,v),[x2,y2]=T(-.14,v+.02);a.line(`M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}`,'#3c3f44',1.600,.6)}}
    if(part==='head'){a.line(`M${n(C[0]-hr*.1)} ${n(C[1]+hr*.5)}q${n(hr*.6)} ${n(hr*.35)} ${n(hr*1.1)} ${n(-hr*.05)}`,'#1e2228',2.600)}
  }});
+for(const[fx,fy]of b.feet){a.line(`M${n(fx-4)} ${n(fy-8)}H${n(fx+4)}`,'#6b3e1c',2.400);a.line(`M${n(fx+4)} ${n(fy-8)}V${n(fy-2)}`,'#6b3e1c',1.400);a.e(fx+5,fy-1,3,3,'#e9b93a');a.e(fx+4.200,fy-1.600,1,1,'#fff6c8',0,.9)}
 a.eye(...b.eye,3,'#5a3a18');
 a.e(b.eye[0]+1,b.eye[1]-1,1,1,'#fff',0,.8);
+// wing barring and pale tips to the primaries
+a.line('M104 150L120 176M100 164L116 190','#1e2228',1.200,.6);
 list.push({id:'falcon',label:'Falcon on a perch',finish:'vinyl',w:144,h:232,svg:a.out()});
 }
 module.exports=list;

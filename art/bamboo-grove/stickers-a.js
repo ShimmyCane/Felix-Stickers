@@ -12,7 +12,8 @@ const z=a.sit({x:112,base:210,h:124,wide:1.25,leg:.2,shag:1,type:'bear',head:[10
 // ears: two round black ears on the crown
 const ph=z.poll;a.e(ph[0]-14,ph[1]+6,13,12,K).e(ph[0]+8,ph[1]+4,13,12,K).e(ph[0]-15,ph[1]+4,4,4,'#4a4644',0,.7).e(ph[0]+7,ph[1]+2,4,4,'#4a4644',0,.7);
 // black shoulder band across the withers, clipped to the body
-a.clip(z.body,()=>{a.e(z.withers[0]+6,z.withers[1]+22,15,38,K,22,.96).soft(z.withers[0]+6,z.withers[1]+30,10,20,'#3a3431',.5,20)});
+const wt=[112+.1*124+6,210-124+22];  // shoulder: x + .1h, base - h, as sit() lays it out
+a.clip(z.body,()=>{a.e(wt[0],wt[1],15,38,K,22,.96).soft(wt[0],wt[1]+8,10,20,'#3a3431',.5,20)});
 // bamboo stalk in the paw: green segments with nodes, two leaves
 const pw=z.paw;
 a.line(`M${n(pw[0]-4)} ${n(pw[1]-4)}L${n(pw[0]+34)} ${n(pw[1]-110)}`,'#c7d982',5.5,.95);
@@ -129,8 +130,10 @@ const z=a.quad({x:60,base:250,h:136,len:1.05,depth:.42,leg:.065,rump:1,neck:[58,
  }});
 // four-point antlers from the poll, one beam each side
 const p=z.poll;
-a.limb([[p[0]-2,p[1]+2,3.4],[p[0]+4,p[1]-14,2.6],[p[0]+8,p[1]-30,2]],'#cdb58c').limb([[p[0]+5,p[1]-8,1.8],[p[0]-10,p[1]-14,1.4]],'#cdb58c');
-a.limb([[p[0]+6,p[1]-22,1.8],[p[0]+20,p[1]-24,1.6]],'#cdb58c').limb([[p[0]+8,p[1]-32,1.6],[p[0]+18,p[1]-42,1.3]],'#cdb58c');
+a.limb([[p[0]-2,p[1]+2,3.4],[p[0]+4,p[1]-14,2.6],[p[0]+8,p[1]-30,2]],'#cdb58c');
+a.limb([[p[0]+5,p[1]-8,1.8],[p[0]-10,p[1]-14,1.4]],'#cdb58c');
+a.limb([[p[0]+6,p[1]-22,1.8],[p[0]+20,p[1]-24,1.6]],'#cdb58c');
+a.limb([[p[0]+8,p[1]-32,1.6],[p[0]+18,p[1]-42,1.3]],'#cdb58c');
 // near ear, eye, nose, dark tail
 const ear=S([z.at(.04,.2),z.at(-.1,.44),[...z.at(-.02,.64),1],z.at(.12,.46),z.at(.16,.24)]);a.p(ear,'#8a5028').line(ear,Dk,1.2);
 a.eye(...z.eye,2.8,'#2d1a0c');a.e(...z.at(.96,.02),1.6,1.2,Hf);

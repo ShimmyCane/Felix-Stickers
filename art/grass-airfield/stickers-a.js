@@ -55,16 +55,18 @@ const list=[];
   // tailplane behind the body
   a.p(S([[276,70],[298,60],[316,58],[320,64],[306,74],[282,80]]),a.lg(280,58,320,80,[white,0],['#dde4ea',.6],[shadow,1]));
   // fin: tall and swept
-  const fin=S([[224,46],[242,16],[262,6,1],[280,8],[296,50],[270,54]]);
+  const fin=S([[222,50],[240,20],[262,6,1],[276,8,1],[292,48],[268,54]]);
   a.p(fin,a.lg(240,6,284,54,[white,0],['#e6ecf1',.5],[shadow,1]));
-  a.clip(fin,()=>{a.soft(268,10,16,10,blue,.35,-20);a.line('M250 40L268 14',grey,1,.6)});
-  // swept wing under the body, toward the viewer
-  const wing=S([[112,84],[160,84],[214,136,1],[222,134],[196,100],[160,92],[120,92]]);
+  a.clip(fin,()=>{a.soft(262,14,14,8,blue,.35,-20);a.line('M244 46L268 12',grey,1.2,.6);a.line('M250 50L276 10',white,1.4,.8)});
+  // swept wing from the belly, toward the viewer, its root hidden in the body
+  const wing=S([[108,82],[160,84],[214,134,1],[224,132],[200,100],[160,92],[116,92]]);
   a.p(wing,a.lg(120,84,214,136,[white,0],['#dde4ea',.5],[shadow,1]));
-  // engine under the wing
-  a.p(S([[150,80],[162,78],[162,92],[150,94]]),grey);
-  a.e(150,110,26,14,a.lg(126,98,176,122,[white,0],['#dfe6ec',.4],[shadow,1]));
-  a.e(126,110,11,12,'#2a3138').e(126,110,8,9,'#5b6670').e(122,107,3,3,'#9fb0bd',0,.7);
+  a.clip(wing,()=>{a.line('M130 96L212 128',shadow,1,.45)});
+  // pylon joining the engine to the wing, then the engine itself
+  a.p(S([[140,94],[160,92],[164,104],[144,108]]),grey);
+  a.e(150,112,26,14,a.lg(126,100,176,124,[white,0],['#dfe6ec',.4],[shadow,1]));
+  a.e(126,112,11,12,'#2a3138').e(126,112,8,9,'#5b6670').e(122,109,3,3,'#9fb0bd',0,.7);
+  a.line('M134 104Q158 98 178 104',shadow,1,.5);
   // fuselage: a long tube, rounded nose, tapering tail
   const body=S([[14,68],[20,52],[42,42],[100,38],[180,38],[236,42],[270,48],[300,56],[322,64],[322,72],[300,78],[270,84],[236,88],[180,90],[100,92],[44,92],[20,84],[14,76]]);
   a.p(body,a.lg(0,38,0,92,[white,0],['#f2f5f8',.5],['#c4cdd6',.85],[shadow,1]));
@@ -82,16 +84,18 @@ const list=[];
   const a=A(318,108);
   const white='#fbfcfd',cream='#eee6d6',shadow='#9aa6b2',glass='#9cc7d6';
   // T tail: fin with the tailplane on top
-  const fin=S([[266,62],[274,30],[280,8,1],[292,8],[296,30],[300,60]]);
+  const fin=S([[266,64],[272,34],[280,8,1],[288,10],[294,34],[300,62]]);
   a.p(fin,a.lg(270,8,300,62,[white,0],['#e6ecf1',.5],[shadow,1]));
-  a.p(S([[252,24],[262,16],[304,14],[308,22],[290,30],[256,32]]),a.lg(252,14,308,32,[white,0],[shadow,1]));
-  // slim fuselage with a long tail boom
-  const body=S([[12,72],[22,64],[46,60],[100,60],[170,62],[230,60],[270,58],[300,56,1],[304,62],[270,68],[230,72],[170,78],[110,82],[56,82],[26,80],[12,78]]);
-  a.p(body,a.lg(0,58,0,82,[white,0],['#f0ede6',.5],[shadow,1]));
-  // the long wing, tapering and thin, higher at the tip
-  const wing=S([[14,30],[60,38],[110,46],[170,52],[246,52],[256,56],[246,60],[170,60],[110,58],[60,50],[22,38]]);
-  a.p(wing,a.lg(0,30,0,60,[white,0],[cream,.5],[shadow,1]));
-  a.clip(wing,()=>{a.line('M20 36L250 56',shadow,1,.4);let d='';for(let x=40;x<246;x+=16)d+=`M${x} 36L${x+5} 58`;a.line(d,shadow,.8,.35);});
+  a.clip(fin,()=>{a.line('M276 30L284 60',shadow,1.2,.5);});
+  a.p(S([[252,24],[262,18],[304,14],[308,22],[290,30],[256,32]]),a.lg(252,14,308,32,[white,0],[shadow,1]));
+  // slim fuselage with a long tail boom and a rounded nose
+  const body=S([[12,70],[20,60],[46,56],[100,56],[170,58],[230,57],[268,55],[300,53,1],[304,60],[270,67],[230,72],[170,78],[110,82],[56,82],[26,82],[14,78]]);
+  a.p(body,a.lg(0,56,0,82,[white,0],['#f0ede6',.5],[shadow,1]));
+  a.clip(body,()=>{a.soft(60,66,40,5,'#ffffff',.9,0).soft(200,78,90,4,shadow,.5,0)});
+  // the long wing: a thick root fairing that tapers to a thin tip, with a dihedral lift
+  const wing=S([[16,26,1],[60,34],[120,42],[180,48],[244,50],[262,54],[250,60],[190,62],[124,62],[64,58],[24,40]]);
+  a.p(wing,a.lg(0,26,0,62,[white,0],[cream,.5],[shadow,1]));
+  a.clip(wing,()=>{a.line('M20 34L256 56',shadow,1.2,.45);a.line('M18 40L250 58',white,1.6,.9);let d='';for(let x=40;x<250;x+=16)d+=`M${x} 34L${x+5} 60`;a.line(d,shadow,.8,.35);a.soft(120,40,60,4,'#ffffff',.9,0)});
   // clear canopy with glints
   const can=S([[84,62],[92,46],[110,40],[126,44],[134,58],[132,64]]);
   a.p(can,a.lg(90,40,130,64,[glass,0,.8],['#5f97aa',.7,.85],['#2f5f70',1,.9]));

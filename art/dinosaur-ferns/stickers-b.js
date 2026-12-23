@@ -62,8 +62,6 @@ a.p(fan,a.lg(186,78,212,118,[tan,0],[sp,.7],[dk,1]));
 for(let i=0;i<5;i++){a.line(S([[190,100],[198+i*2,84+i*4]],false),cr,1,.6)}
 const far=S([[98,86],[114,84],[110,98],[104,114],[96,120],[84,122],[88,116],[96,108]]);
 a.p(far,a.lg(84,84,114,122,[sp,0],[dk,1]));
-const hipL=limbShape();
-function limbShape(){return 0}
 a.limb([[108,88,6],[104,104,4],[98,112,3],[92,104,2]],sp);
 a.p(S([[92,104],[90,94,1],[93,93],[97,104]]),'#e8e0cc');
 a.limb([[124,88,7],[134,106,4.5],[120,120,3],[118,124,2.5]],tan);
@@ -96,7 +94,7 @@ a.clip(outer,()=>{a.soft(46,44,26,16,'#fff7e6',.8,-30);a.soft(84,86,20,18,Dk,.55
   for(let k=0;k<30;k++){const t0=k/30*2*Math.PI;const pts=[];for(let j=0;j<=6;j++){const r=58-j*6.5;const ang=t0+(58-r)*.022;pts.push([c+Math.cos(ang)*r,c+Math.sin(ang)*r])}
     a.line(S(pts,false),Dk,1.5,.7);a.line(S(pts.map(q=>[q[0]+.6,q[1]+.6]),false),'#fff3d8',.7,.6)}
 });
-a.p(ring(42,1),'none','fill="none" stroke="#5a3516" stroke-width="2" opacity=".75"');
+a.line(ring(42,1),'#5a3516',2,.75);
 a.line(ring(37,1),'#7a4a20',1.4,.7);
 a.line(ring(24,1),'#5a3516',1.4,.6);
 a.p(ring(11,1),a.rg(c-2,c-2,10,[Pl,0],['#b98a50',.6],[Dk,1]));
@@ -105,15 +103,12 @@ list.push({id:'ammonite',label:'Ammonite fossil',finish:'foil',w:124,h:124,svg:a
 }
 { // ---- cycad: short scaly barrel trunk, crown of stiff feather leaves, one big orange-brown cone upright in the middle. Checked: trunk squat and widest at its middle, leaves arching out from the top, cone rising from the crown
 const a=A(164,174),Tr='#8a7a5a',Td='#4e4330',Fr='#3f7d35',Fd='#2b5a26',Fl='#6fa84a',Cn='#b8612a',Cd='#6a2c10';
-const back=[-160,-120,-80,-40,0];
-for(const ang of [-165,-15]){a.frond(82,100,78,ang,Fd,{bend:18})}
 for(const ang of [-135,-45]){a.frond(82,100,86,ang,Fd,{bend:22})}
 const trunk=S([[48,172],[52,134],[58,106],[72,100],[92,100],[106,106],[112,134],[116,172],[82,178]]);
 a.p(trunk,a.lg(48,0,116,0,[Tr,0],['#a8987a',.35],[Tr,.7],[Td,1]));
-a.clip(trunk,()=>{for(let r=0;r<8;r++)for(let i=0;i<5;i++){const x=56+i*12+(r%2)*6,y=112+r*9;a.p(S([[x,y-5],[x+5,y],[x,y+5],[x-5,y]]),'#6a5a40',"opacity='.55'").line(S([[x-2,y-2],[x+1,y-3]],false),'#f2e6c8',.8,.6)}
+a.clip(trunk,()=>{for(let r=0;r<4;r++)for(let i=0;i<3;i++){const x=60+i*16+(r%2)*8,y=118+r*14;a.p(S([[x,y-5],[x+5,y],[x,y+5],[x-5,y]]),'#6a5a40',"opacity='.55'").line(S([[x-2,y-2],[x+1,y-3]],false),'#f2e6c8',.8,.6)}
   a.soft(56,140,8,40,'#f0e4c8',.5,0).soft(104,150,10,40,Td,.6,0)});
-for(const ang of [-170,-150,-100,-70,-30,-10]){a.frond(82,98,ang===-100||ang===-70?92:76,ang,Fr,{bend:26})}
-for(const ang of [-125,-55]){a.frond(82,98,70,ang,Fl,{bend:14})}
+for(const ang of [-170,-100,-70,-20]){a.frond(82,98,ang===-100||ang===-70?92:76,ang,Fr,{bend:26})}
 const cone=S([[66,104],[68,84],[74,64],[82,50,1],[90,64],[96,84],[98,104]]);
 a.p(cone,a.lg(66,50,98,104,[Cn,0],['#9a4418',.6],[Cd,1]));
 a.clip(cone,()=>{for(let r=0;r<6;r++)for(let i=0;i<4;i++){const x=70+i*7+(r%2)*3.5,y=60+r*8;a.p(S([[x,y-3],[x+3.5,y],[x,y+3],[x-3.5,y]]),'#e0873a',"opacity='.8'")}

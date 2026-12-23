@@ -50,7 +50,7 @@ const monkey=(x,base,H,w,far)=>{
   const cols=[f('#2f5a3a'),f('#3f6b44'),f('#56804c')];
   [[.95,.22],[.75,.34],[.55,.4],[.36,.3]].forEach(([k,L],j)=>{
     const y=base-H*k;
-    for(let i=0;i<6;i++){const ang=-165+i*30+R(-6,6);a.frond(x,y,H*L*R(.9,1.08),ang,cols[(i+j)%3],{bend:40,leaf:.16})}
+    for(let i=0;i<6;i++){const ang=-165+i*30+R(-6,6);a.frond(x,y,H*L*R(.9,1.08),ang,cols[(i+j)%3],{bend:40,leaf:.16,pairs:7})}
   });
 };
 monkey(230,640,230,13,true);
@@ -63,7 +63,7 @@ const treeFern=(x,base,H,w,lean,n,len,c0,c1)=>{
   a.soft(x+w,base,w*2.2,w*.22,'#3f5a2c',.55);
   const top=base-H;
   a.trunk({x,base,top,w,lean,flare:1.1,col:['#c9a77a','#8f6c44','#5b4029']});
-  for(let i=0;i<n;i++){const ang=-178+i*(176/(n-1));a.frond(x+lean,top,len*R(.92,1.06),ang,i%2?c1:c0,{bend:55,leaf:.3})}
+  for(let i=0;i<n;i++){const ang=-178+i*(176/(n-1));a.frond(x+lean,top,len*R(.92,1.06),ang,i%2?c1:c0,{bend:55,leaf:.3,pairs:9})}
 };
 treeFern(150,820,230,30,-10,8,170,'#4a7a45','#7aa862');
 treeFern(1040,900,330,40,-15,11,230,'#3f7040','#6a9a58');
@@ -87,18 +87,18 @@ track(600,1060,1.2,8);track(690,970,1.05,-10);track(640,880,.95,4);
 // 8 Foreground: big dark fern fronds and cycad leaves arching in from both bottom corners; horsetails at the left water's edge
 const horse=(x,base,h,lean)=>{let d='',n='';d+=`M${x} ${base}Q${Math.round(x+lean*.5)} ${Math.round(base-h*.5)} ${x+lean} ${base-h}`;for(let k=1;k<10;k++){const y=base-h*k/10,xx=Math.round(x+lean*Math.pow(k/10,1.5));n+=`M${xx-7} ${y}h14`}a.line(d,'#7d9a5c',5,.95).line(n,'#e4edb8',1.6,.75)};
 horse(236,1200,250,10);horse(272,1196,210,-8);horse(206,1206,180,6);
-a.frond(-10,1230,420,-64,'#3f6e38',{bend:50,leaf:.3});
-a.frond(-10,1230,360,-38,'#55834a',{bend:50,leaf:.3});
-a.frond(40,1240,330,-86,'#2f5c33',{bend:35,leaf:.28});
-a.frond(60,1240,300,-100,'#4b7a3a',{bend:22,leaf:.22});
-a.frond(1210,1230,440,-116,'#3f6e38',{bend:50,leaf:.3});
-a.frond(1210,1230,380,-142,'#55834a',{bend:50,leaf:.3});
-a.frond(1160,1240,320,-94,'#2f5c33',{bend:35,leaf:.28});
-a.frond(1120,1245,320,-78,'#5b8640',{bend:18,leaf:.2});
+a.frond(-10,1230,420,-64,'#3f6e38',{bend:50,leaf:.3,pairs:10});
+a.frond(-10,1230,360,-38,'#55834a',{bend:50,leaf:.3,pairs:10});
+a.frond(40,1240,330,-86,'#2f5c33',{bend:35,leaf:.28,pairs:9});
+a.frond(60,1240,300,-100,'#4b7a3a',{bend:22,leaf:.22,pairs:8});
+a.frond(1210,1230,440,-116,'#3f6e38',{bend:50,leaf:.3,pairs:10});
+a.frond(1210,1230,380,-142,'#55834a',{bend:50,leaf:.3,pairs:10});
+a.frond(1160,1240,320,-94,'#2f5c33',{bend:35,leaf:.28,pairs:9});
+a.frond(1120,1245,320,-78,'#5b8640',{bend:18,leaf:.2,pairs:8});
 
 // ground cover: small ferns and moss, never grass
 const avoid=[river,logS,bar,[1000,560,1100,910],[80,580,230,830]];
-a.scatter(34,520,avoid,(x,y,k,i)=>a.frond(x,y,70*k,-90+R(-40,40),['#6f9a48','#557f3c','#86ad5a'][i%3],{bend:30,leaf:.3}),{x0:0,x1:1200});
+a.scatter(22,520,avoid,(x,y,k,i)=>a.frond(x,y,70*k,-90+R(-40,40),['#6f9a48','#557f3c','#86ad5a'][i%3],{bend:30,leaf:.3,pairs:6}),{x0:0,x1:1200});
 
 // soft light from the upper left over everything
 a.soft(260,240,420,260,'#fffbe0',.18);

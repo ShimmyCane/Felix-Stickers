@@ -36,15 +36,15 @@ a.raw(`<rect y="560" width="1200" height="640" fill="${a.lg(0,560,0,1200,['#e4f1
 // soft light across the near field from the sun side
 a.soft(200,640,520,120,'#fffbe0',.5);
 // mowing stripes in perspective, all running to the point (520,560). Alternate light and dark
-for(let i=0;i<14;i++){const bx=-420+i*125,c=i%2?'#7fae52':'#d2e8a0',o=i%2?.22:.35;a.p(`M520 560L${bx} 1200L${bx+125} 1200Z`,c,`opacity="${o}"`)}
+for(let i=0;i<14;i++){const bx=-420+i*125,c=i%2?'#8ab85e':'#d9ecaa',o=i%2?.12:.2;a.p(`M520 560L${bx} 1200L${bx+125} 1200Z`,c,`opacity="${o}"`)}
 // wash the far stripes back towards the haze so they fade with distance
-a.raw(`<rect y="560" width="1200" height="120" fill="${a.lg(0,560,0,680,['#eef6d0',.55],['#eef6d0',0])}"/>`);
+a.raw(`<rect y="560" width="1200" height="120" fill="${a.lg(0,560,0,680,['#eef6d0',0,.55],['#eef6d0',1,0])}"/>`);
 
 // ---- 4. Grass runway: paler strip from (500-540, 570) widening to (150-760, 1200), with white marker boards
 a.p(runway,a.lg(0,570,0,1200,['#eef7cb',0],['#dcefaa',.5],['#cbe394',1]),'opacity=".95"');
 a.soft(330,980,260,60,'#f6fbe0',.35);
 // marker boards on both edges, every so often, larger near
-{let d='';for(const t of[.1,.27,.46,.66,.85]){const k=.35+1.1*t,yy=570+630*t,xl=500-350*t-10*k,xr=540+220*t+10*k;
+{let d='';for(const t of[.1,.27,.46,.66,.85]){const k=.6+1.7*t,yy=570+630*t,xl=500-350*t-10*k,xr=540+220*t+10*k;
  a.soft(xl+2*k,yy+4*k,6*k,3*k,'#3d6b33',.5);a.soft(xr+2*k,yy+4*k,6*k,3*k,'#3d6b33',.5);
  a.raw(`<rect x="${(xl-3*k).toFixed(1)}" y="${(yy-12*k).toFixed(1)}" width="${(6*k).toFixed(1)}" height="${(12*k).toFixed(1)}" fill="#fbfbf6" stroke="#b9b8a8" stroke-width="${(.8*k).toFixed(2)}"/>`);
  a.raw(`<rect x="${(xr-3*k).toFixed(1)}" y="${(yy-12*k).toFixed(1)}" width="${(6*k).toFixed(1)}" height="${(12*k).toFixed(1)}" fill="#fbfbf6" stroke="#b9b8a8" stroke-width="${(.8*k).toFixed(2)}"/>`);}}
@@ -57,7 +57,7 @@ a.raw(`<rect x="788" y="754" width="404" height="8" fill="#8f9a7e"/>`);
 const roofD='M790 560Q980 320 1190 560L1174 560Q980 366 806 560Z';
 a.p(roofD,a.lg(0,320,0,560,['#fbfdf7',0],['#e6ede2',.5],['#aab6a6',1]));
 // corrugation: thin parallel arcs running across the roof
-for(const f of[.2,.4,.6,.8]){const x0=790+16*f,x1=1190-16*f,yc=320+46*f;a.line(`M${x0.toFixed(1)} 560Q980 ${yc.toFixed(1)} ${x1.toFixed(1)} 560`,'#7d8b7c',1.6,.55)}
+for(const f of[.15,.3,.45,.6,.75,.9]){const x0=790+16*f,x1=1190-16*f,yc=320+46*f;a.line(`M${x0.toFixed(1)} 560Q980 ${yc.toFixed(1)} ${x1.toFixed(1)} 560`,'#6f7e70',2.4,.7)}
 // cream boarded front wall under the roof
 const wallD='M806 560Q980 366 1174 560L1190 560L1190 760L790 760L790 560Z';
 a.p(wallD,a.lg(0,560,0,760,['#f8f2df',0],['#efe5c8',.6],['#d9ccaa',1]));
@@ -83,7 +83,6 @@ a.raw('<rect x="850" y="580" width="126" height="180" fill="#f3ead2"/>');
 a.raw('<rect x="850" y="578" width="126" height="6" fill="#d8ccaa"/>');
 a.line('M850 580L976 760M976 580L850 760','#8c7c5e',4,.75);
 a.line('M850 668L976 668','#a89a78',2,.6);
-a.soft(976,640,8,120,'#3a2b1a',.35);
 
 // ---- 6. Small control hut on the left, base y=700: x 110-260, white boards, 90 high, pitched roof, windows on the upper half, balcony rail, short outside stair
 a.soft(185,708,130,18,'#3f5c36',.6);
@@ -101,9 +100,10 @@ a.raw('<rect x="163" y="698" width="44" height="5" fill="#cfc7b0"/>');
 a.line('M164 684L212 684','#e8e4d6',2.5,.95);
 a.line('M164 684L164 698M212 684L212 698','#e8e4d6',2.5,.95);
 // short outside stair on the right side: two blocks
-a.raw('<rect x="262" y="692" width="28" height="8" fill="#d9d2bd"/>');
-a.raw('<rect x="262" y="684" width="16" height="16" fill="#cfc7b0"/>');
-a.line('M262 684L262 662','#e8e4d6',2.5,.95).line('M262 662L278 662','#e8e4d6',2.5,.95);
+a.raw('<rect x="262" y="694" width="40" height="6" fill="#d9d2bd"/>');
+a.raw('<rect x="268" y="688" width="34" height="6" fill="#cfc7b0"/>');
+a.raw('<rect x="274" y="682" width="28" height="6" fill="#bdb59c"/>');
+a.line('M300 694L300 660','#f4f1e6',3,.95).line('M300 660L318 660','#f4f1e6',3,.95).line('M300 678L316 678','#f4f1e6',2,.9);
 
 // ---- 7. Windsock: pole at x=380, from y=720 up to 470, orange and white striped sock blowing right, a tapering tube with an open ring mouth
 a.soft(380,724,40,8,'#3f5c36',.5);
@@ -140,5 +140,4 @@ a.scatter(70,985,[fenceBox,runway,[-20,880,420,1220]],(x,y,k,i)=>{
 // ---- Mid field: small grass tufts and a few light tufts in the mowing, kept off the hangar, hut and runway
 a.scatter(40,600,[runway,hangarBox,hutBox,[700,700,800,770]],(x,y,k,i)=>a.use('tf',x,y,k*.55,i%2?'#8fbc5c':'#a6cb6e'));
 
-a.defs='';
 module.exports=a;
