@@ -21,7 +21,7 @@ const stemShape=(s,w0,w1)=>{const L=[],Q=[];for(let i=0;i<=8;i++){const t=i/8,[x
 const kelp=(s,o)=>{let i=0;for(let y=s.yb-35;y>s.yt+30;y-=o.step,i++){const t=(s.yb-y)/(s.yb-s.yt),[x,yy]=stemAt(s,t),right=i%2===0;
  const th=right?R(o.thR[0],o.thR[1]):R(o.thL[0],o.thL[1]),L=R(o.Lr[0],o.Lr[1]);
  leaf(x,yy,L,th,right?o.col[0]:o.col[1],!right,o.op,o.rib);
- if(o.float){const f=o.float;a.e(x,yy,f,f*1.2,'#b9c46a',0,.95);a.e(x-f*.3,yy-f*.35,f*.35,f*.3,'#f4f8c8',0,.9)}}};
+ if(o.float)a.e(x,yy,o.float,o.float*1.2,'#b9c46a',0,.95);}};
 // holdfast: root-like grip where a stem meets the floor
 const hold=(x,y,col)=>{a.branch([[x,y+4],[x-6,y+14],[x-18,y+22]],4,1,col).branch([[x,y+4],[x+8,y+16],[x+20,y+20]],4,1,col)};
 const HOLD=['#8c7a4a','#6b5a33','#463a20'];
@@ -46,7 +46,7 @@ for(const[y0,ph] of[[14,0],[44,1.7],[72,3.1]]){let x=-30,i=0;while(x<1230){const
 [[125,'L'],[250,'L'],[270,'L'],[872,'R'],[935,'R'],[1000,'R'],[1065,'R'],[1150,'R']].forEach(([x,side],i)=>{
  const s={x0:x,yb:955,yt:-20,drift:40,amp:16+R(0,8),ph:.3+R(0,.3)};
  a.p(stemShape(s,11,5),a.lg(x-7,0,x+7,0,['#9aa55c',0],['#6c7a36',.55],['#46532a',1]));
- kelp(s,{step:45,Lr:[90,140],thR:side==='R'?[40,58]:[14,26],thL:side==='R'?[25,40]:[38,58],col:['#7f8f3f','#66773a'],op:.92,rib:'#c9d385',float:3});
+ kelp(s,{step:45,Lr:[90,140],thR:side==='R'?[40,58]:[14,26],thL:side==='R'?[25,40]:[38,58],col:['#7f8f3f','#66773a'],op:.92,float:3});
  hold(x,952,HOLD)});
 
 // 4b. seven long soft beams fanning down from the light at (740,-80), laid over the kelp
@@ -76,13 +76,13 @@ a.rock(360,950,50,30,{col:['#7ea3a3','#5f8585','#416366'],moss:'#d77c98'});
  for(let i=0;i<7;i++)a.frond(985,772,R(70,100),-130+i*17,i%2?'#c2587a':'#9b4a86',{bend:40});}
 
 // 7. middle and far stems stand on the floor: stop them where the holdfasts grip, with red weed and orange cups on the rocks
-[[60,1040,'#b8413f'],[300,1036,'#c9584a'],[560,936,'#b8413f'],[150,944,'#c9584a'],[1040,1180,'#b8413f'],[90,1180,'#c9584a']].forEach(([x,y,c])=>{for(let i=0;i<5;i++)a.frond(x+R(-14,14),y,R(40,60),R(-120,-60),c,{bend:40})});
+[[60,1040,'#b8413f'],[300,1036,'#c9584a'],[560,936,'#b8413f'],[150,944,'#c9584a'],[1040,1180,'#b8413f'],[90,1180,'#c9584a']].forEach(([x,y,c])=>{for(let i=0;i<3;i++)a.frond(x+R(-14,14),y,R(40,60),R(-120,-60),c,{bend:40})});
 [[120,1046],[240,1040],[560,930],[970,1080],[1110,1058]].forEach(([x,y])=>{a.p(S([[x-6,y],[x-4,y-8],[x,y-10],[x+4,y-8],[x+6,y]]),'#f08a3e');a.e(x,y-9,4,1.5,'#7a2e14',0,.6)});
 [[230,1098],[520,1132],[1140,1110]].forEach(([x,y])=>a.p(furry(S([[x-16,y],[x-12,y-12],[x-2,y-18],[x+10,y-12],[x+16,y],[x,y+4]]),5,2.5,.3),'#e39a5c','opacity=".9"'));
 
 // 8. near kelp: three big translucent golden stems at x 60, 190 and 1120, blades running off the edges
-[[60,30,R(0,0)],[190,20],[1120,30]].forEach(([x0,drift0,i])=>{
- const s={x0,yb:1078,yt:-30,drift:drift0*(x0>600?-1:1),amp:14,ph:x0>600?0:.6};
+[[60,30],[190,20],[1120,-30]].forEach(([x0,drift0])=>{
+ const s={x0,yb:1078,yt:-30,drift:drift0,amp:14,ph:x0>600?0:.6};
  const sh=stemShape(s,44,24);
  a.p(sh,a.lg(x0-26,0,x0+26,0,['#5f5a22',0],['#d4c86c',.45],['#7a7230',1]),'opacity=".92"');
  a.clip(sh,()=>{let d='';for(let k=0;k<16;k++){const t=R(.05,.95),[x,y]=stemAt(s,t);d+=`M${rr(x+R(-14,14))} ${rr(y)}q${rr(R(-6,6))} 20 ${rr(R(-4,4))} 40`}a.line(d,'#4e4619',2.5,.35);a.soft(x0+6,600,12,520,'#fff3b8',.45)});
