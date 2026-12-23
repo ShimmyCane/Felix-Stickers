@@ -46,6 +46,10 @@ a.p('M-20 560H1220V1220H-20Z',a.lg(0,560,0,1220,['#bcd58a',0],['#a2c46f',.3],['#
  // slopes in shade on the far side, sunlit crest under the castle, so the rise reads as a hill
  a.soft(1120,640,150,110,'#5f8a3d',.55).soft(210,700,220,70,'#5f8a3d',.5).soft(700,566,300,16,'#eef6bc',.7);}
 
+// the rocky top of the hill, under the castle, so the wall stands on stone
+a.p('M400 598C404 580 420 572 440 570L520 566L700 562L900 566L1000 574L1030 598L1030 614L400 614Z',a.lg(0,562,0,614,['#d9d4c6',0],['#b3ac9b',.6],['#6f6b62',1]));
+a.clip('M400 598C404 580 420 572 440 570L520 566L700 562L900 566L1000 574L1030 598L1030 614L400 614Z',()=>{a.line('M410 590q120-8 260-4t320 2t110-6','#4f4b44',1.4,.5).line('M470 604q90-5 180-2t240 3','#f3efe4',1.2,.5)});
+
 // grey outcrops on the slope and bushes on the hill
 a.rock(392,640,66,46,{col:['#d9d4c6','#a8a291','#6f6b62'],moss:'#7d9048'});
 a.rock(1062,636,60,42,{col:['#d9d4c6','#a8a291','#6f6b62'],moss:'#7d9048'});
@@ -100,6 +104,9 @@ a.clip(gate,()=>{let d='';for(const x of[680,690,699,708,717,726,733])d+=`M${x} 
 
 // ---- 4. Moat: a curved band x 260-1150, y 690-770, reflecting the towers
 a.pool([[250,704],[400,694],[560,690],[700,692],[860,690],[1010,686],[1150,692],[1150,770],[1000,774],[860,772],[700,776],[560,774],[400,772],[250,762]],['#b9d2d6','#8fb6bd','#5f8f98'],{bank:'#7f8a5a',reflect:[[445,70,70,'#c9c2b0'],[987,80,90,'#c9c2b0'],[705,60,80,'#b9b29e']]});
+
+// broken reflections of the towers and gatehouse in the moat, pale and vertical
+{let d='';for(const[x,w]of[[445,46],[987,50],[705,40]])for(let i=0;i<6;i++){const y=700+i*11,l=5+(i%2)*8,ox=(i%3-1)*6;d+=`M${x+ox-w/2+6} ${y}h${w-12-(i%2)*10}`}a.line(d,'#e9e2cc',3,.55);}
 
 // ---- 5. Road: from the gate across the bridge to (600,1210), pale earth with wheel ruts
 const road=[[700,700],[690,775],[640,860],[720,980],[600,1210]];

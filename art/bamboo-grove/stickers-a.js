@@ -2,9 +2,9 @@
 // Look: node tools/build_set.js bamboo-grove look a <folder>
 const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
-// Fits each drawing inside its box with an 8 px margin. The boxes are the measured extents of the drawing (getBBox).
+// Fits each drawing inside its box with a 12 px margin. The boxes are the measured extents of the drawing (getBBox).
 const FIT={"giant-panda":[12.5,57.4,222.7,158.9],"red-panda":[3.3,28,252.8,139],"red-crowned-crane":[-8.5,25.2,201.3,233.5],"golden-pheasant":[1.3,6.3,292.7,163.1],"snow-monkey":[50.6,50,132.7,151.8],"sika-deer":[-10.8,22.8,220,227.2]};
-const place=(svg,id,w,h,m=8)=>{const [x,y,bw,bh]=FIT[id],s=Math.min((w-2*m)/bw,(h-2*m)/bh),tx=(w-bw*s)/2-x*s,ty=(h-bh*s)/2-y*s;return `<g transform="translate(${n(tx)} ${n(ty)}) scale(${n(s)})">${svg}</g>`};
+const place=(svg,id,w,h,m=12)=>{const [x,y,bw,bh]=FIT[id],s=Math.min((w-2*m)/bw,(h-2*m)/bh),tx=(w-bw*s)/2-x*s,ty=(h-bh*s)/2-y*s;return `<g transform="translate(${n(tx)} ${n(ty)}) scale(${n(s)})">${svg}</g>`};
 { // ---- giant panda, sitting, eating bamboo. Checked: black ears, eye patches, arms, shoulder band and legs on cream-white fur; the stalk held in one paw.
 const a=A(230,222),K='#1c1917',W='#f6f1e4',G='#d9d3c3';
 const z=a.sit({x:112,base:208,h:118,wide:1.25,leg:.2,shag:1,type:'bear',head:[10,.52],muzzle:.85,arms:'mouth',col:[W,'#ebe5d6','#b2aa98'],legCol:[K,'#2a2623','#0b0909'],headCol:[W,'#ece6d6','#a9a18e']});
