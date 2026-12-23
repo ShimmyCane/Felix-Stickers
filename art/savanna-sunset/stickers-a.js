@@ -31,12 +31,12 @@ const z=a.quad({x:78,base:308,h:134,len:.62,depth:.4,leg:.07,rump:.88,neck:[80,1
  col:['#e8b56a','#c88a48','#9a6230'],legCol:['#f2e3c4','#ddc49a','#b29a72'],footCol:'#3a2a1e',
  marks(part,s,at,pts){
   const blob=(cx,cy,r,k)=>S(Array.from({length:6},(_,i)=>{const t=i/6*6.283,q=r*(1+.22*Math.sin(i*2.3+k));return[cx+Math.cos(t)*q*1.1,cy+Math.sin(t)*q*.9]}));
-  if(part==='body'){[[100,196,12,1],[128,186,11,2]].forEach(([x,y,r,k])=>a.p(blob(x,y,r,k),'#a25f2b'))}
+  if(part==='body'){[[96,196,12,1],[124,186,11,2],[146,200,12,3],[110,224,12,4],[138,222,11,5]].forEach(([x,y,r,k])=>a.p(blob(x,y,r,k),'#a25f2b'))}
   if(part==='leg'){const[fx,fy]=pts[pts.length-1];a.line(`M${n(fx-3)} ${n(fy-4)} l0 4`,'#4a382a',1.2,.7)}
  }});
 // neck patches
 const blob=(cx,cy,r,k)=>S(Array.from({length:6},(_,i)=>{const t=i/6*6.283,q=r*(1+.22*Math.sin(i*2.3+k));return[cx+Math.cos(t)*q,cy+Math.sin(t)*q*.85]}));
-[[70,140,9,1]].forEach(([x,y,r,k])=>a.p(blob(x,y,r,k),'#a25f2b'));
+[[70,140,9,1],[64,114,8,2],[58,90,7,3]].forEach(([x,y,r,k])=>a.p(blob(x,y,r,k),'#a25f2b'));
 // ossicones with dark tufts
 const p=z.poll;
 a.limb([[p[0]-3,p[1],3.4],[p[0]-5,p[1]-14,3]],'#d8b67d');
@@ -52,12 +52,12 @@ a.raw('<g transform="scale(.984 .98)">');
 const z=a.quad({x:86,base:192,h:128,len:1.15,depth:.46,neck:[50,.5],neckW:[.46,.27],head:[42,.42],type:'horse',col:['#fffdf6','#efe8da','#b9ad9b'],
  behindHead(at){const e=S([at(.02,.18),[...at(-.1,.52),1],at(.16,.3)]);a.p(e,D)},
  marks(part,s,at,pts){const st=(...q)=>a.limb(q,D);
-  if(part==='body'){for(let i=0;i<4;i++){const x=88+i*22;st([x+3,60,1],[x+5,84,6.500],[x+2,112,6],[x-3,136,1])}
-   st([190,108,1],[210,100,6],[236,104,3]);
-   for(let i=0;i<2;i++)st([36+i*9,30+i*8,1],[46+i*9,38+i*9,5.500],[45+i*8,54+i*8,1])}
+  if(part==='body'){for(let i=0;i<7;i++){const x=76+i*13;st([x+3,60,1],[x+5,84,6.500],[x+2,112,6],[x-3,136,1])}
+   for(let i=0;i<4;i++)st([183+i*2,112-i*9,1],[204,103-i*9.500,6],[236,107-i*10,3]);
+   for(let i=0;i<3;i++)st([34+i*7,28+i*6,1],[44+i*7,36+i*9,5.500],[43+i*6,52+i*10,1])}
   if(part==='leg'){const p=pts[3],q=pts[4]||p;st([p[0]-p[2]*.6,p[1]+1,2.5],[(p[0]+q[0])/2+p[2]*.6,(p[1]+q[1])/2-1,1.5])}
-  if(part==='head'){a.soft(...at(1,-.04),13,11,'#1d1716',1)}}});
-const m=S([[29,20],[38,14],[52,18],[66,32],[80,50],[88,64],[74,56],[60,42],[46,30],[36,26]]);a.p(furry(m,6,3,.2),'#f4ecdc');a.clip(m,()=>{for(let i=0;i<2;i++)a.limb([[34+i*12,8+i*10,5],[44+i*10,34+i*8,5]],D)});
+  if(part==='head'){a.soft(...at(1,-.04),13,11,'#1d1716',1);for(let i=0;i<3;i++)st([...at(.12+i*.13,.24),1],[...at(.2+i*.12,.02),3],[...at(.1+i*.12,-.24),1])}}});
+const m=S([[29,20],[38,14],[52,18],[66,32],[80,50],[88,64],[74,56],[60,42],[46,30],[36,26]]);a.p(furry(m,6,3,.2),'#f4ecdc');a.clip(m,()=>{for(let i=0;i<3;i++)a.limb([[34+i*12,8+i*10,5],[44+i*10,34+i*8,5]],D)});
 const ear=S([z.at(.02,.2),z.at(-.1,.42),[...z.at(-.02,.62),1],z.at(.12,.46),z.at(.16,.26)]);a.p(ear,'#f7f0e2').line(ear,D,1.300);
 a.eye(...z.eye,3.300,'#3a2417');a.e(...z.at(.94,.02),1.500,1,'#0d0a09');
 const[tx,ty]=z.tail;a.limb([[tx-3,ty,6],[tx+5,ty+18,4],[tx+3,ty+42,4]],'#d9cfbd');a.p(furry(S([[tx,ty+36],[tx+7,ty+36],[tx+8,ty+58],[tx+3,ty+70],[tx-2,ty+56]]),4,3,.8),D);

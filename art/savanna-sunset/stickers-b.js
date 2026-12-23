@@ -23,19 +23,20 @@ a.e(...z.at(.97,.09),1.8,1.2,'#23201f');
 const[tx,ty]=z.tail;a.limb([[tx-2,ty-2,6],[tx+2,ty+14,4],[tx+1,ty+30,2.4]],'#6d6b68');
 list.push({id:'rhino',label:'White rhino',finish:'vinyl',w:286,h:176,svg:a.out()});
 }
-{ // ---- hippopotamus, side view standing facing left. Checked: barrel body on short stubby legs, huge wide muzzle with a pink mouth, small ears and eyes high on the skull, pink belly
+{ // ---- hippopotamus, side view standing facing left. Checked: barrel body on short stubby legs, huge wide muzzle with a pink mouth, small ears and eyes high on the skull, pink belly, folds
 const a=A(256,158),c=['#b1a3ac','#8f8089','#5d4e5b'],pk='#e7a0a6';
 // far legs, darker, behind the body
-a.p(S([[188,124],[200,126],[202,144],[206,148],[186,150],[184,144],[186,130]]),c[2]);
-a.p(S([[118,122],[130,126],[128,144],[132,148],[114,150],[112,142]]),c[2]);
+a.p(S([[190,118],[200,120],[202,144],[206,148],[186,150],[184,144],[186,126]]),c[2]);
+a.p(S([[116,118],[128,122],[126,144],[130,148],[112,150],[110,142]]),c[2]);
 // one outline: head with a wide muzzle, barrel back, rump, near hind leg, belly, near front leg, chin
-const body=S([[6,100],[8,90],[18,82],[34,74],[48,64],[62,56],[78,50],[96,50],[112,54],[132,58],[156,60],[182,64],[206,68],[226,74],[240,84],[250,100],[252,116],[246,128],[236,134],[238,140],[236,148],[224,150],[216,146],[212,138],[206,130],[196,126],[176,128],[160,130],[140,128],[120,128],[110,134],[108,142],[104,148],[92,149],[86,144],[86,136],[82,128],[74,124],[62,122],[54,118],[40,116],[26,118],[14,116],[6,110]]);
-a.p(body,a.lg(0,50,0,140,[c[0],0],[c[1],.5],[c[2],1]));
-a.clip(body,()=>{a.soft(120,120,80,10,pk,.8).soft(146,70,60,14,'#e9e0e6',.55,6).soft(60,100,30,12,pk,.5,-10).soft(230,116,20,26,c[2],.5,0)
- for(let i=0;i<14;i++){const x=R(20,240),y=R(70,126);a.e(x,y,1.6,1,'#4a3d48',0,.35)}});
+const body=S([[6,100],[8,90],[18,82],[34,74],[48,64],[62,56],[78,50],[96,50],[112,54],[132,58],[156,60],[182,64],[206,68],[226,74],[240,84],[250,100],[252,116],[246,128],[236,134],[238,140],[236,148],[224,150],[216,146],[212,138],[206,128],[196,122],[176,122],[160,122],[140,122],[120,122],[112,128],[110,138],[106,146],[104,150],[92,151],[88,146],[88,136],[84,128],[74,124],[62,122],[54,118],[40,116],[26,118],[14,116],[6,110]]);
+a.p(body,a.lg(0,50,0,136,[c[0],0],[c[1],.5],[c[2],1]));
+a.clip(body,()=>{a.soft(120,116,80,8,pk,.8).soft(146,68,60,12,'#efe6ec',.6,6).soft(60,100,30,12,pk,.5,-10).soft(230,116,20,26,c[2],.5,0).soft(150,140,110,10,c[2],.55)
+ a.line('M92 134Q112 132 130 136M180 132Q200 130 218 134','#4a3d48',1.6,.5);
+ for(let i=0;i<12;i++){const x=R(20,240),y=R(70,118);a.e(x,y,1.6,1,'#4a3d48',0,.35)}});
 // skin folds on neck, shoulder, thigh
-a.line(S([[96,64],[104,80],[98,96]],false),c[2],2,.6).line(S([[68,88],[76,100],[70,112]],false),c[2],1.8,.55);
-a.line(S([[206,94],[214,108],[208,122]],false),c[2],2,.55).line(S([[150,96],[156,110]],false),c[2],1.6,.5);
+a.line(S([[96,64],[104,80],[98,96]],false),c[2],2,.6).line(S([[68,88],[76,100],[70,110]],false),c[2],1.8,.55);
+a.line(S([[206,94],[214,108],[208,120]],false),c[2],2,.55).line(S([[150,94],[156,108]],false),c[2],1.6,.5);
 // the mouth: a pink gape behind a lip line
 a.p(S([[10,106],[28,110],[46,106],[42,112],[26,116],[12,114]]),pk).line(S([[6,104],[24,108],[46,103]],false),'#2d2129',2,.9);
 a.p(S([[9,96],[12,92],[18,90],[16,96]]),'#2a1f25');a.p(S([[20,90],[24,87],[28,89],[24,92]]),'#2a1f25');
@@ -44,7 +45,7 @@ a.p(S([[80,54],[84,44,1],[94,44],[96,54]]),c[2]).p(S([[84,50],[86,46],[91,46],[9
 a.soft(48,88,12,7,pk,.6,-10);
 a.eye(60,70,4.2,'#3b2d37');a.e(61.5,68.5,1.2,1.2,'#fff');
 // toes on each foot
-a.line('M226 148v-4M231 148v-4M236 146v-5M94 148v-4M99 148v-4M104 147v-4','#2d2129',1.2,.7);
+a.line('M226 148v-4M231 148v-4M236 146v-5M94 150v-4M99 150v-4M104 149v-4','#2d2129',1.2,.7);
 list.push({id:'hippo',label:'Hippopotamus',finish:'puffy',w:256,h:158,svg:a.out()});
 }
 { // ---- lilac-breasted roller, perched upright on a dry stick. Checked: lilac breast, turquoise belly and head, brilliant blue wing, long tail, strong dark bill
@@ -85,27 +86,29 @@ a.p(S([[24,62,1],[36,56],[42,60],[36,66]]),a.lg(24,58,42,66,'#9c8c6a','#4b4030')
 a.limb([[100,126,5],[98,138,3.6],[96,148,3]],'#4e4a48');a.p(S([[86,148],[96,146],[104,150],[100,153],[88,153]]),'#2a2422');
 list.push({id:'guineafowl',label:'Helmeted guineafowl',finish:'paper',w:186,h:168,svg:a.out()});
 }
-{ // ---- flap-necked chameleon on a branch. Checked: turret eye with a gold iris, casque crest, tall compressed body, long legs with pincer feet, tail rolled in a spiral
-const a=A(226,128),G=['#a9dc68','#6aab3c','#33702a'],P='#eef2a6';
+{ // ---- flap-necked chameleon on a branch. Checked: turret eye with a gold iris, casque crest with a row of spines, tall compressed body on long legs with pincer feet, tail rolled in a spiral
+const a=A(226,128),G=['#b4e26e','#6aab3c','#2e6426'],P='#eef2a6';
 a.p(S([[4,113],[60,107],[120,111],[180,105],[222,109],[222,117,1],[180,113],[120,119],[60,116],[4,120,1]]),a.lg(0,105,0,120,'#b89c74','#5e4a34')).line('M8 112Q60 107 120 111T218 110','#dcc9a6',.9,.7);
 // tail: thick at the root, rolled under into a spiral that tapers
-const tl=[[176,70,9],[184,80,7.6]];for(let i=0;i<=40;i++){const t=Math.PI*.6+i/40*2.4*Math.PI,r=13-i*.12;tl.push([204+Math.cos(t)*r,94+Math.sin(t)*r,6.6-i*.11])}
+const tl=[[176,72,9],[184,82,7.6]];for(let i=0;i<=40;i++){const t=Math.PI*.6+i/40*2.4*Math.PI,r=13-i*.12;tl.push([204+Math.cos(t)*r,94+Math.sin(t)*r,6.6-i*.11])}
 a.limb(tl,a.lg(176,70,212,104,G[0],G[2]));
-// far legs, darker, behind the body
-a.limb([[114,90,6],[112,100,4.2],[110,106,3.2]],G[2]);a.limb([[136,94,6],[134,102,4.2],[132,106,3.2]],G[2]);
-// body: the casque rises at the back of the head, the chest is deep, the tail root is high
-const body=S([[14,62,1],[22,53],[32,47],[48,44],[58,38],[66,28],[78,23],[90,30],[98,44],[112,42],[128,44],[146,52],[166,62],[182,72],[184,82],[172,90],[158,96],[136,100],[112,101],[90,99],[70,95],[52,88],[36,82],[24,76],[16,70]]);
-a.p(body,a.lg(0,23,0,104,[G[0],0],[G[1],.55],[G[2],1]));
-a.clip(body,()=>{a.soft(70,36,26,10,'#e9f7c4',.55,-10).soft(140,66,60,12,G[2],.5,10).soft(110,100,40,8,'#24501c',.6)
- a.line(S([[56,80],[96,84],[134,82],[170,76]],false),P,2.6,.85);
- a.line(S([[60,42],[76,36],[90,42],[110,48],[140,50],[168,60]],false),'#2d6322',2.2,.6);
- for(let i=0;i<26;i++){const x=R(34,176),y=R(44,96);a.e(x,y,1.3,1.1,R()>.5?'#cfe89a':'#2c6020',0,.55)}});
+// far legs, long and darker, behind the body
+a.limb([[110,84,6],[108,96,4.4],[106,106,3.2]],G[2]);a.limb([[136,84,6],[134,96,4.4],[134,106,3.2]],G[2]);
+// body: the head is set high, the casque rises above the eye, the back is deep and arched
+const body=S([[12,66,1],[20,56],[30,48],[40,42],[50,36],[60,30],[72,23],[84,25],[94,33],[104,38],[120,36],[138,40],[156,48],[170,56],[180,64],[182,74],[172,80],[156,84],[138,86],[118,88],[100,88],[82,86],[64,84],[48,80],[34,76],[22,72]]);
+a.p(body,a.lg(0,23,0,88,[G[0],0],[G[1],.55],[G[2],1]));
+a.clip(body,()=>{a.soft(70,34,26,10,'#eefbd0',.55,-10).soft(140,62,60,10,G[2],.5,10).soft(110,84,40,6,'#24501c',.6)
+ a.line(S([[52,76],[92,78],[132,76],[170,70]],false),P,2.6,.85);
+ a.line(S([[60,42],[76,34],[90,40],[110,46],[140,48],[168,58]],false),'#2d6322',2,.6);
+ for(let i=0;i<16;i++){const x=R(36,176),y=R(44,84);a.e(x,y,1.3,1.1,R()>.5?'#d8f29c':'#2c6020',0,.55)}});
+// dorsal spines
+for(const[x,y]of[[98,36],[112,35],[126,37],[140,41],[156,48]])a.p(S([[x-3.5,y+1],[x+.5,y-5,1],[x+3.5,y+1]]),G[1]);
 // turret: a cone with the eye in it
-const turret=S([[28,52],[36,38],[44,30,1],[52,38],[50,50],[42,58]]);a.p(turret,a.lg(36,30,52,58,G[0],G[1]));
-a.eye(42,46,6,'#c9a52a');a.line(S([[34,54],[42,58],[50,53]],false),'#2d6322',1,.7);
-// near legs with pincer feet: two toe groups gripping the branch
-a.limb([[102,90,6.5],[100,100,4.5],[98,106,3.6]],G[1]);a.limb([[98,106,3],[92,109,2.2],[86,110,1.8]],G[1]);a.limb([[98,106,3],[104,109,2.2],[110,110,1.8]],G[1]);
-a.limb([[152,92,8],[150,102,5],[146,106,3.8]],G[1]);a.limb([[146,106,3],[140,109,2.2],[134,110,1.8]],G[1]);a.limb([[146,106,3],[152,109,2.2],[158,110,1.8]],G[1]);
+const turret=S([[26,52],[32,40],[38,32,1],[46,38],[46,50],[36,56]]);a.p(turret,a.lg(32,32,46,56,G[0],G[1]));
+a.eye(38,46,5.6,'#c9a52a');a.line(S([[30,54],[38,58],[46,52]],false),'#2d6322',1,.7);
+// long near legs with pincer feet: two toe groups gripping the branch
+a.limb([[86,84,7],[84,96,5],[82,106,3.8]],G[1]);a.limb([[82,106,3],[76,109,2.2],[72,110,1.8]],G[1]);a.limb([[82,106,3],[88,109,2.2],[92,110,1.8]],G[1]);
+a.limb([[156,82,8],[154,96,5.5],[152,106,4]],G[1]);a.limb([[152,106,3],[146,109,2.2],[142,110,1.8]],G[1]);a.limb([[152,106,3],[158,109,2.2],[162,110,1.8]],G[1]);
 list.push({id:'chameleon',label:'Flap-necked chameleon',finish:'vinyl',w:226,h:128,svg:a.out()});
 }
 { // ---- dung beetle, pushing its ball backwards with the hind legs; head left. Checked: domed glossy black shell, ridged wing cases, spiny front legs, a round smooth ball

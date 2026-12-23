@@ -2,31 +2,28 @@
 // Look: node tools/build_set.js willow-pond look b <folder>
 const {S,A,furry,n}=require('../../tools/draw.js');
 const list=[];
-{ // ---- ducklings: three in a row, facing left. Each is a plump standing body with a brown back and cap, a pale eye stripe and tiny orange feet; the two behind touch the one in front
+{ // ---- ducklings: three in a row, facing left. Each is one plump outline: a round head, a short flat bill, a yellow breast and belly, a brown mantle over the back that ends in a small tail, orange feet. The two behind touch the one in front. Checked: head about as wide as the body is deep, bill flat and about a sixth of the head
 const a=A(230,130),Br=['#9a7040','#5e4024','#3a2716'];
 const duck=(x0,y0,k)=>{
  const t=p=>[x0+p[0]*k,y0+p[1]*k], g=(x,y)=>t([x,y]);
  const T=(pts,closed=true)=>S(pts.map(q=>[...t(q),...(q[2]?[1]:[])]),closed);
- const feet=T([[16,117],[30,117],[34,122],[24,124],[14,122]]), feet2=T([[40,117],[54,117],[58,122],[46,124],[38,122]]);
- const body=T([[16,40],[30,44],[48,50],[62,62],[70,80],[72,98],[66,112],[52,120],[34,120],[20,112],[14,98],[12,74],[12,54]]);
- const head=T([[8,26],[12,12],[24,4],[38,4],[50,12],[54,26],[50,40],[38,46],[22,46],[12,40]]);
- const bill=T([[14,28],[1,31,1],[2,38,1],[14,38]]);
- const wing=T([[34,46],[48,50],[62,62],[70,80],[72,98],[62,100],[54,86],[42,72],[32,60]]);
- const cap=T([[8,26],[12,12],[24,4],[38,4],[50,12],[54,26],[38,20],[20,22]]);
+ const feet=T([[30,116],[42,116],[46,122],[32,124]]), feet2=T([[46,116],[58,116],[62,122],[48,124]]);
+ const body=T([[12,30],[14,16],[24,6],[38,3],[49,8],[54,18],[55,30],[53,44],[60,54],[68,68],[73,84],[79,92,1],[74,104],[68,114],[56,122],[38,124],[22,120],[12,110],[9,94],[10,72],[11,52],[9,40]]);
+ const bill=T([[12,24],[0,28,1],[0,33,1],[12,36]]);
+ const mantle=T([[44,46],[54,52],[64,64],[72,80],[79,92,1],[70,95],[62,84],[52,72],[42,60],[36,52]]);
+ const crown=T([[16,20],[24,10],[38,6],[48,10],[52,18],[44,16],[30,18]]);
  a.p(feet,'#e8731e').p(feet2,'#e8731e');
  a.p(body,a.lg(...g(20,44),...g(62,118),['#fff7c6',0],['#f7d44a',.5],['#dea636',.86],['#b07a1c',1]));
- a.clip(body,()=>{a.soft(...g(26,108),12*k,10*k,'#b87a1c',.55,0).soft(...g(56,60),9*k,10*k,'#fffbe6',.9,0)});
- a.fur(body,18,-70,5*k,'#c98f22',.8,.45);
- a.p(head,a.lg(...g(12,8),...g(50,44),['#fff7c6',0],['#f7d44a',.55],['#dea636',1]));
- a.clip(head,()=>{a.soft(...g(30,14),9*k,5*k,'#fffbe6',.9,-20).soft(...g(46,34),8*k,6*k,'#c98f22',.5,0)});
- a.p(wing,a.lg(...g(34,50),...g(72,100),[Br[0],0],[Br[1],.6],[Br[2],1]));
- a.line(T([[40,62],[52,76],[60,90]],false),'#2a1c10',1.1*k,.7).line(T([[46,54],[58,66],[66,80]],false),'#c59a5a',1,.6);
- a.p(cap,a.lg(...g(8,4),...g(54,26),[Br[0],0],[Br[1],1]));
- a.line(T([[14,30],[30,24],[50,26]],false),Br[2],2.4*k,.9);
- a.p(bill,a.lg(...g(2,28),...g(14,38),['#ffb347',0],['#e8731e',1]));
- a.e(...g(27,29),3.2*k,3.2*k,'#1b130e').e(...g(26,28),1.1*k,1.1*k,'#fff');
+ a.clip(body,()=>{a.soft(...g(24,104),14*k,10*k,'#b87a1c',.5,0).soft(...g(40,60),10*k,8*k,'#fffbe6',.9,0).soft(...g(18,44),6*k,6*k,'#fffbe6',.8,0)});
+ a.fur(body,18,-70,5*k,'#c98f22',.8,.4);
+ a.p(mantle,a.lg(...g(36,46),...g(78,92),[Br[0],0],[Br[1],.6],[Br[2],1]));
+ a.line(T([[44,58],[56,70],[64,84]],false),'#2a1c10',1.1*k,.7).line(T([[50,50],[62,62],[70,76]],false),'#c59a5a',1,.6);
+ a.p(crown,a.lg(...g(16,6),...g(52,20),[Br[0],0],[Br[1],1]));
+ a.line(T([[14,30],[30,26],[50,24]],false),Br[2],2.2*k,.85);
+ a.p(bill,a.lg(...g(0,26),...g(12,36),['#ffb347',0],['#e8731e',1]));
+ a.e(...g(30,30),3*k,3*k,'#1b130e').e(...g(29,29),1*k,1*k,'#fff').e(...g(24,40),5*k,3*k,'#f3a24a',0,.25);
 };
-duck(5,2,.98); duck(78,2,.98); duck(151,2,.98);
+duck(5,2,.98); duck(75,2,.98); duck(145,2,.98);
 list.push({id:'ducklings',label:'Three ducklings',finish:'puffy',w:230,h:130,svg:a.out()});
 }
 { // ---- mute swan, swimming left: a long S-neck thick at the chest and narrowing under the head, a deep orange bill with its black knob and a black lore round the eye, a breast that leads the body, the near wing lifted over the back with its scalloped tip toward the tail. Checked: head about a third of the neck's length, body twice as long as high
@@ -52,31 +49,28 @@ a.p(S([[46,30],[56,24],[66,24],[62,32],[52,36]]),'#2b2624','opacity=".85"');
 a.e(68,26,3,3,'#120d0a').e(67,25,1,1,'#fff');
 list.push({id:'swan',label:'Mute swan',finish:'vinyl',w:270,h:240,svg:a.out()});
 }
-{ // ---- water vole, facing left: a round brown body with a blunt nose, tiny ears sunk in the fur, a small dark eye, and two front paws holding a green stem to its mouth. Checked: head smaller than the body, body about twice as wide as high
+{ // ---- water vole, facing left, sitting: one round outline from a blunt nose over the head and back to a broad haunch, a cream chest, a small ear sunk in the fur, a small dark eye, and two front paws gripping a green stem at its mouth. Checked: head and body are one shape, body about twice as wide as high, the stem is held, not stuck on
 const a=A(170,130);
-const body=S([[66,62],[84,46],[110,40],[138,44],[156,60],[162,84],[158,106],[142,120],[116,124],[92,122],[74,112],[66,94]]);
-const head=S([[22,66],[26,50],[42,36],[60,30],[74,34],[82,50],[80,70],[72,88],[56,96],[38,92],[26,84],[21,75]]);
-const foot=S([[112,118],[126,118],[130,124],[110,124]]);
-const belly=S([[66,94],[74,112],[92,122],[116,124],[136,118],[120,104],[98,100],[80,96]]);
-const p1=S([[30,82],[38,76],[48,78],[46,88],[36,92],[28,88]]), p2=S([[40,88],[48,84],[56,88],[52,96],[44,98]]);
-const leaf=S([[21,42],[30,30],[42,24,1],[36,34],[28,46]]);
+const body=S([[22,70],[24,56],[34,42],[48,34],[64,31],[80,36],[100,36],[120,40],[140,50],[156,64],[162,84],[158,104],[146,118],[124,124],[96,124],[74,116],[60,106],[46,100],[32,92],[22,84],[18,76]]);
+const chest=S([[40,96],[60,106],[74,116],[96,122],[124,124],[108,106],[86,100],[62,92]]);
+const foot=S([[108,118],[126,118],[132,124],[106,124]]);
+const p1=S([[30,84],[38,78],[50,80],[52,92],[44,98],[32,96]]), p2=S([[46,88],[56,84],[66,88],[64,98],[54,100],[46,96]]);
+a.e(60,33,5,3.5,'#6a4128');
 a.p(foot,'#5e3d22');
-a.p(body,a.lg(70,40,162,124,['#b98352',0],['#9a6638',.4],['#6e4524',.8],['#4a2d17',1]));
-a.clip(body,()=>{a.soft(120,70,34,12,'#d9a86e',.6,-10).soft(150,110,18,12,'#3a2212',.5,0)});
-a.fur(body,36,-25,7,'#4a2d17',1,.5).fur(body,26,-25,6,'#e2b483',.9,.35,{where:(x,y)=>y>70});
-a.p(belly,'#d8b68c','opacity=".8"');
-a.p(S([[54,36],[57,30],[63,30],[66,36]]),'#6e4727');
-a.p(head,a.lg(22,30,82,96,['#c08a58',0],['#a06c3e',.5],['#6e4524',1]));
-a.clip(head,()=>{a.soft(44,46,14,8,'#e9c190',.7,-20)});
-a.fur(head,20,-30,5,'#4a2d17',.9,.4);
-a.e(21,72,5,6,'#b57c6c').e(20,70,2,2,'#e8b6a4',0,.8);
-a.e(44,58,3,3.2,'#140d09').e(43,57,1,1,'#fff');
-a.line('M20 72Q12 71 6 67M20 76Q12 78 7 80','#5b3d25',.9,.8);
+a.p(body,a.lg(40,30,150,124,['#c8925e',0],['#a46a3c',.4],['#7a4a26',.8],['#4f2e18',1]));
+a.clip(body,()=>{a.soft(64,50,22,12,'#e2b07a',.6,-20).soft(140,100,24,16,'#3a2212',.55,0).soft(120,118,40,8,'#2a180c',.5,0)});
+a.fur(body,40,-25,6,'#4a2d17',1,.45).fur(body,30,-25,5,'#e2b483',.9,.3,{where:(x,y)=>y>60&&x>80});
+a.p(chest,'#c9a076','opacity=".85"');
+a.line('M68 40Q56 62 60 92','#3d2514',1,.35);
+a.soft(50,72,12,8,'#d8a977',.45,0);
+a.e(22,72,4.5,6.5,'#a86f60').e(20,70,1.8,2,'#e0a898',0,.8);
+a.e(44,58,2.8,3,'#140d09').e(43,57,.9,.9,'#fff');
+a.line('M20 74Q10 72 6 68M20 80Q10 82 6 84','#5b3d25',.9,.8);
 a.line('M40 84Q30 60 22 38Q18 22 14 8','#4f8a2c',4.4,1).line('M38 84Q28 60 21 38Q17 22 13 10','#b8dc6a',1.2,.85);
 a.p(S([[10,12],[15,6],[17,12],[13,14]]),'#efe8b8');
-a.p(leaf,a.lg(21,42,42,24,['#c4e47a',0],['#6fae3c',.6],['#3f7a25',1])).line('M24 42Q32 34 40 26','#e6f7b4',.9,.7);
-a.p(p1,a.lg(28,76,50,92,['#f3dcc0',0],['#d7b48e',1])).p(p2,a.lg(40,84,56,98,['#f3dcc0',0],['#d7b48e',1]));
-a.line('M36 92l-1 4M42 94l-1 4','#7a5a3c',1,.8);
+a.p(S([[21,42],[30,30],[42,24,1],[36,34],[28,46]]),a.lg(21,42,42,24,['#c4e47a',0],['#6fae3c',.6],['#3f7a25',1])).line('M24 42Q32 34 40 26','#e6f7b4',.9,.7);
+a.p(p1,a.lg(30,78,52,98,['#f3dcc0',0],['#d7b48e',1])).p(p2,a.lg(46,84,66,100,['#f3dcc0',0],['#d7b48e',1]));
+a.line('M38 92l-1 4M42 94l-1 4M58 92l-1 4M61 92l-1 4','#7a5a3c',1,.8);
 list.push({id:'water-vole',label:'Water vole',finish:'vinyl',w:170,h:130,svg:a.out()});
 }
 { // ---- banded damselfly, resting on two reeds. Foil: true colours only. Checked: a thin abdomen tapering to a point, big eyes on a small head, one pair of wings folded back over the body with the far pair just below, each with its dark pterostigma

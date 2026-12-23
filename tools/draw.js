@@ -94,9 +94,9 @@ Art.prototype.tree=function(x,base,h,tones,o={}){const far=o.far||0,air=o.air||'
  this.trunk({x,base,top:base-h*.46,w,flare:.8,col:b});for(const[dx,dy]of[[-.2,-.66],[.21,-.7],[-.07,-.84],[.1,-.86]])this.branch([[x,base-h*.4],[x+dx*h*.4,base-h*.54],[x+dx*h,base+dy*h]],w*.62,w*.14,b);
  // crown: seven to nine overlapping boughs of leaves, dark ones behind, sunlit ones upper left
  const L=[[.02,.16,.62,0],[.62,.2,.5,0],[-.62,.24,.5,0],[.34,-.42,.56,0],[-.78,-.02,.42,1],[.74,-.1,.44,1],[-.36,-.36,.56,1],[.12,-.7,.46,1],[.2,.08,.5,1],[-.28,.18,.44,2]],id='tr';
- if(!this.trd){this.trd=1;for(let v=0;v<3;v++)this.def(id+v,leaves(40,58,42,11))}
+ if(!this.trd){this.trd=1;for(let v=0;v<3;v++)this.def(id+v,leaves(34,58,42,12))}
  for(const[dx,dy,z,k]of L){const X=x+dx*r*R(.92,1.08),Y=cy+dy*r*R(.92,1.08),q=r*z*R(.92,1.08),m=[];for(let i=0;i<9;i++){const g=i/9*6.28,u=R(.84,1.14);m.push([X+Math.cos(g)*q*1.12*u,Y+Math.sin(g)*q*.82*u])}
-  const lo=mix(t[0],t[1],k*.3),mi=mix(t[0],t[1],.45+k*.27),hi=mix(t[1],t[2],k*.36);this.p(furry(S(m),Math.max(5,h*.03),h*.024,.3),this.lg(X-q*.7,Y-q*.8,X+q*.5,Y+q*.8,[hi,0],[mi,.5],[lo,1]));
+  const lo=mix(t[0],t[1],k*.3),mi=mix(t[0],t[1],.45+k*.27),hi=mix(t[1],t[2],k*.36);this.p(furry(S(m),Math.max(6,h*(h<150?.07:.042)),h*.026,.3),this.lg(X-q*.7,Y-q*.8,X+q*.5,Y+q*.8,[hi,0],[mi,.5],[lo,1]));
   const e=q/62;this.use(id+k,X+q*.12,Y+q*.16,e,lo,{rot:R(0,360),op:.6});this.use(id+(k+1)%3,X-q*.05,Y-q*.06,e*.95,mix(t[1],t[2],k*.4),{rot:R(0,360),op:.9});if(k)this.use(id+(k+2)%3,X-q*.22,Y-q*.28,e*.62,k>1?(t[3]||mix(t[2],'#fff2c8',.35)):t[2],{rot:R(0,360),op:.95})}
  return this};
 // a misty row of far trees along the horizon, one shape
