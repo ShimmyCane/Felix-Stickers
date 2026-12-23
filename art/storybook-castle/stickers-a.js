@@ -51,8 +51,8 @@ for(let i=0;i<4;i++)a.e(66+i*4.6,64+i%2*2,1,1.2,'#1a1e24');
 for(let i=0;i<4;i++)a.e(88+i*4.6,64+i%2*2,1,1.2,'#1a1e24');
 a.line('M64 52L70 50M96 50L102 52','#ffffff',1,.7);
 // shoulder plates
-a.e(52,100,14,12,a.lg(40,88,64,112,[steelL,0],[steel,.5],[steelD,1]),-20);
-a.e(112,100,14,12,a.lg(100,88,124,112,[steelL,0],[steel,.5],[steelD,1]),20);
+a.e(52,100,14,12,steel,-20);
+a.e(112,100,14,12,steel,20);
 a.line('M44 98Q52 104 60 98M104 98Q112 104 120 98','#2c333b',1,.7);
 // sword: hand on the pommel, cross guard, blade grounded
 a.p(S([[124,150],[133,150],[134,162],[124,162]]),'#2c333b');
@@ -163,8 +163,8 @@ a.clip(S([[44,94],[46,64],[64,46],[91,36],[118,46],[136,64],[138,94]]),()=>{a.so
 // gold arch lines over the velvet
 a.line('M30 96Q40 60 58 26M154 96Q142 60 124 26M91 10Q91 40 91 96','#8a6418',1.4,.75);
 // the points, each with a ball on top
-for(const [x,y] of [[58,24],[91,10],[124,24]]){a.e(x,y-2,5,5,a.rg(x,y-3,6,goldL,goldD))}
-a.e(40,40,3.5,3.5,a.rg(40,38,4,goldL,goldD)).e(142,40,3.5,3.5,a.rg(142,38,4,goldL,goldD));
+for(const [x,y] of [[58,24],[91,10],[124,24]]){a.e(x,y-2,5,5,gold)}
+a.e(40,40,3.5,3.5,gold).e(142,40,3.5,3.5,gold);
 // the band: gold with sapphire, ruby and pearl settings
 const band=S([[24,96],[156,96],[160,112],[154,124],[28,124],[22,112]]);
 a.p(band,a.lg(22,96,160,124,[goldL,0],[gold,.4],[goldD,1]));
@@ -175,9 +175,9 @@ a.p(erm,a.lg(20,124,162,140,['#fff9ea',0],['#f2ead8',.6],['#d8ccb0',1]));
 for(let i=0;i<14;i++){const x=34+i*9+(i%2)*2,y=130+(i%3)*2;a.e(x,y,1.7,2.4,'#1b1614',0,.9)}
 // gems in mounts across the band
 const gems=[[44,110,'#2e6fd0'],[70,110,'#b3152a'],[92,110,'#2e6fd0'],[114,110,'#b3152a'],[138,110,'#2e6fd0']];
-for(const [x,y,c] of gems){a.e(x,y,6.5,7,a.lg(x-6,y-6,x+6,y+6,[goldL,0],[goldD,1]));a.e(x,y,4.6,5.2,a.rg(x-1.5,y-1.8,4,'#ffffff',c))}
+for(const [x,y,c] of gems){a.e(x,y,6.5,7,gold);a.e(x,y,4.6,5.2,c)}
 // pearls on the arches
-for(const [x,y] of [[36,70],[44,56],[66,40],[82,30],[100,30],[118,40],[138,56],[146,70],[91,58],[76,80],[108,80]]){a.e(x,y,2.8,2.8,a.rg(x-1,y-1,2.4,'#ffffff','#c9c3b4'))}
+for(const [x,y] of [[36,70],[44,56],[66,40],[82,30],[100,30],[118,40],[138,56],[146,70],[91,58],[76,80],[108,80]]){a.e(x,y,2.8,2.8,'#fbf6ea')}
 // highlights on the gold
 a.line('M36 66Q40 52 52 40','#ffffff',2,.9).line('M132 44Q144 56 146 70','#ffffff',1.6,.7);
 list.push({id:'crown',label:"King's crown",finish:'foil',w:182,h:144,svg:a.out()});
@@ -187,7 +187,7 @@ list.push({id:'crown',label:"King's crown",finish:'foil',w:182,h:144,svg:a.out()
 const a=A(144,174);
 const blue='#2a4f9a',blueD='#152c5c',gold='#dcaa3a',goldD='#8a6418',iron='#4b535d',ironL='#a9b2bb',stone='#c9bda9',stoneD='#8c7f6a';
 const outer=S([[10,14],[72,8],[134,14],[136,92],[124,122],[98,148],[72,162],[46,148],[20,122],[8,92]]);
-a.p(outer,a.lg(8,4,136,168,[ironL,0],[iron,.6],['#2b313a',1]));
+a.p(outer,iron);
 const face=S([[16,20],[72,15],[128,20],[129,90],[118,116],[96,140],[72,154],[48,140],[26,116],[15,90]]);
 const q=(x,y,w,h,c)=>a.p(S([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]),c);
 a.p(face,blue);
@@ -204,7 +204,7 @@ a.p(S([[66,112],[66,98,1],[72,90],[78,98],[78,112]]),'#2a1d14');
 a.p(S([[68,72],[70,72],[70,80],[68,80]]),'#2a1d14').p(S([[76,72],[78,72],[78,80],[76,80]]),'#2a1d14');
 // the rim: a band of iron round the edge with studs
 a.line('M14 16Q72 10 130 16','#2b313a',1,.5);
-for(const [x,y] of [[24,34],[44,26],[72,22],[100,26],[120,34],[26,62],[120,62],[22,96],[124,96],[34,122],[110,122],[50,142],[94,142],[72,152]]){a.e(x,y,3,3,a.rg(x-1,y-1,2,ironL,iron))}
+for(const [x,y] of [[24,34],[44,26],[72,22],[100,26],[120,34],[26,62],[120,62],[22,96],[124,96],[34,122],[110,122],[50,142],[94,142],[72,152]]){a.e(x,y,3,3,ironL)}
 // dents, a scrape of light on the rim
 a.line('M96 26Q104 34 102 44','#2b313a',2,.6).line('M30 84Q36 92 34 102','#2b313a',1.8,.55);
 a.line('M18 40Q22 28 36 20','#ffffff',1.6,.7);
