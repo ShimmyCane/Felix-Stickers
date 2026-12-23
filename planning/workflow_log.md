@@ -31,6 +31,9 @@ Times and tokens are the sub-agent figures the harness reported. "Elements" coun
 | Four new sticker sets: farm, snow village, autumn park, jungle river | set | Haiku 5.5 | ~146k / 139k / 176k / 239k | 14 / 10 / 11 / 17 | 5.4 / 4.8 / 4.9 / 6.4 min | drafts, not in the book | Simple objects good; squirrel, mitten, sledge, bananas, monstera, dragonfly wrong; farm repeats things from its scene |
 | Drawing trial, autumn park, 20 pictures | scene | Haiku 5.5 | ~91k to 134k each | 17 to 40 | 1 to 3.5 min each | average 3.8 to 7.8 out of 10 | `planning/haiku-drawing-trial/` |
 
+| Batch of 20 sets, scenes: rockpool-shore, cactus-desert, baking-kitchen, kelp-forest | scene | Haiku tier | not recorded per run | 25 to 40 | 3.5 to 5 min | all four pass review; 76 to 104 KB | Sand patch and rock arch blobby; the top of the sky is empty |
+| Batch of 20 sets, 12 scenes and 8 sets of stickers (resumed after the weekly limit) | set | Haiku tier, drafts reviewed by the coordinator | not recorded per run | 5 to 46 per run | 0.4 to 4 min per resume | 12 scenes, 8 full sets drafted; 8 sets have nothing yet | Frames missing for falcon, shield, propeller, glider; sizes over the limit (bamboo part a, 55 KB, trimmed to 48) |
+
 ## What we learned
 - **Correction: the model mattered.** An earlier note here said detail follows the prompt, not the model. The transcripts show Opus 5.6 drew the first four sets and the harbour and workshop scenes; Haiku 5.5 drew everything after that, including the thinner harbour and workshop stickers. Part count is not what separates them either. See `planning/haiku-drawing-trial/`.
 - **Counting parts was the wrong measure.** Four times the parts looked no better. What matters is traced outlines with texture clipped inside, and `tools/render_scene.js` now warns when that is missing.
