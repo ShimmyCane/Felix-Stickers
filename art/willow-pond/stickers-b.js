@@ -1,29 +1,18 @@
 // Beside the Willow Pond, part b: ducklings, mute swan, water vole, damselfly, tadpoles, toy boat.
 // Look: node tools/build_set.js willow-pond look b <folder>
-const {S,A,furry,n}=require('../../tools/draw.js');
+const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
-{ // ---- ducklings: three in a row, facing left. Each is one plump outline: a round head, a short flat bill, a yellow breast and belly, a brown mantle over the back that ends in a small tail, orange feet. The two behind touch the one in front. Checked: head about as wide as the body is deep, bill flat and about a sixth of the head
-const a=A(230,130),Br=['#9a7040','#5e4024','#3a2716'];
-const duck=(x0,y0,k)=>{
- const t=p=>[x0+p[0]*k,y0+p[1]*k], g=(x,y)=>t([x,y]);
- const T=(pts,closed=true)=>S(pts.map(q=>[...t(q),...(q[2]?[1]:[])]),closed);
- const feet=T([[24,112],[38,112],[42,122],[26,124],[20,120]]), feet2=T([[46,112],[60,112],[64,122],[48,124],[42,120]]);
- const body=T([[12,30],[14,16],[24,6],[38,3],[49,8],[54,18],[55,30],[53,44],[60,54],[68,68],[73,84],[79,92,1],[74,104],[68,114],[56,122],[38,124],[22,120],[12,110],[9,94],[10,72],[11,52],[9,40]]);
- const bill=T([[12,24],[0,28,1],[0,33,1],[12,36]]);
- const mantle=T([[44,46],[54,52],[64,64],[72,80],[79,92,1],[70,95],[62,84],[52,72],[42,60],[36,52]]);
- const crown=T([[16,20],[24,10],[38,6],[48,10],[52,18],[44,16],[30,18]]);
- a.p(body,a.lg(...g(20,44),...g(62,118),['#fff7c6',0],['#f7d44a',.5],['#dea636',.86],['#b07a1c',1]));
- a.clip(body,()=>{a.soft(...g(24,104),14*k,10*k,'#b87a1c',.5,0).soft(...g(40,60),10*k,8*k,'#fffbe6',.9,0).soft(...g(18,44),6*k,6*k,'#fffbe6',.8,0)});
- a.p(feet,'#e8731e').p(feet2,'#e8731e');
- a.fur(body,18,-70,5*k,'#c98f22',.8,.4);
- a.p(mantle,a.lg(...g(36,46),...g(78,92),[Br[0],0],[Br[1],.6],[Br[2],1]));
- a.line(T([[44,58],[56,70],[64,84]],false),'#2a1c10',1.1*k,.7).line(T([[50,50],[62,62],[70,76]],false),'#c59a5a',1,.6);
- a.p(crown,a.lg(...g(16,6),...g(52,20),[Br[0],0],[Br[1],1]));
- a.line(T([[14,30],[30,26],[50,24]],false),Br[2],2.2*k,.85);
- a.p(bill,a.lg(...g(0,26),...g(12,36),['#ffb347',0],['#e8731e',1]));
- a.e(...g(30,30),3*k,3*k,'#1b130e').e(...g(29,29),1*k,1*k,'#fff').e(...g(24,40),5*k,3*k,'#f3a24a',0,.25);
-};
-duck(5,2,.98); duck(75,2,.98); duck(145,2,.98);
+{ // ---- three mallard ducklings: checked: big round head on a boat-shaped body, brown cap and back, dark line through the eye, flat grey-brown bill, stub wing, webbed feet. Three poses: calling up, looking round, dabbling. Not chicks: long flat bill, eye stripe
+const a=A(230,130),Y=['#fff2a0','#f3cf4e','#b07d1c'],Br=['#a98046','#6f4d24','#3d2710'];
+const duck=(x,y,s,f,hx,hy,tilt)=>{const T=(u,v,k)=>k?[x+f*s*u,y+s*v,1]:[x+f*s*u,y+s*v],r=tilt/57.3,H=(u,v,k)=>{const c=Math.cos(r),q=Math.sin(r);return T(hx+u*c-v*q,hy+u*q+v*c,k)};
+ for(const u of[8,-6]){a.limb([[...T(u,-6),4.500*s],[...T(u-1,6),4*s]],'#c8691c');a.p([T(u+3,4),T(u+4,10,1),T(u-5,9),T(u-14,11,1),T(u-4,4)],u>0?'#c8691c':'#ee8a32')}
+ const b=S([T(-28,-12),T(-30,-26),T(hx+14,-38),T(4,-36),T(24,-34),T(43,-44,1),T(41,-24),T(32,-6),T(12,2),T(-12,1)]);a.form(furry(b,4.500,2.200,.6),Y,{k:.4,marks(){a.p(furry(S([T(-6,-44),T(30,-44),T(50,-46),T(46,-18),T(26,-20),T(4,-26)]),5,3,.5),Br[1]);a.soft(...T(20,-32),18*s,6*s,'#b78c50',.7)}});
+ const nk=S([H(-13,4),H(13,2),T(6,-22),T(-10,-10),T(-28,-16)]);a.form(furry(nk,5,1.600,.5),Y,{k:.2,q:.4});
+ const h=S([H(-17,2),H(-14,-13),H(0,-19),H(13,-13),H(18,2),H(12,14),H(-2,17),H(-13,12)]);a.form(furry(h,4.500,1.800,.4),Y,{k:.34,marks(){a.p(furry(S([H(-18,-14),H(0,-26),H(26,-14),H(24,12),H(14,0),H(4,-9),H(-10,-9)]),4,2,.5),Br[1]);a.line(S([H(-17,1),H(-6,-1),H(4,-1),H(18,3)],false),Br[2],2.600*s,.75)}});
+ a.form([H(-13,-1),H(-24,1),H(-35,5),H(-37,9),H(-31,12),H(-20,11),H(-11,9)],['#d3b08e','#93705a','#4b3529'],{k:.35});a.line(S([H(-35,8),H(-22,7),H(-12,6)],false),'#3a2820',1.200,.8);a.e(...H(-19,3),1,.8,'#3a2820');
+ a.eye(...H(-5,-1),2.900*s,'#2a1a10');
+ const w=S([T(-4,-24),T(10,-27),T(22,-20),T(27,-12,1),T(12,-9),T(0,-13)]);a.form(furry(w,4,1.600,.8),['#d8b06a','#9c7236','#553813'],{k:.3})};
+duck(176,113,.98,-1,-10,-58,-6);duck(66,111,1,1,-8,-62,-16);duck(126,118,.98,1,-22,-40,24);
 list.push({id:'ducklings',label:'Three ducklings',finish:'puffy',w:230,h:130,svg:a.out()});
 }
 { // ---- mute swan, swimming left: a long S-neck thick at the chest and narrowing under the head, a deep orange bill with its black knob and a black lore round the eye, a breast that leads the body, the near wing lifted over the back with its scalloped tip toward the tail. Checked: head about a third of the neck's length, body twice as long as high

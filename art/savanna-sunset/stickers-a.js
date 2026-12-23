@@ -1,49 +1,36 @@
 // Part a: elephant, giraffe, plains zebra, lion, meerkat, weaver bird and nest. Plan: art/savanna-sunset/plan.md
-const {S,A,R,furry,flow,mix,n}=require('../../tools/draw.js');
+const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
-{ // ---- African elephant, walking left. Checked: domed head, ear shaped like Africa over the shoulder, trunk hanging with rings, short ivory tusk, pillar legs with toenails
-const a=A(286,226);
-const z=a.quad({x:118,base:206,h:124,len:1.02,depth:.56,leg:.17,rump:.92,sag:-.04,neck:[25,.22],neckW:[.6,.46],head:[55,.4],type:'bear',foot:'pad',
- col:['#aaa092','#918579','#6a6058'],legCol:['#938779','#7e7267','#554b44'],footCol:'#3e3630',
- marks(part,s,at,pts){
-  if(part==='body'){for(let i=0;i<3;i++){const x=158+i*24,y=124+(i%2)*18;a.line(`M${x} ${y}q5 6 1 13`,'#4e463f',1.2,.6)}}
-  if(part==='leg'){const[fx,fy]=pts[pts.length-1];a.line(`M${n(fx-3)} ${n(fy-4)} l0 5M${n(fx+3)} ${n(fy-4)} l0 5`,'#e6ddd0',1.4,.8)}
- }});
-// ear shaped like Africa: wide at the top, narrow at the tip
-const c=z.at(.3,.02);
-a.p(S([[-30,-30],[-8,-40],[16,-36],[30,-22],[24,-6],[14,6],[12,26],[5,42,1],[-6,32],[-14,12],[-32,6],[-38,-12]].map(([u,v])=>[c[0]+u,c[1]+v])),'#8f8478');
-
-// trunk: hangs from the nose, curls at the tip, rings across it
-const n0=z.at(1,-.12);
-const tr=[[n0[0],n0[1],15],[n0[0]-4,n0[1]+22,13],[n0[0]-10,n0[1]+44,11],[n0[0]-8,n0[1]+64,10],[n0[0]-14,n0[1]+80,9],[n0[0]-24,n0[1]+86,8],[n0[0]-28,n0[1]+80,6]];
-a.limb(tr,'#8e8478');
-for(let i=0;i<1;i++){const y=n0[1]+30+i*26;a.line(`M${n(n0[0]-14)} ${n(y)} q8 3 16 -1`,'#4b433c',1.1,.7)}
-a.p(S([[n0[0]-22,n0[1]+86,1],[n0[0]-30,n0[1]+80,1],[n0[0]-26,n0[1]+74],[n0[0]-18,n0[1]+78]]),'#6d635a');
-// short ivory tusk
-const tu=z.at(.9,-.32);
-a.p(S([[tu[0]-2,tu[1],1],[tu[0]-4,tu[1]+26],[tu[0]-14,tu[1]+36,1],[tu[0]-8,tu[1]+18],[tu[0]+4,tu[1]-4]]),'#f4ecd8');
-a.eye(...z.eye,3.4,'#4a3a30');
+{ // ---- African elephant: checked: huge ear shaped like Africa, domed head higher than the shoulder dip, back dips then rises over the hips, ringed trunk to the ground, short tusk, pillar legs with toenails, thin tufted tail. Not a bear: ear and trunk are the largest marks
+const a=A(286,226),G=['#c9bfb4','#938980','#4a4340'],K=['#8a8079','#665d58','#332e2c'];
+const leg=(p,c,nx,y)=>{a.form(p,c,{k:.3,marks(){let d='';for(let i=0;i<5;i++)d+=`M${nx-2} ${y-86+i*15}q18 5 38 0`;a.line(d,'#4a4340',1.200,.4)}});let q='';for(let i=0;i<4;i++)a.p([[nx+i*9,y,1],[nx+1+i*9,y-6],[nx+6+i*9,y-6],[nx+7+i*9,y,1]],c===G?'#e6dccd':'#a89e92')};
+leg([[84,120],[118,120],[118,160],[112,190],[116,212],[80,214],[80,190],[78,150]],K,80,213);leg([[188,120],[228,120],[232,150],[224,186],[228,212],[190,214],[190,188],[186,160]],K,191,213);
+a.line(S([[260,72],[272,96],[272,128],[268,146]],false),'#665d58',5);a.p(furry(S([[264,142],[272,142],[275,162],[268,174],[262,160]]),4,3,.8),'#2e2826');
+const b=S([[84,46],[108,42],[134,50],[162,52],[194,40],[226,38],[252,52],[267,80],[270,116],[262,146],[232,160],[190,166],[146,164],[108,154],[84,136],[74,100],[74,66]]);
+a.form(b,G,{k:.34,marks(){let d='';for(let i=0;i<36;i++){const x=R(90,258),y=R(52,156);d+=`M${n(x)} ${n(y)}q${n(R(-4,4))} ${n(R(5,9))} ${n(R(-3,3))} ${n(R(11,18))}`}a.line(d,'#4a4340',1.100,.42);a.line('M196 60q16 24 8 60M176 150q14-8 20-24','#4a4340',2,.4)}});
+leg([[92,108],[136,108],[140,146],[134,182],[138,214],[96,217],[96,186],[88,150]],G,98,217);leg([[202,94],[250,82],[270,108],[266,146],[254,176],[258,214],[214,217],[214,184],[210,156],[198,126]],G,216,217);
+// trunk and head: one outline
+a.form(a.limb([[66,96,11],[50,116,10],[28,128,8],[12,128,2.500]]),['#fffdf0','#efe4c4','#a8956a'],{k:.5});
+const h=S([[98,34],[84,18],[64,12],[44,20],[34,38],[30,60],[24,84],[18,112],[18,142],[22,168],[18,188],[8,196],[5,206],[14,213],[28,208],[36,192],[38,168],[38,142],[44,120],[56,108],[76,108],[96,100],[108,78],[108,52]]);
+a.form(h,G,{k:.22,marks(){let d='';for(let i=0;i<13;i++){const y=88+i*8.500;d+=`M${n(24-i*.6+(i>8?(i-8)*.6:0))} ${n(y)}q10 5 ${n(24-i*.6)} 1`}a.line(d,'#4a4340',1.500,.55);a.soft(70,26,24,10,'#f0e8de',.7,-10);a.line('M44 40q8 6 18 4M50 88q10 2 16-4','#4a4340',1.500,.5)}});
+a.form(a.limb([[58,94,12],[48,112,11],[34,130,9],[22,136,2.500]]),['#fffdf0','#f4ead0','#b09c70'],{k:.5});a.form([[48,88],[60,82],[70,90],[66,102],[54,102],[48,96]],G,{k:.3});
+const er=S([[84,36],[106,26],[134,28],[154,44],[160,68],[152,90],[140,106],[132,128],[122,140],[112,130],[106,110],[92,98],[84,76],[80,54]]);a.clip(b,()=>a.soft(136,100,40,46,'#2c2624',.5));
+a.form(er,['#d6cbc0','#a0958b','#544b47'],{k:.2,marks(){a.soft(118,70,26,40,'#b79a90',.5,-10);a.line('M88 52q30 4 58 24M90 62q26 14 42 50M92 74q14 20 24 54M90 46q30-8 56 4','#544b47',1.500,.45)}});a.line(S([[86,42],[84,60],[90,84],[102,100]],false),'#efe6dc',2,.6);
+a.soft(56,56,10,8,'#4a4340',.6);a.eye(56,56,4,'#6a4320');a.line('M47 51q9-7 19-1M49 63q8 4 14 0','#3c3532',1.600,.75);
 list.push({id:'elephant',label:'African elephant',finish:'vinyl',w:286,h:226,svg:a.out()});
 }
-{ // ---- giraffe, standing, neck nearly upright. Checked: two ossicones with dark tufts, patches tan-brown with cream lines between, legs pale below the knee, tufted tail
-const a=A(168,316);
-const z=a.quad({x:78,base:306,h:132,len:.62,depth:.4,leg:.07,rump:.88,neck:[80,1.28],neckW:[.36,.17],head:[28,.33],type:'deer',foot:'hoof',
- col:['#e8b56a','#c88a48','#9a6230'],legCol:['#f2e3c4','#ddc49a','#b29a72'],footCol:'#3a2a1e',
- marks(part,s,at,pts){
-  const blob=(cx,cy,r,k)=>S(Array.from({length:6},(_,i)=>{const t=i/6*6.283,q=r*(1+.22*Math.sin(i*2.3+k));return[cx+Math.cos(t)*q*1.1,cy+Math.sin(t)*q*.9]}));
-  if(part==='body'){[[96,196,12,1],[124,186,11,2],[146,200,12,3],[110,224,12,4],[138,222,11,5]].forEach(([x,y,r,k])=>a.p(blob(x,y,r,k),'#a25f2b'))}
-  if(part==='leg'){const[fx,fy]=pts[pts.length-1];a.line(`M${n(fx-3)} ${n(fy-4)} l0 4`,'#4a382a',1.2,.7)}
- }});
-// neck patches
-const blob=(cx,cy,r,k)=>S(Array.from({length:6},(_,i)=>{const t=i/6*6.283,q=r*(1+.22*Math.sin(i*2.3+k));return[cx+Math.cos(t)*q,cy+Math.sin(t)*q*.85]}));
-[[70,140,9,1],[64,114,8,2],[58,90,7,3]].forEach(([x,y,r,k])=>a.p(blob(x,y,r,k),'#a25f2b'));
-// ossicones with dark tufts
-const p=z.poll;
-a.limb([[p[0]-3,p[1],3.4],[p[0]-5,p[1]-14,3]],'#d8b67d');
-a.limb([[p[0]+4,p[1],3],[p[0]+6,p[1]-11,2.6]],'#b78a52');
-// tail with a dark tuft
-const[tx,ty]=z.tail;a.limb([[tx,ty,3.5],[tx+4,ty+22,3],[tx+2,ty+46,2.4]],'#c88a48');
-a.eye(...z.eye,2.8,'#2a1a10');
+{ // ---- giraffe: checked: neck as long as the legs, back sloping down to the rump, close-set angular patches with cream lines between that shrink toward head and knees, two furred horns, short brush mane, plain lower legs. Not a deer with spots: patches nearly touch
+const a=A(168,316),C=['#fff3d6','#f0d8a6','#b98e54'],P='#a45f28';
+const net=(s,sz)=>{for(const[c,k]of[['#6e3a14',1],[P,.86]]){let d='';kitSeed(3);for(let r=0;r<40;r++)for(let i=-1;i<16;i++){const x=6+(i+(r%2)*.5)*sz*1.05,y=30+r*sz*.92;if(!inPoly(s.poly,x,y)&&!inPoly(s.poly,x+sz*.4,y)&&!inPoly(s.poly,x-sz*.4,y))continue;const q=[];for(let j=0;j<6;j++){const g=j/6*6.283+.5,u=sz*.47*k*R(.86,1.12);q.push(`${n(x+Math.cos(g)*u)} ${n(y+Math.sin(g)*u)}`)}d+='M'+q.join('L')+'Z'}a.p(d,c)}};let sd=0;function kitSeed(){require('../../tools/draw.js').reseed(21)}
+const z=a.quad({x:66,base:309,h:134,len:.7,depth:.42,leg:.078,rump:.88,sag:.0,neck:[78,1.22],neckW:[.5,.19],head:[24,.29],type:'deer',walk:.6,col:C,legCol:['#fbe9c4','#e4c68e','#a87c46'],footCol:'#4a3524',
+ marks(p,s,at,pts){if(p==='body'){net({poly:s.poly.filter(q=>1)},15)}if(p==='leg'){let d='';for(let i=1;i<4;i++){const q=pts[i];d+=`M${n(q[0]-5)} ${n(q[1]-5)}l9 -2l2 9l-8 3z`}a.p(d,P)}if(p==='head'){a.soft(...at(.4,.2),10,5,'#b07a40',.7);a.soft(...at(1,-.02),9,8,'#8a6a4c',.7)}},behindHead(at){a.limb([[...at(.12,.2),5],[...at(.02,.66),4.500]],'#8a5a30');a.e(...at(.02,.68),3.500,3.500,'#2e1c12')}});
+const b=z.body;a.clip(b,()=>{for(const[w,o]of[[34,.1],[22,.1],[12,.12]])a.line(b,'#6b4218',w,o,`transform="translate(${-w*.36} ${-w*.3})"`)});
+// mane
+const[px,py]=z.poll,[wx,wy]=z.withers;const mn=S([[px+2,py],[px+9,py+4],[px+17,py+50],[wx-16,wy-60],[wx-2,wy-18],[wx+2,wy-4],[wx-10,wy-20],[wx-24,wy-62],[px+10,py+52]]);a.p(furry(mn,4,2.500,.4),'#8a4a1c');
+a.limb([[...z.at(.2,.22),5.500],[...z.at(.13,.72),5]],'#c08a4c');a.e(...z.at(.13,.74),4,4,'#2e1c12');
+const e=S([z.at(.02,.12),z.at(-.2,.3),[...z.at(-.42,.28),1],z.at(-.24,.08),z.at(-.04,-.02)]);a.form(e,['#fff0d0','#d9b27a','#8a5a30'],{k:.3});
+a.eye(...z.at(.38,.09),3,'#3a2214');a.line(S([z.at(.3,.2),z.at(.4,.22),z.at(.48,.14)],false),'#5c3a1c',1.500,.8);a.e(...z.at(.93,.03),1.500,1,'#3a2418');a.line(S([z.at(.99,-.08),z.at(.84,-.08)],false),'#6b4a30',1.300,.8);
+const[tx,ty]=z.tail;a.line(S([[tx-2,ty+2],[tx+5,ty+22],[tx+2,ty+50]],false),'#c99a5c',4);a.p(furry(S([[tx-1,ty+46],[tx+5,ty+46],[tx+6,ty+68],[tx+1,ty+80],[tx-3,ty+64]]),4,2,.7),'#2e1c12');
 list.push({id:'giraffe',label:'Giraffe',finish:'vinyl',w:168,h:316,svg:a.out()});
 }
 { // ---- plains zebra, taken from the example and fitted to 246 x 196
@@ -64,68 +51,59 @@ const[tx,ty]=z.tail;a.limb([[tx-3,ty,6],[tx+5,ty+18,4],[tx+3,ty+42,4]],'#d9cfbd'
 a.raw('</g>');
 list.push({id:'zebra',label:'Plains zebra',finish:'vinyl',w:246,h:196,svg:a.out()});
 }
-{ // ---- lion, male, lying down facing left with forepaws stretched out. Checked: mane round the head and shoulders, broad muzzle, amber eye, tufted tail up at the rump
-const a=A(266,176);
-const gold='#e2a23e',brown='#5b2e13',tan='#d9a062',cream='#f0d2a0';
-// tail curled up to the right, dark tuft at the tip
-a.limb([[222,134,6],[240,146,4.5],[252,134,3.5],[250,112,3],[240,98,2.5]],'#b57a3f');
-a.p(S([[236,96],[244,86],[252,90],[248,100],[242,104]]),'#4a2612');
-// body lying on its belly, folded haunch
-a.p(S([[100,118],[114,104],[140,98],[170,96],[200,102],[222,116],[228,134],[220,148],[196,154],[160,154],[128,152],[106,146],[96,132]]),'#c98c4e');
-a.p(S([[170,106],[196,100],[216,114],[224,134],[214,148],[190,152],[172,146],[162,128]]),tan);
-
-// forepaws stretched forward, one behind the other
-a.limb([[126,144,20],[92,148,14],[58,152,12]],'#c98c4e');
-a.p(S([[60,144],[48,146],[38,150,1],[42,158,1],[60,160]]),'#d6a464');
-a.limb([[118,136,18],[84,156,12],[52,160,11]],tan);
-a.p(S([[54,154],[42,156],[34,160,1],[36,166,1],[54,166]]),'#e3b272');
-// mane round head and shoulders
-const mane=S([[44,46],[66,36],[88,38],[104,52],[114,72],[114,98],[108,124],[92,140],[70,146],[46,138],[30,122],[22,100],[26,72],[34,56]]);
-a.p(furry(mane,5,3.4,1),'#b0692a');
-a.clip(mane,()=>{a.fur(mane,16,-70,11,'#5b2e13',.8,.55);a.fur(mane,8,-60,9,gold,.8,.55,{where:(x,y)=>y<80})});
-// face: broad muzzle, cream cheek, dark nose
-a.p(S([[38,86],[52,78],[72,78],[90,86],[98,100],[94,116],[80,126],[60,126],[42,118],[32,104]]),tan);
-a.p(S([[22,106],[30,100],[46,104],[60,112],[62,124],[48,132],[30,128],[20,118]]),cream);
-a.p(S([[14,100],[24,95],[29,103],[24,112],[15,108]]),'#2a1a12');
-
-a.eye(60,94,3.8,'#d5912a');
-a.e(84,50,7,6,'#7a4a24');
+{ // ---- male lion lying: checked: full mane gold round the face to dark brown at the chest, broad square muzzle, pale chin, amber eyes with round pupils, forepaws stretched forward, lean hindquarter, tufted tail. Not a sunflower: mane falls longer below the jaw
+const a=A(266,176),L=['#f2c684','#cf934c','#754720'];
+a.form(a.limb([[222,140,11],[246,146,9],[257,124,8],[248,100,7],[254,84,6]]),L,{k:.4});a.form(furry(S([[248,90],[244,72],[250,54],[258,48,1],[262,66],[262,84]]),4,3,.6),['#8a5a34','#54301a','#28140a'],{k:.3});
+const b=S([[96,72],[132,58],[168,58],[204,66],[230,86],[242,114],[240,146],[222,162],[170,166],[110,166],[84,150]]);
+a.form(b,L,{k:.34,marks(){a.fur(b,34,flow([[140,70,10],[230,120,80],[140,150,10]]),9,'#8a5626',1.100,.5,{gap:9});a.line('M150 74q10 20 4 44M166 70q10 22 6 40','#8a5626',2,.25)}});
+const h=S([[166,104],[190,86],[218,92],[236,116],[234,146],[214,162],[182,164],[160,152],[156,128]]);a.clip(b,()=>a.soft(164,128,18,34,'#5c3414',.5));a.form(h,L,{k:.3});
+a.form([[146,154],[170,148],[200,150],[210,160],[204,169],[160,170],[142,165]],L,{k:.3});a.line('M147 168v-5M156 169v-6','#5c3414',1.800,.7);
+// forelegs
+a.form([[60,132],[92,136],[104,150],[96,160],[60,162],[32,163],[22,156],[30,148],[44,144]],['#d9a663','#b27a3a','#5f3916'],{k:.3});
+a.form([[72,140],[112,132],[132,146],[126,162],[94,169],[52,171],[22,171],[10,163],[14,153],[34,150],[56,150]],L,{k:.3});a.line('M16 170v-6M25 171v-7M35 171v-6','#5c3414',2,.7);
+// mane, three tones
+const m=S([[72,8],[98,8],[120,20],[134,42],[138,70],[134,98],[126,124],[108,146],[86,154],[62,148],[40,134],[22,112],[12,84],[12,56],[24,30],[46,14]]);
+a.form(furry(m,8,6,.4),['#a8602a','#7c4019','#381a0a'],{k:.24,marks(){const f=(x,y)=>Math.atan2(y-58,x-68)*57.3;a.fur(m,70,f,20,'#381a0a',1.800,.6,{gap:7,jit:14});a.fur(m,44,f,18,'#cf8038',1.800,.7,{gap:9,jit:14})}});
+const m2=S([[70,20],[92,22],[108,36],[114,58],[110,82],[98,102],[78,112],[56,108],[36,96],[25,74],[26,48],[42,28]]);a.form(furry(m2,7,6,.4),['#f4bd62','#d38d34','#8a4f1a'],{k:.16,marks(){a.fur(m2,44,(x,y)=>Math.atan2(y-60,x-68)*57.3,13,'#9a5a20',1.500,.7,{gap:7,jit:14})}});
+for(const g of[-1,1])a.form(furry(S([[68+g*24,40],[68+g*26,24],[68+g*36,18],[68+g*44,26],[68+g*42,40],[68+g*33,46]]),4,2,.4),['#e8b46a','#a86c30','#5c3414'],{k:.3});
+// face
+const f=S([[68,30],[84,33],[95,44],[98,60],[93,74],[88,88],[80,99],[68,103],[56,99],[48,88],[43,74],[38,60],[41,44],[52,33]]);a.form(f,['#f8d79c','#dca35a','#8f5a28'],{k:.24,marks(){a.p([[60,30],[76,30],[80,58],[78,78],[58,78],[56,58]],'#f6d49a','opacity=".7"');a.line('M58 40l-3 14M78 40l3 14M68 34v10','#8f5a28',1.800,.45)}});
+a.form([[68,88],[78,86],[82,96],[76,106],[68,109],[60,106],[54,96],[58,86]],['#fffaf0','#f0e2c8','#b59a72'],{k:.3});
+for(const g of[-1,1]){a.form([[68,74],[68+g*10,71],[68+g*20,77],[68+g*20,88],[68+g*11,94],[68,89]],['#fff9ec','#f3e3c6','#b8996c'],{k:.3});let d='';for(let i=0;i<6;i++)d+=`M${68+g*(8+i%3*4)} ${79+(i/3|0)*5}h.1`;a.line(d,'#6b4522',1.700,.8);const x=68+g*17;a.soft(x,56,11,8,'#8f5a28',.5);a.eye(x,56,4.600,'#dd9a26');a.line(`M${x-g*8} 60q${g*5} -9 ${g*15} -7`,'#3c2010',2,.85)}
+a.form([[57,68],[68,65],[79,68],[76,75],[68,80],[60,75]],['#a5695c','#6b3a32','#3a1a16'],{k:.3});a.line('M68 79v9','#4a2a20',1.800,.9);
 list.push({id:'lion',label:'Lion',finish:'vinyl',w:266,h:176,svg:a.out()});
 }
-{ // ---- meerkat, upright on the hind legs with paws on the belly. Checked: dark eye patches, pointed snout, faint bands on the back, tail as a prop on the ground
-const a=A(108,206);
-const fur='#b8945f',fl='#dcbc86',fd='#6a4b2a',dk='#2a1c12';
-a.limb([[72,170,7],[84,184,5],[94,192,4],[100,188,3],[98,180,2.5]],fd);
-a.limb([[50,152,13],[44,172,9],[40,188,7]],fd);a.limb([[64,152,13],[68,172,9],[68,188,7]],fd);
-a.e(38,196,9,4.5,dk).e(70,196,9,4.5,dk);
-const body=S([[38,70],[52,62],[66,68],[74,88],[78,116],[76,146],[70,164],[56,172],[40,164],[32,144],[30,116],[32,92]]);
-a.p(body,fur);
-a.clip(body,()=>{a.soft(54,132,14,30,fl,.8,0);for(const y of[98,112,126,140]){a.line(`M28 ${y}Q54 ${y+6} 80 ${y-2}`,'#4e3218',1.6,.55)}});
-a.limb([[46,82,8],[52,100,7],[60,114,6]],fur);a.e(62,118,6,5,fl);
-const head=S([[8,52,1],[20,44],[30,36],[40,24],[54,20],[68,22],[78,32],[80,48],[74,62],[58,68],[42,62],[30,56],[18,56]]);
-a.p(head,fur);
-a.e(44,40,10,8,dk,-10,.92);
-a.eye(46,42,4.2,'#c58a2e');
-a.e(66,28,4.5,4.2,fd);a.e(9,52,2.4,2,dk);
+{ // ---- meerkat on guard: checked: slim upright body, wedge head with dark eye patches and small low black ears, long-clawed forepaws folded on the belly, reddish belly skin, tail as a third leg. Not a rat: eye patches, upright prop pose
+const a=A(108,206),F=['#f0d6a4','#c79f68','#74532e'];
+a.form(a.limb([[66,164,15],[84,180,11],[95,194,8],[102,200,4]]),F,{k:.4});
+for(const g of[-1,1])a.form([[54+g*4,150],[54+g*22,150],[54+g*26,172],[54+g*18,188],[54+g*22,198],[54+g*8,201],[54+g*2,196],[54+g*6,180]],F,{k:.3});
+const b=S([[42,58],[66,58],[74,76],[80,102],[84,132],[80,160],[68,176],[54,179],[40,176],[28,160],[24,132],[28,102],[34,76]]);
+a.form(furry(b,7,2.200,.6),F,{k:.34,marks(){a.soft(54,130,19,44,'#f7e3c0',.95);a.soft(54,150,12,20,'#d99a78',.5);a.fur(b,38,flow([[34,100,100],[74,100,80],[54,160,90]]),9,'#8a6538',1.100,.55,{gap:8})}});
+for(const g of[-1,1]){a.form(furry(S([[54+g*18,72],[54+g*27,86],[54+g*29,106],[54+g*20,120],[54+g*4,124],[54+g*2,116],[54+g*13,108],[54+g*14,92]]),7,1.500,.5),F,{k:.28});a.form([[54+g*10,113],[54+g*2,114],[54+g*1,126],[54+g*7,130],[54+g*13,124]],['#e8c890','#b98f56','#6b4a26'],{k:.3});a.line(`M${54+g*3} 127v8M${54+g*6.500} 129v8M${54+g*10} 127v7`,'#3c2a18',2)}
+let d='';for(const g of[-1,1])for(let i=0;i<3;i++)d+=`M${54+g*(7+i*5)} 200v5`;a.line(d,'#3c2a18',2.200);
+// head
+for(const g of[-1,1])a.form([[54+g*20,36],[54+g*25,27],[54+g*32,28],[54+g*33,38],[54+g*27,45],[54+g*21,43]],['#6a5140','#33251c','#140d09'],{k:.3});
+const h=S([[54,6],[70,9],[80,22],[82,38],[76,50],[67,60],[60,68],[54,70],[48,68],[41,60],[32,50],[26,38],[28,22],[38,9]]);a.form(furry(h,6,1.600,.4),['#f6e0b4','#d4b07a','#80602f'],{k:.26,marks(){a.fur(h,20,flow([[54,12,-90],[30,40,170],[80,40,10]]),7,'#8a6538',1.100,.55,{gap:7})}});
+for(const g of[-1,1]){a.p([[54+g*7,30],[54+g*16,26],[54+g*24,33],[54+g*23,43],[54+g*13,45],[54+g*7,39]],'#33251c');a.eye(54+g*14.500,36,4.300,'#b9812e')}
+a.form([[54,40],[61,46],[63,58],[59,66],[54,69],[49,66],[45,58],[47,46]],['#fff2d6','#ecd3a4','#9c7a48'],{k:.3});a.p([[48,58],[54,55.500],[60,58],[58,63],[54,65.500],[50,63]],'#2a1a14').e(52,58.500,2,1,'#a08a80');a.line('M54 65v3','#4a3020',1.200);
 list.push({id:'meerkat',label:'Meerkat',finish:'vinyl',w:108,h:206,svg:a.out()});
 }
-{ // ---- weaver bird and its nest: yellow male with a black face mask, clinging to a round woven nest with an entrance tube below, on a thorny twig. Checked: mask over eye and bill root, nest hangs from the twig
+{ // ---- masked weaver at its nest: checked: hanging ball woven from green and straw grass, entrance spout underneath, tied to a thorny twig, yellow bird with black mask and orange-red eye clinging to the side with wings half open. Not a fruit: strands cross over each other all round
 const a=A(168,206);
-const yel='#f2c623',yd='#c9900e',blk='#1b1714';
-const twig=S([[8,18],[40,14],[80,16],[120,12],[160,18],[162,24],[120,20],[80,22],[40,20],[10,24]]);
-a.p(twig,'#6a4c2e');
-a.line('M66 22Q66 36 62 50M104 22Q104 36 108 50','#8b6c48',1.6,.8);
-const nest=S([[84,50],[108,54],[128,70],[138,94],[134,122],[118,142],[100,150],[84,152],[68,150],[50,142],[34,122],[30,94],[40,70],[60,54]]);
-a.p(nest,'#d6b46e');
-a.clip(nest,()=>{a.fur(nest,8,35,8,'#7a5a2c',.9,.6);});
-a.p(S([[68,140],[70,166],[72,174,1],[96,174,1],[98,166],[100,140]]),'#b8914c');
-a.e(84,174,12,3,'#2a1c10');
-// the bird, upright, clinging to the nest
-const b=a.bird({x:112,y:92,L:62,tilt:62,fat:.55,neck:[30,.12,.44],head:.24,bill:[.24,.12,0],billCol:['#4a3e36','#2a221e'],tail:.42,tailW:.14,legs:0,
- col:[yel,yd,'#8a6408'],belly:['#fbe36a','#f2c623','#b8860c'],wing:['#d9a51a','#9a6e0a','#4a3206'],headCol:[yel,yd,'#8a6408'],tailCol:['#c9900e','#8a6408','#4a3206']});
-const[hx,hy,hr]=b.head;
-a.p(S([[hx-hr*.95,hy-hr*.35],[hx-hr*.2,hy-hr*.7],[hx+hr*.5,hy-hr*.45],[hx+hr*.9,hy],[hx+hr*.6,hy+hr*.5],[hx-hr*.5,hy+hr*.55]]),blk);
-a.e(...b.eye,2.8,2.8,'#f4ead0').e(...b.eye,1.4,1.4,'#0c0806');
+const N=S([[88,38],[112,42],[136,58],[151,84],[153,112],[142,136],[126,150],[124,168],[122,190],[108,196],[92,194],[84,186],[84,164],[66,150],[50,128],[44,102],[50,74],[66,50]]);
+a.form(a.limb([[4,26,9],[50,18,9],[104,22,8],[162,12,6]]),['#c9a57e','#8a6442','#46301c'],{k:.4});for(const[x,y,h]of[[22,20,-12],[62,14,-10],[124,16,-11],[140,20,11],[36,26,11]])a.p([[x-3,y,1],[x+2,y+h,1],[x+4,y,1]],'#8a6442');
+a.line('M88 42q-6-14 2-26M96 42q2-16-2-24M104 44q8-14 2-24M92 16q8 8 12 6M86 20q10 8 20 2','#a88a3e',3.500).line('M88 42q-6-14 2-26M104 44q8-14 2-24','#d8c070',1.300);
+a.form(furry(N,6,2.500,.5),['#ecd58c','#b8984c','#5c4620'],{k:.34,marks(){for(const[c,w,k,s]of[['#6b5426',2.600,46,1],['#8aa04a',2.200,30,2],['#f3e2a4',1.800,46,3]]){let d='';for(let i=0;i<k;i++){const x=R(44,146),y=R(38,190),g=(i%2?1:-1)*R(.35,.9)+(y>150?1.4:0),l=R(22,40),u=Math.cos(g)*l,v=Math.sin(g)*l;d+=`M${n(x-u/2)} ${n(y-v/2)}q${n(u/2-v*.18)} ${n(v/2+u*.22)} ${n(u)} ${n(v)}`}a.line(d,c,w,.7)}}});
+a.e(104,190,16,6.500,'#33240f');a.line('M84 162q20 10 40 0M85 168q20 10 38 0','#6b5426',2.200,.7);
+let q='';for(const[x,y,u,v]of[[150,84,9,-6],[152,112,10,3],[134,150,8,7],[118,44,8,-9],[48,128,-9,6]])q+=`M${x-u} ${y-v}l${u*1.9} ${v*1.9}`;a.line(q,'#b8984c',3);
+// bird on the left side
+const Y=['#fff08a','#f2c322','#a0700c'];
+a.p([[56,142],[66,146],[64,176],[52,184,1],[50,162]],'#a0842c');a.line('M58 146l-2 32M62 148v24','#5c4a14',1.300,.8);
+a.line('M56 112l16-6M58 128l16-2','#7a4a34',4).line('M70 104l6-3M70 107l7 2M72 124l6-3M72 127l6 2','#7a4a34',2.200);
+const b=S([[30,66],[44,62],[57,70],[62,86],[68,106],[68,130],[60,148],[48,150],[36,138],[27,118],[24,98],[24,80]]);a.form(furry(b,6,1.500,.6),Y,{k:.32});
+const w=S([[48,92],[62,92],[72,108],[73,130],[66,156,1],[56,144],[48,126],[44,106]]);a.form(w,['#c9b24a','#77662a','#352c10'],{k:.2,marks(){a.line('M52 104q8 18 12 46M58 100q8 18 9 44M64 100q6 14 5 34','#f7e48a',1.800,.8);a.line('M47 102q12 6 24 0','#f7e48a',2.500,.8)}});
+const h=S([[22,78],[24,64],[34,54],[48,54],[58,62],[60,76],[54,88],[40,94],[28,90]]);a.form(h,Y,{k:.3,marks(){a.p(furry(S([[14,56],[34,58],[46,62],[50,74],[46,88],[34,96],[16,92]]),4,1.500,.4),'#1d1a18')}});
+a.form([[28,68],[16,72],[5,81,1],[18,83],[30,82]],['#5b5652','#2a2624','#0c0a09'],{k:.3});a.line('M8 80l20-4','#0c0a09',1.200);a.e(40,72,4.600,4.600,'#e2562a');a.eye(40,72,3,null);
 list.push({id:'weaver-nest',label:'Weaver bird and its nest',finish:'glitter',w:168,h:206,svg:a.out()});
 }
 module.exports=list;

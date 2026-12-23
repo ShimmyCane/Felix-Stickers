@@ -21,34 +21,21 @@ const z=a.quad({x:126,base:184,h:112,len:1.3,depth:.52,leg:.15,rump:1,neck:[-8,.
  // big paws, toes split with a few curved lines
   list.push({id:'polar-bear',label:'Polar bear',finish:'vinyl',w:308,h:198,svg:a.out()});
 }
-{ // ---- walrus: resting on its belly, chest raised. Checked: long ivory tusks from the upper lip, dense whisker pad, cinnamon-brown wrinkled skin, flippers folded at the front and back
-const a=A(268,178),sk=['#c48a5a','#9a6640','#5a3a24'];
-const body=S([[22,92],[28,70],[44,52],[72,42],[104,40],[140,44],[178,52],[212,66],[238,94],[250,124],[246,148],[230,164],[196,170],[140,172],[92,170],[64,162],[44,144],[28,122]]);
-a.p(body,a.lg(60,40,180,170,[sk[0],0],[sk[1],.5],[sk[2],1]));
-a.clip(body,()=>{
- a.soft(120,56,70,14,'#e0ad7c',.6,-6).soft(210,140,50,20,'#3d2415',.55,0).soft(100,160,110,12,'#2e1a10',.7,0);
- // wrinkles, folds across the neck and back, shaded dark
- a.line('M70 100Q96 92 120 98M150 84Q178 78 206 88M80 124Q110 118 136 126M170 118Q196 112 222 124M182 146Q204 140 226 146M58 140Q76 136 90 142','#3d2415',1.6,.7);
- a.line('M70 104Q96 96 120 102M150 88Q178 82 206 92M80 128Q110 122 136 130M170 122Q196 116 222 128','#e0ad7c',1,.55);
- // short sparse bristles
- a.fur(body,30,flow([[120,80,-30],[200,120,0],[40,120,-60]]),6,'#f0c79a',.7,.35,{where:(x,y)=>y<130});
-});
-// whisker pad: a field of small dots on the snout, lit from above
-a.clip(body,()=>{a.soft(30,104,14,12,'#d9a36c',.55,0)});
-for(let r=0;r<4;r++)for(let i=0;i<5;i++){const x=20+i*5+(r%2)*2.5,y=96+r*5;a.e(x,y,1.5,1.5,'#3b2415',0,.75).e(x-.5,y-.5,.6,.6,'#f2d6b0',0,.45)}
-// the eye: small and dark, set into the wrinkles
-a.eye(56,72,3,'#241710');
-// the tusks: long, ivory, from the upper lip, curving down and forward
-const tusk=S([[46,104],[40,118],[34,136],[26,156,1],[32,158,1],[40,138],[46,120],[54,108]]);
-a.p(tusk,a.lg(26,104,54,158,['#fffaf0',0],['#eadcb8',.5],['#b29d70',1]));
-a.line('M42 118Q37 136 33 150M46 116Q42 130 38 146','#9a8456',.9,.6);
-const tusk2=S([[60,106],[58,122],[56,138],[54,150,1],[58,150,1],[62,132],[64,116]]);
-a.p(tusk2,a.lg(54,106,64,150,['#fff8ea',0],['#e0d0a6',.5],['#a28e5e',1]));
-// flippers: a folded one at the front, a paddle at the back
-const fl=S([[118,134],[98,136],[78,146],[62,160,1],[76,162],[100,160],[122,156]]);
-a.p(fl,a.lg(60,134,122,162,['#8c5a36',0],['#5e3a22',.6],['#3a2416',1])).line('M74 152Q96 146 118 146','#2a1a10',1.2,.7);
-const bk=S([[226,138],[242,144],[256,158,1],[244,166],[226,162],[214,152]]);
-a.p(bk,a.lg(214,138,256,166,['#8c5a36',0],['#5e3a22',.6],['#3a2416',1])).line('M224 150Q238 150 250 158','#2a1a10',1.2,.7);
+{ // ---- walrus: checked: chest raised, thick folded neck, broad whisker pad, two ivory tusks hanging from it, body tapering to fan-shaped hind flippers. Not a slug: shoulder, flipper and tail leave the outline
+const a=A(268,178),C=['#d9a27a','#a66a45','#5b3322'];
+const hf=S([[214,136],[236,138],[250,126],[262,122,1],[256,138],[264,144,1],[256,152],[263,164,1],[242,170],[214,168]]);a.form(hf,['#a87352','#7d4c33','#452718'],{k:.25}).line;a.line('M224 150L254 131M224 154L257 146M224 160L255 161','#3b2015',1.6,.6);
+const b=S([[58,12],[78,12],[94,24],[106,44],[128,54],[158,66],[188,84],[214,108],[232,134],[238,154],[228,166],[200,170],[160,171],[116,171],[84,169],[66,158],[56,138],[50,116],[46,96],[42,82],[30,72],[28,50],[38,26]]);
+a.form(b,C,{k:.34,marks(){let d='',l='';for(const[x,y,w,h]of[[92,30,-44,46],[104,46,-54,46],[116,58,-58,56],[132,64,-58,76],[152,72,-44,58]]){d+=`M${x} ${y}q${w*.15} ${h*.75} ${w} ${h}`;l+=`M${x+4} ${y+3}q${w*.15} ${h*.75} ${w} ${h}`}a.line(l,'#e6b590',3,.55).line(d,'#4a281a',2.2,.6);
+ a.line('M170 92q18 20 14 46M190 104q14 16 12 34M208 122q10 12 8 26M120 150q26 8 60 2','#4a281a',1.7,.4);a.fur(b,34,40,6,'#4f2c1c',1,.4,{gap:9,where:(x,y)=>x>100})}});
+// near flipper, five long digits
+const f=S([[90,122],[112,120],[124,136],[120,154],[104,166],[80,173],[54,174],[46,168],[62,160],[76,148],[84,134]]);a.form(f,['#b97e59','#8a5438','#4b2919'],{k:.22});a.line('M94 146q-14 16-42 23M102 148q-10 16-32 24M110 148q-6 14-20 22','#3b2015',1.6,.65);
+a.line('M88 124q-2 12-13 24','#3b2015',2.2,.5);
+// tusks, then the pad over their roots
+for(const t of[[[52,76,9],[57,104,8],[66,134,2.5]],[[31,76,9],[28,104,8],[34,136,2.5]]]){const s=a.limb(t);a.form(s,['#fffdf2','#f1e6c8','#b59f74'],{k:.5})}
+const m=S([[17,60],[22,48],[34,43],[48,46],[60,56],[63,70],[56,82],[44,86],[30,86],[18,78]]);a.form(m,['#f0c9a4','#cb946b','#7f5037'],{k:.3});a.line('M40 58q2 12-1 26','#5b3322',1.6,.6);
+let w='',q='';for(let r=0;r<4;r++)for(let i=0;i<4;i++)for(const g of[-1,1]){const x=40+g*(5+i*4.6),y=59+r*5.6+i*.8;w+=`M${x} ${y}l${g*2.4} 6.500`;q+=`M${x} ${y}h.1`}a.line(w,'#fff2d8',1,.9).line(q,'#5b3322',1.8,.8);
+a.p([[29,48],[36,44],[45,46],[46,52],[38,55],[30,53]],'#3a2017').e(34,50,1.8,1.3,'#120a07').e(41.500,50,1.800,1.300,'#120a07');
+a.soft(60,38,12,8,'#5b3322',.5);a.eye(59,37,4.200,'#4a2a18');a.line('M52 32q6-5 13-1M53 43q6 3 12 0','#4a281a',1.600,.7);
 list.push({id:'walrus',label:'Walrus',finish:'puffy',w:268,h:178,svg:a.out()});
 }
 { // ---- narwhal: side view, drawn from its own outline. Checked: blunt round head, a long straight tusk from the upper lip, mottled grey-white back, pale belly, no back fin, a flat curved fluke, one small flipper
@@ -76,75 +63,50 @@ for(let x=16;x<118;x+=8){const y=59.5+(x-16)*.04;a.line(`M${x} ${y-2.6}l-5 5`,'#
 a.line(S([[120,63],[60,58]],false),'#ffffff',1,.5);
 list.push({id:'narwhal',label:'Narwhal',finish:'foil',w:328,h:138,svg:a.out()});
 }
-{ // ---- harp seal pup: lying, white fluffy fur. Checked: large dark eyes, black nose, small foreflipper with claws, fluffy outline
-const a=A(198,128),W=['#fbfbf7','#e4eaec','#b5c3c9'];
-const body=S([[16,88],[22,68],[40,50],[64,44],[90,50],[118,52],[150,50],[176,62],[190,84],[188,104],[168,116],[120,118],[70,118],[36,114],[18,104]]);
-const bs=furry(body,4,3,.7);
-a.p(bs,a.lg(40,44,50,118,[W[0],0],[W[0],.36],[W[1],.7],[W[2],1]));
-a.clip(body,()=>{a.soft(94,70,50,12,'#ffffff',.9,-4).soft(120,110,60,10,W[2],.7,0).soft(40,76,18,10,'#ffffff',.9,-20);});
-a.fur(body,40,flow([[40,60,-40],[120,70,0],[180,90,10]]),7,'#c7d3d8',.8,.6,{where:(x,y)=>y>80});
-a.fur(body,24,flow([[40,60,-40],[120,70,0]]),6,'#ffffff',.9,.8,{where:(x,y)=>y<76});
-// large dark eye, catch-light, black nose
-a.e(50,80,10.5,11,'#1c1615').e(50,80,8.4,9,'#2b2220').e(47.6,76.4,2.8,2.6,'#ffffff',0,.95).e(53,84,1.2,1.2,'#fff',0,.6);
-a.e(24,88,4.2,3.6,'#17110f',-20);
-a.line('M22 96Q28 100 36 98','#6a5e5a',1.1,.8);
-// foreflipper with claws at the front bottom
-const fp=S([[72,106],[80,112],[94,120],[104,124,1],[98,126],[84,124],[70,118]]);
-a.p(fp,a.lg(70,106,104,126,['#fbfbf6',0],['#d7dee1',.6],['#9fb0b6',1]));
-a.line('M96 122l5 2M100 120l5 3M104 118l4 3','#5c4d48',1.2,.85);
-// a hind flipper at the far end
-const hf=S([[168,104],[184,98],[196,104,1],[186,110],[170,114]]);
-a.p(hf,a.lg(168,98,196,114,['#fbfbf6',0],['#c5d0d4',1]));
+{ // ---- harp seal pup: checked: round head turned to us, huge wet eyes, black nose over two whisker pads, plump body narrowing to hind flippers, clawed foreflipper. White on white: shaded blue-grey
+const a=A(198,128),W=['#ffffff','#e9edee','#98a8b2'];
+const hf=S([[166,98],[178,94],[186,82],[193,78,1],[191,94],[193,106,1],[186,117],[166,119]]);a.form(furry(hf,4,2,.5),['#dfe5e7','#b9c4ca','#74838d'],{k:.25});a.line('M172 104L189 86M172 109L189 104','#6a7882',1.300,.7);
+const b=S([[84,38],[106,36],[134,44],[160,62],[178,86],[182,106],[170,119],[130,121],[84,122],[46,121],[26,116],[20,100],[28,82],[50,60]]);
+a.form(furry(b,5,3.200,.7),W,{k:.36,marks(){const f=flow([[100,40,20],[160,70,45],[120,100,8],[50,100,20]]);a.fur(b,46,f,10,'#a9b7bf',1.100,.7,{gap:8});a.fur(b,30,f,9,'#ffffff',1.300,.9,{gap:9})}});
+a.soft(66,92,42,15,'#7f909b',.55);
+const fl=S([[96,86],[112,90],[118,104],[108,117],[90,123],[72,123],[70,117],[82,110],[90,100]]);a.form(furry(fl,5,2,.6),['#f7f9f9','#d5dcdf','#8797a2'],{k:.25});a.line('M75 122l-5 1.500M82 122l-4 2M90 121l-3 2.500','#39434a',2.200);
+const f2=S([[30,104],[44,106],[48,116],[38,123],[20,123],[14,118],[22,112]]);a.form(furry(f2,5,2,.6),['#f2f5f5','#cfd7db','#8797a2'],{k:.25});a.line('M18 122l-5 0M24 123l-4 1','#39434a',2);
+const h=S([[56,8],[76,12],[91,26],[97,46],[94,66],[82,82],[66,89],[50,90],[33,84],[21,70],[17,50],[22,30],[36,14]]);
+a.form(furry(h,5,2.600,.4),W,{k:.24,marks(){a.fur(h,26,flow([[56,20,-90],[25,50,170],[90,50,10],[56,85,90]]),8,'#b3c0c7',1,.7,{gap:9})}});
+for(const g of[-1,1]){const x=57+g*18.500;a.soft(x,49,14,14,'#8d9ca6',.55).e(x,49,9,9.800,'#14100f').e(x-3,45,3,3,'#fff').e(x+3.200,53,1.600,1.600,'#fff',0,.7);a.line(`M${x-7} ${34}q7-4 14 0`,'#a4b2ba',2,.7)}
+for(const g of[-1,1]){const s=S([[57,62],[57+g*9,60],[57+g*17,67],[57+g*15,77],[57+g*7,80],[57,76]]);a.form(s,['#ffffff','#eef1f1','#a5b3bb'],{k:.3});let d='';for(let i=0;i<6;i++)d+=`M${57+g*(6+i%3*3.500)} ${67+(i/3|0)*4.500}h.1`;a.line(d,'#59656d',1.500,.8);a.line(`M${57+g*8} 69q${g*10} -1 ${g*18} 4M${57+g*8} 73q${g*9} 2 ${g*16} 8`,'#8c9aa3',.9,.9)}
+a.p([[49,57],[57,55],[65,57],[63,63],[57,67],[51,63]],'#1b1716').e(54,59,2.400,1.200,'#8c8784',-15).line('M57 67v6','#4c4a4a',1.500);
 list.push({id:'seal-pup',label:'Harp seal pup',finish:'puffy',w:198,h:128,svg:a.out()});
 }
-{ // ---- arctic fox: seated and curled, all white in winter. Checked: short rounded ears, short muzzle, front paws under the chest, thick plumed tail wrapped round the feet with a white tip, grey-blue shade under the coat
-const a=A(228,168),W=['#fbfcfb','#e0e6e8','#b4c1c8'];
-const body=S([[62,88],[72,78],[90,72],[112,68],[132,68],[150,72],[168,80],[182,94],[190,110],[192,126],[190,140],[182,150],[166,156],[140,158],[112,158],[90,156],[74,150],[62,142],[58,130],[56,116],[56,102]]);
-a.p(body,a.lg(56,68,192,158,[W[0],0],[W[0],.5],[W[1],.82],[W[2],1]));
-a.clip(body,()=>{a.soft(120,92,40,16,'#ffffff',.9,0).soft(172,134,24,22,W[2],.7,0).soft(72,136,22,10,W[2],.6,-20).soft(110,146,70,8,W[2],.5,0)});
-a.fur(body,30,flow([[120,80,20],[170,120,50],[80,120,-60]]),7,'#b9c6cc',.8,.5,{where:(x,y)=>y>110||x>160});
-// front paws under the chest, small and dark-clawed
-const pw=S([[72,144],[62,152],[52,156,1],[52,162,1],[74,160],[86,152]]);
-a.p(pw,a.lg(50,144,86,162,[W[0],0],[W[1],.6],[W[2],1])).line('M56 158l-2 3M62 160l-1 3','#5c4d48',1,.8);
-// tail, wrapped round in front of the feet, with its white tip at the far end
-const tail=S([[178,122],[200,118],[216,128],[220,144],[210,156],[186,160],[150,160],[114,160],[94,158],[90,152],[108,150],[146,150],[178,146],[194,136],[190,128]]);
-a.p(furry(tail,5,3,.6),a.lg(90,118,220,160,[W[0],0],[W[0],.5],[W[1],.8],[W[2],1]));
-a.clip(tail,()=>{a.soft(160,154,50,6,W[2],.5,0)});
-a.fur(tail,20,flow([[120,156,0],[200,130,-40]]),8,'#c9d3d8',.8,.6,{where:(x,y)=>y>146});
-a.p(S([[90,156],[92,148],[104,146],[106,154],[98,160]]),'#ffffff');
-// far ear, near ear: short and rounded
-const far=S([[88,38],[96,16,1],[108,44]]),near=S([[66,40],[70,16,1],[92,34],[90,44]]);
-a.p(far,'#c6d0d5').p(near,a.lg(66,16,92,40,[W[0],0],[W[1],1]));
-a.p(S([[72,38],[74,24,1],[84,36]]),'#d2dadf');
-// head: short muzzle, a black nose tip, dark eye
-const head=S([[24,62],[34,50],[50,40],[70,34],[90,38],[104,52],[106,70],[92,84],[70,88],[50,82],[34,74]]);
-a.p(head,a.lg(24,36,106,88,[W[0],0],[W[0],.55],[W[1],.85],[W[2],1]));
-a.clip(head,()=>{a.soft(70,70,30,12,'#ffffff',.8,0)});
-a.fur(head,14,flow([[70,60,-30],[40,60,20]]),6,'#c9d3d8',.7,.45,{where:(x,y)=>y>70});
-a.e(34,60,4.2,3.4,'#17110f',-20).e(33,59,1.3,.9,'#6c6664',-20,.8);
-a.line('M34 66Q46 72 58 66','#7c7070',1.2,.8);
-a.eye(62,56,2.8,'#3a3430');
-a.line('M54 50Q60 47 68 50','#8d9da4',1,.6);
+{ // ---- arctic fox: checked: short rounded ears, short muzzle, small dark eyes, body curled low with the brush wrapped round the front, all white shaded blue-grey. Not a cat: cheek ruff and tapering muzzle
+const a=A(228,168),W=['#ffffff','#e8edf0','#8b9dab'];
+const b=S([[88,54],[118,40],[152,42],[184,58],[206,86],[214,118],[206,146],[178,160],[120,162],[70,160],[42,146],[36,122],[46,96],[64,74]]);
+a.form(furry(b,8,4.5,.7),W,{k:.36,marks(){const f=flow([[90,60,30],[150,46,10],[205,100,70],[120,120,20]]);a.fur(b,40,f,13,'#a3b2bd',1.200,.7,{gap:9});a.fur(b,34,f,12,'#fff',1.500,.9,{gap:11})}});
+a.line(S([[196,84],[168,86],[148,102],[142,126]],false),'#8b9dab',2.400,.6);a.soft(166,96,22,20,'#fff',.8);
+const t=S([[186,96],[208,96],[221,116],[220,142],[202,158],[166,164],[120,164],[76,163],[40,160],[16,150],[10,142],[28,134],[60,132],[100,134],[140,132],[166,120]]);
+a.clip(b,()=>a.soft(100,132,78,12,'#6f8290',.6));
+a.form(furry(t,8,5.5,.8),W,{k:.4,marks(){const f=flow([[210,110,110],[200,150,170],[120,150,182],[30,146,190]]);a.fur(t,50,f,15,'#9fafba',1.200,.8,{gap:8});a.fur(t,28,f,14,'#fff',1.600,.9,{gap:10})}});
+// paws peep out over the tail
+// head, turned to us
+for(const g of[-1,1]){const e=S([[78+g*20,44],[78+g*33,34],[78+g*37,14],[78+g*29,7],[78+g*17,16],[78+g*8,34]]);a.form(furry(e,4,1.600,.4),['#fbfcfc','#dde4e8','#8496a4'],{k:.2});a.p([[78+g*21,38],[78+g*30,30],[78+g*31.500,16],[78+g*27,14],[78+g*19,24],[78+g*14,36]],'#a7a3a8','opacity=".75"')}
+const h=S([[78,24],[96,27],[108,38],[114,54],[126,70],[120,82],[106,92],[96,100],[89,110],[78,114],[67,110],[60,100],[50,92],[36,82],[30,70],[42,54],[48,38],[60,27]]);
+a.clip(b,()=>a.soft(80,104,50,18,'#6f8290',.6));
+a.form(furry(h,5,3.600,.3),W,{k:.24,marks(){a.fur(h,38,flow([[78,30,-90],[40,70,160],[116,70,20],[60,95,130],[96,95,50]]),10,'#a6b5bf',1.100,.75,{gap:8})}});
+a.form([[78,74],[85,78],[90,92],[86,105],[78,110],[70,105],[66,92],[71,78]],['#ffffff','#eef2f4','#a3b3bd'],{k:.3});
+for(const g of[-1,1]){const x=78+g*18;a.soft(x,64,12,9,'#8296a4',.55);a.eye(x,64,4.600,'#7a5426');a.line(`M${x-g*8} 69q${g*6} -10 ${g*15} -7`,'#3a3535',1.900,.85)}
+a.p([[70,93],[78,90],[86,93],[84,100],[78,104],[72,100]],'#1c1818').e(75,94.500,2.600,1.300,'#8c8a8c',-12).line('M78 104v4','#4c4a4c',1.500);
+let d='';for(const g of[-1,1])for(const[y,k]of[[97,4],[101,7]])d+=`M${78+g*8} ${y}q${g*11} -1 ${g*20} ${k}`;a.line(d,'#8798a4',.9,.8);
 list.push({id:'arctic-fox',label:'Arctic fox',finish:'vinyl',w:228,h:168,svg:a.out()});
 }
-{ // ---- beluga whale: all white, glitter. Checked: rounded melon forehead that bulges over a short snout, a bendy neck that dips behind the head, broad paddle flipper under the front, no back fin, two-lobed fluke, soft grey shade along the belly
-const a=A(288,128),W=['#fbfdff','#e9f2f6','#b5cad4'];
-const body=S([[18,76],[18,60],[30,38],[52,20],[84,10],[120,10],[150,22],[176,38],[196,50],[210,60],[212,72],[204,84],[184,94],[156,102],[124,110],[92,112],[62,110],[40,104],[26,94]]);
-a.p(body,a.lg(20,10,20,112,[W[0],0],[W[0],.42],[W[1],.74],[W[2],1]));
-a.clip(body,()=>{
- a.soft(70,38,30,14,'#ffffff',.9,-10).soft(150,44,44,10,'#ffffff',.85,8).soft(120,96,90,12,W[2],.75,0).soft(40,84,16,10,W[2],.5,-20).soft(190,76,20,6,W[2],.5,0);
- a.line('M22 80Q44 86 70 84Q96 82 120 88','#9fb7c2',1.2,.6);
- a.fur(body,18,flow([[60,40,-30],[140,50,20],[200,70,0]]),5,'#dfeaf0',.9,.45,{where:(x,y)=>y>60});
-});
-// broad flipper, paddle-shaped, below the front
-const fl=S([[106,98],[98,114],[84,122],[66,122,1],[56,114],[64,104],[82,98]]);
-a.p(fl,a.lg(56,98,106,122,['#fbfdff',0],['#e3edf2',.6],['#a9c3cf',1])).line('M96 108Q80 112 66 114','#9fb7c2',1,.6);
-// fluke: two lobes, grey shade underneath
-const fk=S([[210,64],[230,48],[252,36,1],[244,60],[256,86,1],[232,76],[214,76]]);
-a.p(fk,a.lg(210,36,256,86,[W[0],0],[W[1],.6],[W[2],1])).line('M222 62Q236 60 246 56','#9fb7c2',1,.5);
-// eye: a small dark bead set well back from the snout, under a soft brow
-a.soft(54,52,14,6,'#ffffff',.9,-20);
-a.eye(52,62,2.6,'#1c2a31');
+{ // ---- beluga: checked: bulging melon over a short beak, creased bendy neck, low ridge instead of a fin, broad curled flippers, notched fluke. White: shaded blue-grey underneath. Not a balloon: neck dip and ridge
+const a=A(288,128),W=['#ffffff','#e3ecf0','#7f9aab'];
+const fk=S([[236,56],[252,48],[262,30],[274,12],[283,8,1],[282,30],[272,50],[274,58],[283,76],[284,98,1],[272,96],[258,82],[238,74]]);a.form(fk,['#f8fbfc','#cfdce3','#7390a1'],{k:.3});a.line('M246 62q16-6 30-42M248 66q14 4 28 24','#7390a1',1.400,.6);
+const ff=S([[118,92],[138,92],[150,104],[146,116],[132,120],[118,110]]);a.form(ff,['#cad8df','#a6bbc6','#6b8798'],{k:.3});
+const b=S([[14,62],[17,40],[30,22],[50,14],[68,18],[80,28],[94,30],[118,20],[152,14],[186,20],[216,34],[240,50],[250,62],[240,72],[214,80],[182,96],[146,108],[112,109],[84,100],[66,92],[48,92],[28,90],[14,86],[7,78],[8,70]]);
+a.form(b,W,{k:.42,marks(){a.soft(56,34,34,16,'#fff',.9).soft(150,30,70,14,'#fff',.8);a.line('M80 30q-9 18-2 40M90 34q-8 22 2 52M100 34q-6 24 6 58','#7f9aab',2,.5).line('M83 32q-8 18-2 38M93 36q-7 22 3 50','#fff',2,.8);a.line('M128 20q30-9 62 5','#a9bdc8',2.500,.7).line('M120 98q40 6 84-14','#7f9aab',2,.35)}});
+a.line(S([[7,76],[20,74],[34,76],[46,73]],false),'#5a7484',2.200,.9);a.line(S([[10,80],[24,79],[38,81]],false),'#fff',1.600,.8);a.line('M46 73q3 3 2 7','#5a7484',1.600,.6);
+a.soft(52,60,9,7,'#7f9aab',.5);a.eye(52,60,3.300,'#2b2422');a.line('M45 54q7-4 14 0','#7f9aab',1.600,.7);
+const nf=S([[82,86],[102,84],[114,96],[116,112],[106,122],[90,123],[74,116],[70,108],[80,104]]);a.soft(98,96,20,16,'#6b8798',.45);a.form(nf,['#ffffff','#dce7ec','#7893a3'],{k:.3});a.line('M94 98q-4 12-14 13M101 100q-2 12-10 18','#8ba3b1',1.300,.7);
 list.push({id:'beluga',label:'Beluga whale',finish:'glitter',w:288,h:128,svg:a.out()});
 }
 module.exports=list;

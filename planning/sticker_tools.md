@@ -61,14 +61,34 @@ Heads: a short-faced animal (cat, seal, monkey, panda, owl) needs a small `muzzl
 6. **Finish** with the few exact things that bring it to life: eye with catch-light, nostril, claws, a rim of light, one highlight.
 Made things: straight and true. Wheels are circles with tyre, rim, hub and spokes; use a loop for anything repeated, evenly spaced. Every handle, strut and axle joins something at both ends. Panel lines, windows and bolts follow the object's own perspective.
 
+## Traps: what made stickers fail review
+1. **A raw frame is not an animal.** `quad`, `sit`, `bird` and `fish` give a plain body. Left as they come out they all look like the same grey toy. Change the proportions until the silhouette is the species, then build at least three things over it that only this species has (mane, horns, trunk, crest, folds, plates, tail).
+2. **Wrong family.** A two-legged dinosaur on `quad` read as a goat; a falcon with long bare legs read as a crow; a monkey with a pointed muzzle read as a rat. Before drawing, write what it could be mistaken for, and which mark prevents that.
+3. **The smile.** One curve from nose to cheek always reads as a grin. A mouth is a short line that starts under the nose and runs back level or slightly down, no longer than a third of the head.
+4. **A head stuck on.** The head and body share one outline through the neck, or fur, mane or feathers cover the join on both sides. Never a head shape with its whole edge visible on top of a body.
+5. **Lying, swimming and sitting animals drawn as one oval.** Show shoulder, rump and belly as separate swellings in the outline, and at least two limbs that leave the outline.
+6. **White things on white.** The app prints a white edge. White animals and objects need blue-grey or cream shade on a third of their area, or they vanish.
+7. **Copies.** Two of a kind in one set (two trucks, three ducklings) need different shapes and poses, not another colour.
+8. **Pictures on things.** A badge, crest or pattern stays simple: stripes, a cross, a star. A small picture of a building became a hand.
+9. **Made things floating apart or missing the working part.** An axe is its blade; a propeller is its twisted blades; a truck is its wheels under it. Draw the working part first and largest.
+10. **Loose hairlines and gaps.** Whiskers, smoke, strings and rays outside the outline print as white blobs. Keep them inside the shape or make them 3 px thick and joined.
+
+11. **Lobes drawn as fangs.** The foot of a pepper, a tooth or a paw is two or three shallow, wide bumps, no deeper than a tenth of the height. Long points between deep gaps look like teeth.
+12. **Lumpy circles.** A ball, wheel, dial, plate or ring is a true ellipse: `a.e(...)`, or an arc path `M x-r y a r r 0 1 0 2r 0 a r r 0 1 0 -2r 0`. Points joined by `S` wobble. Panels on a ball are curves that all meet at one pole.
+13. **A blank middle.** A cauliflower, cake or helmet with one smooth pale area looks unfinished. Break it into the parts it is really made of (florets, crumb, plates), each with its own light and shade.
+14. **Fans.** Several of a thing spread out evenly from one point (radishes, brushes, flowers) look like a badge. Let them overlap, at three sizes and different angles, with one clearly in front.
+15. **Round tops with no opening.** A bowl, jug, pot or cup shows its rim as an ellipse: far edge, inside wall, contents, near edge, in that order.
+16. **Folding and jointed things.** Legs, seat and back meet at real joints, and the weight rests on the ground. Trace one side frame, then the far one shifted and darker, then what lies between.
+
 ## Rules
 - True to life, gentle, no smiles, no human faces on animals, no clothes on them, no letters, numbers or logos.
 - Fill the box: the art comes within 5 to 8 px of its four sides, never closer than 4 (the builder tells you if it is cut off). One connected shape, no hair-thin loose parts.
 - No white outline, no ground shadow, no background: the app adds them. Bits of ground, twig or water only if the plan asks.
 - `foil` stickers get a rainbow sheen from the app: paint their true colours, not rainbows.
-- Six stickers together at most 48 KB (the whole set file stays under 200 KB): about 8 KB each. If over, use fewer fur strokes, not fewer parts.
+- Six stickers together within the limit the build prints (64 to 80 KB; the whole set file stays under 290 KB). Simple things take 4 to 8 KB, furry animals 12 to 18. If over, use fewer fur strokes, not fewer parts.
 
 ## Check at every look
+The small black shape beside each sticker is its silhouette. Cover the colour picture and name the black shape. If you cannot, the outline is wrong, and no amount of detail inside will help.
 0. Hold the picture beside the zebra and the fox: is it as finished, as solid? A smooth oval with an eye is not a sticker yet: it needs a shoulder, a neck, folds, markings, a second tone.
 1. Would a child's nature or machine book print it? Name what it would be mistaken for; if anything, fix the silhouette.
 2. Count: legs, wings, wheels, fingers, petals. Do the legs reach the same ground and bend the right way?
@@ -76,3 +96,6 @@ Made things: straight and true. Wheels are circles with tyre, rim, hub and spoke
 4. Is the eye in the right place, the head the right size for the body?
 5. Is it flat? Then it lacks the shade under the belly, behind the front leg, under the chin or rim.
 6. Does each look equally finished? The weakest one gets the next round.
+
+## Rounded solids: `a.form`
+`a.form(shape,[lit,own,shade],{k:.26,marks(){...}})` fills your outline and shades it so that the light and dark follow the edge. Use it for bodies, helmets, fruit and stones. `marks` draws fur, stripes or panels inside the outline, under the shading. `k` is how far the shading reaches in, as a part of the size. It returns nothing to draw on; keep your shape in a const if you need it again.

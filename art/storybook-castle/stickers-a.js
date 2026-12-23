@@ -1,7 +1,7 @@
 // Part a of the storybook-castle set: a knight in plate, his trotting war-horse, a sleeping green dragon (foil),
 // a king's crown (foil), a painted heater shield and a barn owl on a stone ledge.
 // Look: node tools/build_set.js storybook-castle look a <folder>
-const {S,A,R,furry,flow,n}=require('../../tools/draw.js');
+const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
 { // ---- a knight in full plate, standing, closed visor, red plume, grounded sword. Steel with light, a blue surcoat and gold star.
 // Checked: helmet about a seventh of the height, shoulders a little wider than the helm, legs in greaves to the sabatons.
@@ -68,85 +68,55 @@ a.line('M120 152L130 150M118 158L128 156','#2c333b',1,.7);
 a.line('M108 62L110 58M106 58L108 62M104 60L110 60','#ffffff',1.2,.9);
 list.push({id:'knight',label:'Knight in armour',finish:'vinyl',w:164,h:280,svg:a.out()});
 }
-{ // ---- a war-horse, trotting left: dapple grey, red and gold caparison with a zigzag hem, saddle, plaited mane, no rider
-// Checked: neck about half the shoulder height and held high, hooves on the ground in a trot, dappling on the barrel and quarters.
-const a=A(290,240);
-const z=a.quad({x:112,base:222,h:112,len:1.15,depth:.46,leg:.08,rump:.98,neck:[50,.5],neckW:[.46,.27],head:[42,.42],type:'horse',foot:'hoof',walk:.7,
- col:['#ebeff2','#c9d0d7','#8a939e'],legCol:['#d9dee4','#b9c1ca','#6e7782'],headCol:['#e2e7ec','#c2cad3','#7b8590'],footCol:'#2b2521'});
-const bd=z.body.d;
-// caparison: red cloth with gold edge over the back and barrel, zigzag hem
-const cap=S([[112,98],[124,90],[160,92],[196,96],[204,126],[198,160],[180,170],[160,160],[138,176],[118,166],[106,150],[104,118]]);
-a.p(cap,a.lg(104,90,204,176,['#e8534a',0],['#a81d26',.45],['#6e0f16',1]));
-a.clip(cap,()=>{a.soft(152,108,30,12,'#ffb0a0',.45,-4).soft(190,150,16,10,'#4a0a10',.5,0)});
-const zig=[];for(let i=0;i<=6;i++){zig.push([106+i*15.5,i%2?158:170])}
-a.line('M'+zig.map(p=>p.join(' ')).join('L'),'#e7b44a',4,.95);
-a.line('M108 110Q150 104 200 112','#e7b44a',2.4,.9);
-// the gold pattern on the cloth
-for(let i=0;i<3;i++)a.e(124+i*22,126+(i%2)*6,2.6,3.4,'#f2c95a',0,.9);
-// saddle: seat and skirt, dark leather with a light edge
-const saddle=S([[124,88],[160,84],[176,96],[170,112],[148,114],[128,106]]);
-a.p(saddle,a.lg(130,80,198,116,['#7a4a26',0],['#4d2c15',1]));
-a.line('M130 96Q152 90 172 98','#b7834f',1.4,.8);
-// girth strap and stirrup
-a.p(S([[150,114],[160,116],[166,140],[160,146],[152,132]]),'#5a3418');
-a.line('M166 140Q170 152 176 158','#c7a24d',2,.9);
-// plaited mane along the crest of the neck, from the withers (123,110) to the poll (69,73)
-a.line('M123 106Q96 84 69 70','#8a8078',4.5,.8);
-for(let i=0;i<7;i++){const t=i/6,x=121-t*50,y=104-t*32;a.e(x,y,3,2.6,i%2?'#f7f1e6':'#c9c0b5',-35,.9)}
-// hooves: dark, with a light sheen on the near legs
-// dapple spots over the barrel and quarters, clipped to the body
-a.clip(bd,()=>{for(const [x,y,r] of [[168,130,6],[190,118,7],[214,134,5],[226,116,6],[196,150,6],[210,160,5],[232,150,5],[150,150,5]]){a.e(x,y,r,r*.8,'#6f7985',0,.5)}});
-// the far legs are darker, the near are grey: the frame draws them. Dapple lighter on the chest
-a.clip(bd,()=>{a.soft(140,156,24,18,'#ffffff',.5,0)});
-// bridle and bit at the head: dark leather lines
-a.line('M44 104Q62 90 84 84','#3a2a1f',1.6,.9);
-a.e(76,86,3.5,3.2,'#d9a836',0,.95);
-// a red plume between the ears
-a.line('M70 66Q66 56 76 50','#e8534a',3,.85);
+{ // ---- knight's horse: checked: strong arched neck, trotting legs, long cloth coat (caparison) from the neck to the hocks with a zigzag hem, war saddle with high front and back, plaited mane, bridle. Not a donkey: deep neck, small ears
+const a=A(290,240),G=['#f4f5f7','#c6cbd3','#7d8490'],Rd=['#e8524a','#b3202a','#5f0c18'],Au='#f0bd48';
+const z=a.quad({x:98,base:231,h:146,len:1.13,depth:.47,neck:[52,.5],neckW:[.52,.32],head:[48,.42],leg:.088,type:'horse',walk:1.3,col:G,legCol:['#e4e6ea','#9aa1ac','#4d535e'],footCol:'#2f2c30',
+ behindHead(at){a.p([at(.04,.2),[...at(-.06,.5),1],at(.16,.27)],'#8d949f')},marks(p,s,at){if(p==='head')a.soft(...at(1,-.02),15,12,'#5c626d',.9)}});
+// tail
+const[tx,ty]=z.tail;const tl=S([[tx-6,ty+2],[tx+8,ty+4],[tx+17,ty+30],[tx+13,ty+70],[tx+17,ty+92,1],[tx+4,ty+84],[tx-3,ty+50]]);a.form(tl,['#f2f2f2','#b3b8c0','#666c78'],{k:.3});a.line(`M${tx+3} ${ty+10}q9 34 4 70M${tx+8} ${ty+14}q8 34 3 62`,'#666c78',1.400,.6);
+const hem=(x0,x1,y,h,k)=>{const r=[];for(let i=0;i<=k*2;i++)r.push([x0+(x1-x0)*i/(k*2),y+(i%2?h:0)+Math.sin(i*1.1)*2,1]);return r};
+// body coat
+const c=S([[70,96],[92,88],[120,90],[160,94],[204,90],[236,90],[256,102],[263,124],[264,150],[266,166,1],...hem(262,74,170,13,8),[66,166,1],[64,146],[60,120]]);
+a.form(c,Rd,{k:.22,marks(){let d='',l='';for(const[x,t]of[[90,8],[118,-6],[146,5],[176,-5],[206,7],[234,-4]]){d+=`M${x} 104q${t} 36 ${t*.4} 78`;l+=`M${x+6} 106q${t} 36 ${t*.4} 76`}a.line(d,'#5f0c18',5,.35).line(l,'#ff8a7a',3,.35);const q=hem(268,68,162,13,8);a.line(q.map((p,i)=>(i?'L':'M')+n(p[0])+' '+n(p[1])).join(''),Au,4.500);
+ let s='';for(let r=0;r<3;r++)for(let i=0;i<6;i++){const x=88+i*32+(r%2)*16,y=114+r*19;s+=`M${x} ${y-5}l3.500 5l-3.500 5l-3.500 -5z`}a.p(s,Au,'opacity=".85"')}});
+// neck coat
+const nk=S([[...z.at(-.02,.12)],[70,46],[88,64],[104,86],[100,104],[80,116],[58,116],[48,98],[46,78],[...z.at(.12,-.24)]]);a.form(nk,Rd,{k:.24,marks(){a.line(S([[52,72],[66,82],[88,88],[106,84]],false),'#5f0c18',4,.3);a.p('M64 66l4 6l-4 6l-4-6zM82 88l4 6l-4 6l-4-6zM62 94l4 6l-4 6l-4-6z',Au)}});a.line(S([[100,104],[80,116],[58,116],[49,100]],false),Au,3.500);
+// plaited mane: a row of knots
+for(let i=0;i<8;i++){const t=i/7,x=50+t*52,y=26+t*56-Math.sin(t*3.1)*6;a.form([[x-6,y],[x,y-6],[x+7,y-1],[x+4,y+7],[x-4,y+6]],['#ffffff','#c2c7cf','#707682'],{k:.4})}
+// saddle and girth
+a.p([[150,96,1],[164,96,1],[160,168],[150,168]],'#5b3416').p('M147 146h17v9h-17z',Au).p('M151 149h9v3h-9z','#5b3416');
+const sd=S([[126,98],[124,80],[128,64],[136,62],[142,76],[156,84],[176,84],[190,76],[196,58],[205,58],[206,78],[204,98],[190,106],[164,108],[140,106]]);a.form(sd,['#b9743c','#7c4420','#3b1c0a'],{k:.24});a.line(S([[136,66],[143,79],[157,87],[177,87],[192,79],[199,62]],false),Au,2,.9);
+a.p([[158,104],[176,104],[178,126],[170,136],[160,128]],'#8c5027').line('M168 130v10','#3b1c0a',3).line('M160 154q8 6 16 0l-3-14h-10z','#d9dde2',3);
+// head: ear, bridle, eye
+a.form([z.at(.0,.2),z.at(-.08,.4),[...z.at(-.02,.56),1],z.at(.14,.27)],G,{k:.3});
+a.line(S([z.at(.62,.15),z.at(.64,-.02),z.at(.62,-.18)],false),'#7a1620',4.500).line(S([z.at(.1,.27),z.at(.2,.02),z.at(.16,-.28)],false),'#7a1620',4.500).line(S([z.at(.2,.02),z.at(.45,-.02),z.at(.64,-.03)],false),'#7a1620',3.500);for(const q of[z.at(.2,.02),z.at(.64,-.03),z.at(.62,.12)])a.e(...q,3.200,3.200,Au);
+a.line(S([z.at(.8,-.12),[60,96],[92,100],[132,80]],false),'#7a1620',3);
+a.eye(...z.at(.36,.1),3.600,'#2c1c14');a.e(...z.at(.94,.0),2.600,1.700,'#33353c',-40);a.line(S([z.at(.98,-.1),z.at(.86,-.1)],false),'#4a4e57',1.500,.8);
 list.push({id:'war-horse',label:"Knight's horse",finish:'vinyl',w:290,h:240,svg:a.out()});
 }
-{ // ---- a green dragon asleep, curled like a cat: scales in rows, folded bat wings, small horns, tail round its nose, one curl of smoke (foil)
-// Checked: head resting on the coil, closed eyes, wings folded flat along the back with scalloped edges, the tail tip wraps the nose.
-const a=A(298,174);
-const g1='#5fae55',g2='#2f7a3e',g3='#1b4a28',g4='#b9e27a',cr='#e9d88c';
-// smoke curl above the nose
-a.line('M66 40Q48 32 56 22Q64 14 60 10','#d9d4c8',3,.6);
-// folded wing (behind the body)
-const wing=S([[120,52],[146,36],[160,42,1],[156,54],[172,50],[176,64],[168,70,1],[184,80],[170,92,1],[168,104],[150,110],[150,126],[128,124],[132,100]]);
-a.p(wing,a.lg(120,36,184,124,[g2,0],[g3,.6],['#0f2a18',1]));
-a.line('M134 112Q146 84 166 66M142 118Q158 96 176 80','#6fbf68',1.3,.6);
-// the long coil of the body
-const body=S([[60,96],[78,74],[106,62],[140,60],[176,66],[212,72],[240,86],[256,108],[258,132],[244,148],[216,156],[182,156],[150,150],[122,144],[96,140],[74,132],[62,116]]);
-a.p(furry(body,4.5,(x,y)=>1.2,1),a.lg(60,60,256,156,[g4,0],[g1,.4],[g2,.8],[g3,1]));
-a.clip(body,()=>{a.soft(110,84,36,12,'#d8f2a0',.7,-6).soft(190,144,50,12,'#0f2a18',.7,0).soft(240,110,14,24,g3,.6,0)});
-// scales in rows along the back and flank
-for(let r=0;r<3;r++){for(let c=0;c<6;c++){const x=100+c*22+(r%2)*11,y=80+r*20;a.line(`M${x-7} ${y}Q${x} ${y-8} ${x+7} ${y}`,'#143820',1.3,.55)}}
-// the tail curls round in front of the nose
-const tail=S([[248,118],[258,134],[240,150],[214,158,1],[190,162],[172,164],[160,158],[168,150],[192,152],[214,146],[232,140],[240,130]]);
-a.p(tail,a.lg(160,120,258,166,[g1,0],[g2,.5],[g3,1]));
-a.line('M246 128Q226 150 190 150','#6fbf68',1.2,.5);
-// front legs and paws under the chin
-const paw=S([[70,112],[82,108],[96,118],[98,132],[88,138],[72,136],[62,130],[64,120]]);
-a.p(paw,a.lg(62,108,98,138,[g4,0],[g1,.5],[g2,1]));
-a.line('M70 130L68 136M80 134L80 140M90 132L92 138','#143820',1.3,.8);
-// the head resting on the paws, facing left, eyes shut
-const head=S([[18,96],[34,84],[56,84],[74,96],[80,116],[68,132],[44,134],[24,124],[12,110],[12,102]]);
-a.p(furry(head,4,(x,y)=>1,1),a.lg(12,84,80,134,[g4,0],[g1,.4],[g2,.8],[g3,1]));
-a.clip(head,()=>{a.soft(38,96,20,8,'#d8f2a0',.7,-6).soft(44,126,26,8,'#0f2a18',.7,0)});
-// the muzzle and the lighter jaw
-a.p(S([[14,110],[22,104],[34,108],[44,116],[42,124],[24,124],[14,118]]),a.lg(14,104,44,124,[cr,0],['#d1c181',1]));
-// nostril and smoke wisp
-a.e(16,104,2.3,1.6,'#0f2a18',0,.9);
-// a sleeping eye: an arc with a lash
-a.line('M40 100Q48 106 56 99','#0f2a18',2.4,.95);
-a.line('M48 96Q50 92 54 92','#0f2a18',1,.8);
-// small horns sweeping back from the brow
-a.p(S([[34,84],[38,76],[44,66,1],[48,74],[50,84]]),a.lg(34,66,50,84,[cr,0],['#8a7a3a',1]));
-a.p(S([[54,88],[58,80],[62,72,1],[64,80],[62,90]]),a.lg(54,72,64,90,[cr,0],['#8a7a3a',1]));
-// bony ridge along the spine
-a.line('M80 74Q120 60 170 64Q210 70 232 84','#d1c181',1.4,.6);
-// a light rim
-a.line('M68 90Q70 80 100 70','#f4ffd8',1.2,.6);
+{ // ---- green dragon asleep: checked: curled like a cat, long-snouted head resting on its own tail, swept horns, folded bat wing with finger bones, spines down the back, scales in rows. Not a caterpillar: haunch, wing and neck all leave the mound
+const a=A(298,174),G=['#a6dd6c','#4c9a3d','#1a4a26'];
+const sc=(s,x0,y0,x1,y1,k,c)=>{let d='';for(let r=0,y=y0;y<y1;y+=k*.7,r++)for(let x=x0+(r%2)*k/2;x<x1;x+=k)if(inPoly(s.poly,x,y))d+=`M${n(x)} ${n(y)}q${n(k/2)} ${n(k*.75)} ${n(k)} 0`;a.line(d,c,1.300,.45)};
+// spines
+let sp='';for(const[x,y,g,h]of[[96,56,-125,13],[112,42,-118,15],[200,38,-80,15],[222,46,-62,15],[243,60,-45,14],[258,80,-25,13],[268,102,-8,11]]){const r=g/57.3,c=Math.cos(r),t=Math.sin(r);sp+=`M${n(x-t*8)} ${n(y+c*8)}L${n(x+c*h)} ${n(y+t*h)}L${n(x+t*8)} ${n(y-c*8)}Z`}a.p(sp,'#d9a63e').line(sp,'#8a5a1c',1.200,.7);
+const b=S([[72,92],[90,62],[118,42],[158,32],[204,36],[240,58],[264,92],[268,122],[252,146],[210,156],[150,158],[100,154],[72,138],[62,114]]);a.form(b,G,{k:.34,marks(){sc(b,60,34,270,150,15,'#1a4a26')}});
+const h=S([[172,92],[204,80],[236,92],[254,118],[248,144],[218,158],[182,156],[160,138],[158,112]]);a.soft(168,120,22,36,'#143a1e',.5);a.form(h,G,{k:.3,marks(){sc(h,155,84,255,150,14,'#1a4a26')}});
+// folded wing
+const w=S([[112,86],[122,52],[142,20],[156,5,1],[164,24],[196,16],[236,24],[272,44,1],[238,58],[236,78,1],[206,76],[196,100,1],[172,90],[146,104]]);a.soft(170,84,60,24,'#143a1e',.5);a.form(w,['#f0c56a','#c98032','#6b3713'],{k:.2});
+for(const p of[[[118,92,9],[134,50,8],[156,8,4]],[[154,14,5],[200,24,3.500],[268,44,2]],[[152,20,4.500],[196,46,3],[234,77,1.600]],[[148,28,4.500],[174,62,3],[195,98,1.600]]])a.form(a.limb(p),G,{k:.5});
+// neck coming forward, tail round the front
+const nk=a.limb([[132,84,58],[104,86,52],[88,106,46],[84,124,40]]);a.form(nk,G,{k:.32,marks(){sc(nk,56,56,150,140,13,'#1a4a26')}});
+const t=S([[262,96],[276,104],[290,128],[282,152],[254,166],[200,170],[130,170],[70,170],[34,168],[10,160],[6,154,1],[34,154],[80,152],[140,150],[200,148],[240,142],[256,124]]);a.clip(b,()=>a.soft(150,146,90,9,'#143a1e',.6));a.form(t,G,{k:.5,marks(){sc(t,10,104,290,168,13,'#1a4a26')}});
+a.form([[4,146,1],[18,146],[30,155],[34,162],[24,170],[6,171,1],[13,159]],['#f7d37a','#d9a63e','#8a5a1c'],{k:.3});
+// far horn, head, near horn
+a.form(a.limb([[86,86,11],[108,70,8],[122,48,2]]),['#fff3cf','#dcc48c','#8f7440'],{k:.5});
+const hd=S([[110,112],[106,92],[88,82],[70,84],[56,94],[40,100],[22,104],[12,114],[13,128],[24,138],[46,143],[72,148],[94,144],[106,132]]);a.clip(t,()=>a.soft(70,152,48,8,'#143a1e',.7));a.form(hd,G,{k:.3,marks(){sc(hd,78,86,112,144,11,'#1a4a26');a.soft(34,134,34,9,'#e6eaa0',.8,8)}});
+a.line(S([[15,127],[34,129],[58,132],[74,128]],false),'#173f20',2.200,.8);a.e(20,112,3,2,'#173f20',-30);a.line(S([[60,108],[69,114],[80,112],[86,105]],false),'#173f20',2.800).line('M64 112l-3 4M71 115l-1 5M78 113l2 4','#173f20',1.500,.8);a.line(S([[56,101],[68,95],[84,97]],false),'#cdf08f',3,.8);
+a.form(a.limb([[92,92,13],[118,82,9],[142,62,2]]),['#fff3cf','#e6cf98','#9a7d46'],{k:.5});a.form([[96,102],[110,98],[126,104,1],[114,114],[100,114]],['#f0c56a','#c98032','#6b3713'],{k:.3});
+// front claw under the chin
+a.form([[96,142],[116,140],[122,152],[112,160],[88,162],[82,154]],G,{k:.3});for(const x of[84,93,102])a.p([[x,154],[x+6,156],[x-3,165,1]],'#f3e3b4');
+// smoke
+a.line(S([[18,106],[12,92],[22,82],[30,72],[22,62],[28,52]],false),'#f2f4f4',6).line(S([[18,106],[12,92],[22,82],[30,72],[22,62],[28,52]],false),'#c7d0d2',2,.8);
 list.push({id:'dragon',label:'Green dragon asleep',finish:'foil',w:298,h:174,svg:a.out()});
 }
 { // ---- a king's crown: gold, red velvet inside, pearls, sapphires and rubies set in mounts, ermine band with black flecks (foil)
@@ -181,33 +151,15 @@ for(const [x,y] of [[36,70],[44,56],[66,40],[82,30],[100,30],[118,40],[138,56],[
 a.line('M36 66Q40 52 52 40','#ffffff',2,.9).line('M132 44Q144 56 146 70','#ffffff',1.6,.7);
 list.push({id:'crown',label:"King's crown",finish:'foil',w:182,h:144,svg:a.out()});
 }
-{ // ---- a painted heater shield, quartered blue and gold, a plain tower in the middle, iron rim and studs, a few dents (vinyl)
-// Checked: the outline is a heater (flat top, straight sides, point at the bottom), rim even all round, studs spaced evenly.
-const a=A(144,174);
-const blue='#2a4f9a',blueD='#152c5c',gold='#dcaa3a',goldD='#8a6418',iron='#4b535d',ironL='#a9b2bb',stone='#c9bda9',stoneD='#8c7f6a';
-const outer=S([[10,14],[72,8],[134,14],[136,92],[124,122],[98,148],[72,162],[46,148],[20,122],[8,92]]);
-a.p(outer,iron);
-const face=S([[16,20],[72,15],[128,20],[129,90],[118,116],[96,140],[72,154],[48,140],[26,116],[15,90]]);
-const q=(x,y,w,h,c)=>a.p(S([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]),c);
-a.p(face,blue);
-a.clip(face,()=>{
-  // gold top-right and bottom-left
-  a.p(S([[72,11],[129,16],[129,90],[72,90]]),a.lg(72,11,129,90,[gold,0],['#f0cb6a',.4],[goldD,1]));
-  a.p(S([[15,90],[72,90],[72,158],[48,144],[26,118]]),a.lg(15,90,72,158,[gold,0],[goldD,1]));
-  a.soft(44,40,30,20,'#7aa2e8',.45,0).soft(104,68,22,30,'#fff2b8',.45,0);
-});
-// the plain tower in the centre: a stone keep with merlons, brick courses and a blue arched door
-a.p(S([[54,58],[90,58],[90,116],[54,116]]),a.lg(54,58,90,116,['#e8dfcb',0],[stone,.5],[stoneD,1]));
-for(const x of [54,64,74,84]) a.p(S([[x,46],[x+6,46],[x+6,58],[x,58]]),stone);
-for(const y of [70,82,94]) a.line(`M54 ${y}L90 ${y}`,stoneD,1,.6);
-a.p(S([[66,116],[66,102,1],[72,94],[78,102],[78,116]]),blueD);
-// the rim: a band of iron round the edge with studs
-a.line('M14 16Q72 10 130 16','#2b313a',1,.5);
-for(const [x,y] of [[24,34],[44,26],[72,22],[100,26],[120,34],[26,62],[120,62],[22,96],[124,96],[34,122],[110,122],[50,142],[94,142],[72,152]]){a.e(x,y,3,3,ironL)}
-// dents, a scrape of light on the rim
-a.line('M96 26Q104 34 102 44','#2b313a',2,.6).line('M30 84Q36 92 34 102','#2b313a',1.8,.55);
-a.line('M18 40Q22 28 36 20','#ffffff',1.6,.7);
-a.p(S([[116,112],[124,108,1],[124,124],[118,118]]),'#0f1a2c','opacity=".25"');
+{ // ---- heater shield: checked: flat top, straight sides curving to a point, quartered blue and gold, iron rim with evenly spaced studs, one plain stone tower with three square teeth
+const a=A(144,174),o=k=>S([[8+k,10+k*.9,1],[72,6+k*.9],[136-k,10+k*.9,1],[136-k,70],[124-k*.9,112],[100-k*.5,146],[72,168-k*1.2,1],[44+k*.5,146],[20+k*.9,112],[8+k,70]]);
+a.form(o(0),['#d3d8dd','#7f878f','#363b42'],{k:.12});const s=o(11);
+a.clip(s,()=>{a.p('M0 0h72v80H0zM72 80h72v94H72z','#2f5fb8').p('M72 0h72v80H72zM0 80h72v94H0z','#eab13a');let d='';for(const x of[28,50,94,116])d+=`M${x} 10v150`;a.line(d,'#1b2a4a',1.200,.35);let g='';for(let i=0;i<20;i++){const x=R(20,124),y=R(20,140);g+=`M${n(x)} ${n(y)}v${n(R(8,20))}`}a.line(g,'#fff2c4',1,.3);a.line('M72 0v174M0 80h144','#f6ead0',3)});
+a.clip(s,()=>{for(const t of[44,34,24,14,7])a.line(s,'#0f1530',t,.1,`transform="translate(${-t*.36} ${-t*.42})"`);a.soft(44,40,34,40,'#fff',.35,-20)});
+const T=S([[46,50,1],[46,36,1],[56,36,1],[56,43,1],[67,43,1],[67,36,1],[77,36,1],[77,43,1],[88,43,1],[88,36,1],[98,36,1],[98,50,1],[92,58,1],[92,104,1],[100,112,1],[100,120,1],[44,120,1],[44,112,1],[52,104,1],[52,58,1]]);
+a.line(T,'#1a2036',4,.55);a.form(T,['#ffffff','#e3ded1','#8d8674'],{k:.2,marks(){a.line('M44 58h56M44 104h56M52 74h40M52 89h40M62 58v16M80 58v16M71 74v15M62 89v15M82 89v15','#8d8674',1.500,.7)}});a.p([[63,120,1],[63,100],[72,91],[81,100],[81,120,1]],'#3a3f55').p([[68,80,1],[68,68],[72,63],[76,68],[76,80,1]],'#3a3f55');
+const q=o(5.5).poly;for(let i=0;i<20;i++){const[x,y]=q[Math.round(i*q.length/20)%q.length];a.e(x,y,3.200,3.200,'#4a5058').e(x-.5,y-.6,2.300,2.300,'#c5ccd2').e(x-1,y-1.200,.9,.9,'#fff')}
+a.line(s,'#2a2e35',1.800,.7);a.line('M30 62l9 7M106 124l8-6','#f3f0e0',1.800,.6);
 list.push({id:'shield',label:'Painted shield',finish:'vinyl',w:144,h:174,svg:a.out()});
 }
 { // ---- a barn owl on a stone ledge, front view: heart-shaped white face, gold and grey speckled back, paper finish

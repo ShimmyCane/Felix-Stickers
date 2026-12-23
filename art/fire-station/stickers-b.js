@@ -1,6 +1,6 @@
 // Part b of the fire station set: a rolled hose, a fire axe, firefighter's boots, a brass bell, a hand radio, and a rescued kitten.
 // Look: node tools/build_set.js fire-station look b <folder>
-const {S,A,R,furry,flow,n}=require('../../tools/draw.js');
+const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
 { // ---- paper: a rolled canvas fire hose seen from above. Checked: a neat spiral with a thin seam between turns, the loose end running out to a brass coupling
 const a=A(190,170),cx=80,cy=84,canvas='#e9bd6f',seam='#6e4a1d';
@@ -27,32 +27,15 @@ a.e(184,84,3.5,9,'#f3d27e').e(184,84,1.8,5,'#3d2a0c');
 a.fur(disc,40,(x,y)=>Math.atan2(y-cy,x-cx)*57.3+90,4,'#fff3d2',.8,.22,{where:(x,y)=>Math.hypot(x-cx,y-cy)>22});
 list.push({id:'hose-reel',label:'Rolled fire hose',finish:'paper',w:190,h:170,svg:a.out()});
 }
-{ // ---- vinyl: fire axe lying at a slight angle. Checked: ash handle with a dark grip at the butt, a red painted head with a steel pick behind the eye and a steel bit crescent at the front
-const a=A(220,120);
-a.raw('<g transform="translate(-3 0) rotate(-7 110 62)">');
-// ash handle, pale and straight, a little thicker where it meets the head, with a dark grip wrap at the butt
-a.limb([[16,70,4.5],[50,68,6],[100,64,7.5],[120,62,8.5],[134,61,8.5]],'#b98a52');
-a.line('M24 67Q80 65 124 61','#7a4f2a',.9,.6).line('M28 71Q84 69 120 64','#e8c88f',1.6,.7);
-a.line('M48 67Q52 65 60 66M96 64Q104 62 112 63','#8a5a30',.8,.5);
-a.line('M14 70H30','#2a1c12',6.5,.9).line('M16 67.5H28','#5a4030',1,.6);
-// the head, traced as one piece: a pick out behind the eye, a red blade in front
-const H=S([[98,60,1],[112,50],[126,42],[138,36],[156,32],[170,30,1],[190,31],[206,38],[216,50],[220,62,1],[216,76],[206,86],[188,93],[172,95,1],[156,90],[142,82],[124,72],[108,66]]);
-a.p(H,a.lg(98,30,220,95,['#ef5a44',0],['#d33a28',.45],['#a3231a',.8],['#6e1510',1]));
-a.clip(H,()=>{a.soft(170,42,34,7,'#ffd5c8',.85,-6).soft(204,70,8,22,'#5a0f0a',.55).soft(118,52,14,8,'#ffb8a6',.5,0)
- .line('M124 46Q150 38 188 38','#ffb8a6',1.2,.5).line('M136 86Q164 94 206 82','#5a0f0a',1.4,.45)});
-// the pick: steel, bright along its top and dark under
-const pk=S([[98,60,1],[112,50],[126,42],[132,48],[122,64],[108,66]]);
-a.p(pk,a.lg(98,46,130,66,['#f2f5f8',0],['#b9c1c8',.5],['#5d656d',1]));
-a.line(S([[100,60],[112,52],[126,44]],false),'#ffffff',1,.8);
-// the bit: a steel crescent along the front edge, bright outside and dark inside
-const bit=S([[170,30,1],[196,33],[212,42],[220,62,1],[214,80],[202,88],[186,93],[172,95,1],[190,89],[206,80],[212,62,1],[204,42],[190,36]]);
-a.p(bit,a.lg(170,30,220,95,['#f4f7fa',0],['#a7afb7',.5],['#4f575f',1]));
-a.line(S([[196,35],[210,44],[217,58]],false),'#ffffff',1.2,.85);
-// steel collar where the handle enters the eye, with two rivets
-a.p(S([[126,38],[136,38],[138,84],[128,84]]),a.lg(126,0,138,0,['#8e9398',0],['#d7dce0',.4],['#4d5054',1]));
-a.e(131,46,1.8,1.8,'#2d1410').e(131,76,1.8,1.8,'#2d1410');
-a.e(176,52,2.2,2.2,'#2d1410').line('M172 52H180','#7a2018',.8,.6);
-a.raw('</g>');
+{ // ---- fire axe: checked: broad curved blade on one side of the handle, spike on the other, handle through the eye, swelling at the grip end. Not a screwdriver: the blade is the biggest part
+const a=A(220,120),d=[.93,.367],q=[-.367,.93],L=(u,v,k)=>k?[66+u*d[0]+v*q[0],37+u*d[1]+v*q[1],1]:[66+u*d[0]+v*q[0],37+u*d[1]+v*q[1]];
+const h=a.limb([[...L(-19,0),12],[...L(30,0),12],[...L(80,1),11],[...L(118,3),12],[...L(140,3),16],[...L(153,2),15]]);
+a.form(h,['#f3d29c','#cf9a58','#7c4e22'],{k:.6,marks(){let s='';for(let i=0;i<11;i++){const p=L(-10+i*15,R(-4,4));s+=`M${n(p[0])} ${n(p[1])}q10 3 20 8`}a.line(s,'#8a5a2a',1,.6);a.p([L(104,-14),L(108,14),L(170,14),L(170,-14)],'#2c2b2e').line([L(108,-9),L(111,12)],'#e9c13e',4)}});
+let g='';for(let i=0;i<5;i++){const p=L(118+i*7,-5),r=L(119+i*7,9);g+=`M${n(p[0])} ${n(p[1])}L${n(r[0])} ${n(r[1])}`}a.line(g,'#5c5b60',1.600,.9);
+const H=S([L(-12,-9,1),L(-7,-16),L(-1,-32,1),L(8,-17),L(13,-9,1),L(13,10),L(20,34),L(34,58,1),L(18,66),L(2,68),L(-15,65),L(-30,57,1),L(-19,33),L(-12,10)]);
+a.form(H,['#ff8068','#d8321f','#7a130c'],{k:.16,marks(){a.p([L(-40,48),L(-16,55),L(3,57),L(20,55),L(42,48),L(40,80),L(-40,80)],a.lg(...L(-20,50),...L(10,72),'#f7f9fa','#9aa5ad')).line(S([L(-28,51),L(-14,55),L(3,57),L(19,55),L(32,51)],false),'#5c656c',1.500,.7);a.p([L(-10,-20),L(-1,-36),L(10,-20)],'#b9c2c8');a.soft(...L(-8,24),7,22,'#ffc2b2',.8,20)}});
+a.line([L(-11,-8),L(12,-8)],'#7a130c',1.600,.6).line([L(-11,9),L(12,9)],'#7a130c',1.600,.6);a.e(...L(0,0),2.600,2.600,'#e8d2b0');
+a.p([L(-13,-6),L(-19,-6),L(-19,6),L(-13,6)],'#b98146');
 list.push({id:'fire-axe',label:'Fire axe',finish:'vinyl',w:220,h:120,svg:a.out()});
 }
 { // ---- vinyl: a pair of tall black rubber boots, one behind the other. Checked: yellow turnover bands, a pull strap at the back, a sole that reaches the toe

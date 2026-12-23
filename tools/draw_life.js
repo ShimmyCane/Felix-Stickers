@@ -5,6 +5,14 @@ module.exports = (Art, { S, R, mix, n, furry, inPoly }) => {
   // a limb: centre line [[x,y,width],...] to one outline
   const limb = pts => { const a = [], b = []; pts.forEach((p, i) => { const q = pts[Math.min(i + 1, pts.length - 1)], r = pts[Math.max(i - 1, 0)], l = Math.hypot(q[0] - r[0], q[1] - r[1]) || 1, nx = -(q[1] - r[1]) / l * p[2] / 2, ny = (q[0] - r[0]) / l * p[2] / 2; a.push([p[0] + nx, p[1] + ny]); b.unshift([p[0] - nx, p[1] - ny]); }); return S([...a, ...b]); };
   Art.prototype.limb = function (pts, paint) { const s = limb(pts); if (paint) this.p(s, paint); return s; };
+  /* a rounded solid: paints the outline with light from the upper left, then shades the inside of its lower right edge and lights the inside of its
+     upper left edge, following the real outline. col [lit, own, shade]; k = how far the shade reaches in (share of the smaller side, .3 round, .12 flat plate);
+     marks(){} paints surface detail between the colour and the edge shade, clipped */
+  Art.prototype.form = function (s, col, o = {}) { const sh = Array.isArray(s) ? S(s) : s, xs = sh.poly.map(p => p[0]), ys = sh.poly.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), k = (o.k ?? .3) * Math.min(x1 - x0, y1 - y0), [a, b, c] = col, q = o.q ?? 1, m = v => Math.round(v * 10) / 10;
+    this.p(sh, this.lg(x0 + (x1 - x0) * .3, y0, x0 + (x1 - x0) * .62, y1, [a, 0], [b, .42], [mix(b, c, .75), 1]));
+    this.clip(sh, () => { if (o.marks) o.marks(sh); const z = Math.min(x1 - x0, y1 - y0), D = z < 13 ? [[1.1, .3]] : z < 30 ? [[1.4, .2], [.7, .22]] : z < 64 ? [[1.6, .14], [1.1, .14], [.65, .14], [.3, .14]] : [[1.6, .1], [1.25, .1], [.95, .1], [.65, .11], [.4, .11], [.2, .11]], L = z < 13 ? [] : z < 30 ? [[.5, .4]] : z < 64 ? [[.8, .2], [.35, .25]] : [[.9, .15], [.6, .15], [.36, .15], [.16, .15]];
+      const id = this.id() + 'f', T = (l, col, e, f, g) => l.length ? `<g stroke="${col}">` + l.map(([t, op]) => `<use href="#${id}" stroke-width="${n(m(k * t))}" opacity="${n(Math.round(op * q * 100) / 100) === '0' ? .05 : String(Math.round(op * q * 100) / 100).replace(/^0/, '')}" transform="translate(${n(e * k * t * f)} ${n(e * k * t * g)})"/>`).join('') + '</g>' : '';
+      this.defs += `<path id="${id}" d="${sh.d}"/>`; this.raw(T(D, c, -1, .36, .42) + T(L, a, 1, .33, .4)); }); return sh; };
   const HEAD = { // along 0 (back of skull) to 1 (nose): top line, then under line; heights in head-lengths
     horse: [[0, .19], [.14, .24], [.34, .2], [.62, .13], [.85, .1], [.97, .07], [1.02, -.03], [.98, -.13], [.88, -.17], [.76, -.14], [.55, -.18], [.3, -.29], [.1, -.29], [-.03, -.16]],
     deer: [[0, .2], [.16, .27], [.36, .22], [.6, .12], [.85, .08], [.98, .05], [1.02, -.03], [.97, -.1], [.8, -.12], [.55, -.16], [.3, -.26], [.08, -.24], [-.03, -.1]],

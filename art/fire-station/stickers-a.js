@@ -36,23 +36,15 @@ for(const x of[60,250,276]){a.e(x,146,33,33,'#1b1c1f')}
 for(const x of[276,250,60]){a.wheel(x,146,27,{rim:['#f3f0ea','#aaa49a'],spokes:6})}
 list.push({id:'fire-engine',label:'Fire engine',finish:'vinyl',w:330,h:180,svg:a.out()});
 }
-{ // ---- firefighter's helmet, side view facing left. Checked: rounded shell with a raised comb standing above it from peak to back, broad peak flaring forward, neck flap hanging behind, plain silver badge, dark hem
-const a=A(190,140);
-const Y=['#ffea86','#f7bb1e','#c4860b','#6f4a05'];
-const flap=S([[150,100],[172,98],[180,110],[182,122],[178,132],[168,130,1],[158,126],[152,118],[146,108]]);
-a.p(flap,a.lg(146,98,182,132,[Y[1],0],[Y[2],.6],[Y[3],1]));
-a.line('M156 114Q168 122 180 118',Y[3],1.1,.55);
-const shell=S([[34,92],[26,76],[30,54],[42,38],[60,26],[84,20],[110,18],[134,22],[158,36],[174,58],[180,84],[176,102],[160,110],[110,114],[60,112],[42,104]]);
-a.p(shell,a.lg(40,18,170,114,[Y[0],0],[Y[1],.45],[Y[2],.82],[Y[3],1]));
-a.clip(shell,()=>{a.soft(78,50,30,12,'#fffbe0',.7,-25).soft(120,92,40,14,Y[3],.5,-4).soft(176,70,8,36,Y[3],.6).soft(52,84,10,24,'#fff1b0',.45,20)});
-const comb=S([[46,40],[50,28],[64,12],[88,6],[112,6],[136,10],[156,24],[166,40],[156,34],[136,22],[110,18],[84,22],[64,32],[54,44]]);
-a.p(comb,a.lg(46,6,166,44,[Y[0],0],['#fff6c8',.5],[Y[0],.8],[Y[1],1])).line(comb,Y[3],1.3,.75);
-a.line('M62 36Q82 14 112 12Q138 14 156 34',Y[0],1.6,.9).line('M66 30Q90 16 112 15',Y[3],.9,.4);
-const peak=S([[38,92],[20,94],[8,98],[6,106,1],[12,116],[34,120],[58,116],[66,104]]);
-a.p(peak,a.lg(6,92,66,120,[Y[0],0],[Y[1],.5],[Y[2],1])).line(S([[10,104],[36,108],[64,104]],false),Y[3],1.2,.7);
-const bd=S([[84,50],[106,48],[112,64],[96,80],[80,66]]);
-a.p(bd,a.lg(80,48,112,80,['#ffffff',0],['#cfd6dc',.5],['#6e7880',1])).line(bd,'#4f5860',1.2,.9).line(S([[89,56],[102,55],[106,65],[96,74],[86,65]]),'#ffffff',.8,.9);
-a.line('M44 104Q110 116 176 100',Y[3],2,.55);
+{ // ---- firefighter's helmet from the side: checked: domed shell, raised comb front to back, flared brim lower at the back, clear visor below the brim, badge, neck cloth. Not a cap: comb, visor and cloth
+const a=A(190,140),Y=['#ffe680','#f6b71c','#a5660a'];
+const cl=S([[98,92],[172,92],[180,108],[184,130],[164,135],[136,131],[108,133],[96,118]]);a.form(cl,['#6f7480','#434853','#1d2027'],{k:.18});a.line('M118 98q-4 18-2 32M138 98q0 18 2 32M158 98q6 16 8 34','#20232a',2.200,.6).line('M122 98q-4 18-2 32M142 98q0 18 2 32','#8f95a1',1.300,.6).line('M98 124q40-4 84 0','#e8e4a0',4,.9);
+const v=S([[22,88],[92,92],[96,104],[86,122],[62,133],[38,130],[24,118],[18,102]]);a.p(v,a.lg(20,90,90,130,['#e6f3f6',.0,.95],['#9cc4d0',.5,.9],['#5a8a9a',1,.95])).line(v,'#4c5c66',2.600);a.line('M30 98q2 18 16 26M40 98q2 14 10 20','#fff',4,.75);
+const s=S([[24,86],[26,62],[38,40],[60,24],[92,17],[124,22],[150,40],[163,64],[166,88],[130,94],[60,94]]);a.form(s,Y,{k:.3,marks(){a.soft(66,42,30,14,'#fff6c8',.9,-32);a.line('M60 26q-18 26-16 66M128 24q20 26 20 68','#b9770d',2,.5).line('M64 26q-18 26-16 66','#ffeea2',1.500,.8)}});
+const c=S([[34,52],[46,26],[70,10],[98,5],[130,10],[154,28],[168,56],[160,58],[146,40],[124,26],[96,20],[70,26],[50,40],[42,56]]);a.form(c,['#fff0a4','#f9c433','#a96c0c'],{k:.5});a.line('M44 44q20-30 54-32q38 0 60 34','#a96c0c',1.300,.6);
+const br=S([[6,98],[16,88],[34,82],[60,86],[110,87],[150,82],[170,84],[184,94],[182,104],[160,104],[110,100],[60,99],[20,105],[8,104]]);a.form(br,Y,{k:.5});a.line('M12 101q24-7 60-5q70 4 108 4','#8a5307',1.800,.6);
+const b=S([[62,42],[74,47],[86,42,1],[88,60],[83,72],[74,80,1],[65,72],[60,60]]);a.form(b,['#ffffff','#cfd4d9','#7a828c'],{k:.2});a.line(S([[65,48],[74,52],[83,48],[84,60],[80,69],[74,74],[68,69],[64,60]]),'#7a828c',1.400,.8);a.e(74,61,5,5,'#c43a2c');a.e(73,59.500,1.600,1.300,'#fff',0,.8);
+for(const x of[38,112,150])a.e(x,91,2.600,2.600,'#7a828c').e(x-.6,90.300,1,1,'#fff');
 list.push({id:'fire-helmet',label:"Firefighter's helmet",finish:'puffy',w:190,h:140,svg:a.out()});
 }
 { // ---- cast-iron fire hydrant. Checked: dome cap, red bonnet, barrel with rings, two side outlets with chained caps, bolted flange and base plate
@@ -103,44 +95,29 @@ a.line('M62 128Q84 132 106 118','#6e0f0c',1,.7);
 a.e(88,138,3,3,'#e4e6e8').e(87,137,1.2,1.2,'#ffffff',0,.9);
 list.push({id:'dalmatian',label:'Dalmatian dog',finish:'vinyl',w:210,h:240,svg:a.out()});
 }
-{ // ---- ladder truck, side view facing left. Checked: cab with a sloping bonnet, long body with rounded rear, three shutters, lattice ladder raised a little to the left from the turntable, basket at the tip, outrigger beam and pad at the rear, tandem rear wheels on one ground line
-const a=A(330,190);
-a.p(S([[10,130],[324,130],[328,140],[326,150],[300,156],[96,156],[66,156],[12,154],[6,144]]),'#2b2c30');
-const P0=[196,68],P1=[60,12];
-const dx=P1[0]-P0[0],dy=P1[1]-P0[1],Ln=Math.hypot(dx,dy),ux=dx/Ln,uy=dy/Ln,nx=-uy*6.5,ny=ux*6.5;
-const at=(t,s)=>[P0[0]+dx*t+nx*s,P0[1]+dy*t+ny*s];
-const N=11;let lat='';
-for(let i=0;i<N;i++){const p=at(i/N,1),q=at((i+1)/N,-1),r=at(i/N,-1),s=at((i+1)/N,1);lat+=`M${n(p[0])} ${n(p[1])}L${n(q[0])} ${n(q[1])}M${n(r[0])} ${n(r[1])}L${n(s[0])} ${n(s[1])}`}
-const rail=s=>{let d='';for(let i=0;i<=N;i++){const p=at(i/N,s);d+=(i?'L':'M')+n(p[0])+' '+n(p[1])}return d};
-a.e(196,70,18,7,'#30333a').e(196,68,15,5.5,'#8d969d').e(196,66.5,11,3.8,'#c9d0d5');
-a.line(lat,'#5d666d',2.6,.9).line(lat,'#d4dce1',1,.9);
-a.line(rail(1),'#5d666d',4.6).line(rail(-1),'#5d666d',4.6).line(rail(1),'#e8edf0',2.2).line(rail(-1),'#e8edf0',2.2);
-const bk=S([[46,6],[72,6],[74,14],[72,22],[46,22],[44,14]]);
-a.p(bk,a.lg(44,6,74,22,[SIL[0],0],[SIL[1],.5],[SIL[3],1])).line('M46 12H72M46 17H72M52 6V22M66 6V22','#4c545b',1.1,.9).line(bk,'#3e464d',1.2);
-const body=S([[112,137,1],[110,84],[116,74],[130,68],[200,66],[280,64],[312,66],[322,72],[328,86],[329,118],[326,134],[322,138,1]]);
-a.p(body,a.lg(0,64,0,138,[RED[0],0],[RED[1],.45],[RED[2],.85],[RED[3],1]));
-a.clip(body,()=>{a.soft(220,76,90,8,'#ff9a8c',.55).soft(300,120,30,20,RED[3],.5)});
-for(const x0 of[128,194,262]){const s=S([[x0,92,1],[x0+52,92,1],[x0+52,122,1],[x0,122,1]]);
- a.p(s,a.lg(x0,92,x0,122,[SIL[0],0],[SIL[1],.5],[SIL[2],1]));
- let d='';for(let y=96;y<122;y+=4)d+=`M${x0+2} ${y}H${x0+50}`;
- a.line(d,'#6b747b',1,.8).line(`M${x0} 92H${x0+52}`,'#4c545b',1.4);
- a.e(x0+26,107,2.2,2.2,'#3a4147')}
-const cab=S([[8,137,1],[6,120],[7,104],[14,92],[28,84],[38,70],[46,56],[54,44],[62,36],[74,32],[92,30],[106,34],[114,44],[116,137,1]]);
-a.p(cab,a.lg(0,30,0,137,[RED[0],0],[RED[1],.45],[RED[2],.85],[RED[3],1]));
-a.clip(cab,()=>{a.soft(40,116,30,20,RED[3],.5,0).soft(96,64,30,10,'#ffb3a6',.6,-8)});
-const ws=S([[12,100],[20,90],[32,80],[42,62],[50,48],[60,44],[66,46],[66,96],[36,102]]);
-a.p(ws,a.lg(20,44,66,102,['#eef8fb',0],['#9fcad8',.55],['#3e7083',1])).line(ws,'#2b2c30',1.6);
-const sw=S([[72,50],[92,40],[106,42],[110,88],[72,92]]);
-a.p(sw,a.lg(72,40,110,92,['#eef8fb',0],['#9fcad8',.55],['#3e7083',1])).line(sw,'#2b2c30',1.6);
-a.soft(84,56,8,4,'#ffffff',.85,-20).line('M90 92V130','#7d1a14',1.2,.8);
-a.p(S([[4,132],[22,132],[24,140],[18,146],[4,146]]),a.lg(4,132,24,146,[SIL[0],0],[SIL[2],1]));
-a.e(12,112,3.4,2.6,'#fff4c2');
-a.e(52,36,4,2.6,'#ffd34a').e(51,35,1.6,1,'#ffffff',0,.9);
-a.p(S([[298,122,1],[326,122,1],[328,132],[324,142,1],[298,142,1]]),a.lg(0,122,0,142,[RED[0],0],[RED[3],1]));
-a.limb([[314,140,6],[316,158,5],[318,166,4.5]],'#9aa2a8');
-a.p(S([[302,164,1],[326,164,1],[326,172,1],[300,172,1]]),'#2e3034');
-for(const x of[58,252,278])a.e(x,150,29,29,'#1b1c1f');
-for(const x of[278,252,58])a.wheel(x,150,22,{rim:['#f3f0ea','#aaa49a'],spokes:6});
+{ // ---- turntable ladder truck: checked: square modern cab, low flat deck with lockers, turntable at the rear, three-section lattice ladder resting over the cab with a rescue basket at its tip, outriggers down. Not the engine: low body, ladder is the largest thing
+const a=A(330,190),Rd=['#ff8269','#d6301f','#7f120c'],Si=['#ffffff','#c9d0d6','#6d7780'];
+// chassis and far outrigger
+a.p([[24,140,1],[318,140,1],[316,158,1],[26,158,1]],'#26272b');
+// deck with lockers
+const dk=S([[100,108,1],[316,108,1],[319,112],[319,148,1],[100,148,1]]);a.form(dk,Rd,{k:.3,marks(){a.p('M100 137h222v6H100z','#fff4d8');for(const x of[108,152,196,276]){a.p(`M${x} 114h${x===196?30:38}v20h${x===196?-30:-38}z`,a.lg(0,114,0,134,'#f2f5f6','#98a2aa'));let s='';for(let i=1;i<5;i++)s+=`M${x+1} ${114+i*4}h${x===196?28:36}`;a.line(s,'#7b858e',1,.8)}}});
+a.p('M100 104h216v5H100z','#8a9299').p('M100 104h216v2H100z','#e8edf0');
+// turntable
+a.form([[232,104,1],[236,92],[290,92],[294,104,1]],Si,{k:.3});a.form([[240,93,1],[246,66],[262,60],[280,66],[286,93,1]],Rd,{k:.25});a.form([[290,92,1],[291,68],[310,66],[314,92,1]],['#59616b','#343a43','#171a1f'],{k:.2});a.p('M294 72l14-1 1 12-15 1z','#a9d2e0');
+// ladder: three sections, pivot (268,72) to the tip (44,30)
+const sec=(x0,x1,h,c)=>{const Y=x=>74-(268-x)*.2,rail=o=>`M${n(x0)} ${n(Y(x0)+o)}L${n(x1)} ${n(Y(x1)+o)}`;let z='',k=0;for(let x=x0;x>x1+4;x-=11)z+=`M${n(x)} ${n(Y(x)+(k%2?-h:0))}L${n(Math.max(x1,x-11))} ${n(Y(Math.max(x1,x-11))+(k++%2?0:-h))}`;a.line(z,'#5f6972',2.600).line(z,c,1.300);for(const o of[0,-h])a.line(rail(o),'#4e5861',5.200).line(rail(o),c,3.200).line(rail(o-.8),'#fff',1,.8)};
+sec(196,48,11,'#b9c2c9');sec(238,100,15,'#d3dade');sec(284,150,20,'#eef1f3');
+a.form([[258,84],[268,72],[262,62],[270,56],[282,62],[280,78],[274,88]],['#8a929a','#59616a','#2a2f35'],{k:.3});a.e(270,70,5,5,'#dfe4e7').e(270,70,2,2,'#59616a');
+// basket
+a.p('M14 12h34v28H14z','#d6301f','opacity=".25"').line('M12 40h38M12 12h38M12 26h38M14 12v28M26 12v28M38 12v28M49 12v28','#7d1a10',4.200).line('M12 40h38M12 12h38M12 26h38M14 12v28M26 12v28M38 12v28M49 12v28','#f6a21e',2.400);
+// cab
+const cb=S([[20,150,1],[18,108],[24,76],[32,64],[42,60],[96,60,1],[100,66],[100,150,1]]);a.form(cb,Rd,{k:.24,marks(){a.p('M10 137h100v6H10z','#fff4d8')}});
+for(const w of[[[28,98,1],[33,71],[50,69,1],[50,99,1]],[[55,99,1],[55,69,1],[92,69,1],[92,99,1]]]){const s=S(w);a.p(s,a.lg(30,66,80,104,'#dff1f6','#5f97aa')).line(s,'#2a2c31',2.600)}a.line('M62 94l16-22M70 94l16-22','#fff',3.500,.6);
+a.line('M53 66v80M97 66v80','#7f120c',1.600,.7).line('M60 108h9','#eef1f3',3.200);a.form([[14,126],[24,124,1],[24,150,1],[13,148]],Si,{k:.3});a.e(24,117,4,5,'#fff3b8').line('M24 111v12','#9aa3aa',1.200);
+a.form([[60,60,1],[62,50],[78,50],[80,60,1]],['#8fc4ff','#2f74dd','#143c86'],{k:.3});a.line('M14 84v18','#26272b',5).line('M16 82l10-4','#26272b',2.400);
+for(const x of[58,214,262]){a.p([[x-28,150,1],[x-24,134],[x-10,126],[x+10,126],[x+24,134],[x+28,150,1]],'#1b1c1f');a.wheel(x,158,23,{spokes:8,rim:['#f4f1ea','#9d9a94'],spokeW:.12})}
+// outriggers
+for(const x of[134,304]){a.p(`M${x-6} 146h12v30h-12z`,a.lg(x-6,0,x+6,0,'#eef1f3','#7b858e')).p(`M${x-14} 176h28v7h-28z`,'#3a3f45').p(`M${x-6} 152h12v5h-12zM${x-6} 163h12v5h-12z`,'#e9a21c')}
 list.push({id:'turntable-ladder',label:'Ladder truck',finish:'vinyl',w:330,h:190,svg:a.out()});
 }
 { // ---- fire extinguisher, foil finish, painted in true colours: red cylinder, black valve head and squeeze handle, black hose with horn nozzle, round gauge, blank cream label

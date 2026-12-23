@@ -1,163 +1,68 @@
-const {S,A,R,furry,leaves,tuft,flow,mix}=require('../../tools/draw.js');
-const a=A(1200,1200);
-const rr=v=>Math.round(v*10)/10;
-// an ellipse as points, for S() shapes
-const ell=(x,y,rx,ry,n=12)=>{const p=[];for(let i=0;i<n;i++){const t=2*Math.PI*i/n;p.push([x+rx*Math.cos(t),y+ry*Math.sin(t)])}return p};
-
-// ---- 1. Sky: pale blue-cream, warm near the sun (upper left)
-a.raw(`<rect width="1200" height="1200" fill="${a.lg(0,0,0,470,['#a9d2e2',0],['#cfe6e6',.55],['#f4f4dc',1])}"/>`);
-a.soft(170,120,300,230,'#fffbe0',.95);
-
-// meadow ground under the far hedges, down to the bank
-a.p(S([[-20,425,1],[1220,425,1],[1220,1220,1],[-20,1220,1]]),a.lg(0,425,0,1200,['#d3e3a2',0],['#b2cd7e',.35],['#8fb262',.75],['#6f9649',1]));
-
-// far soft meadow: misty far trees y 380-430, then hedges along the meadow edge
-a.soft(600,410,700,30,'#f3f7d8',.8);
-a.farTrees(-10,1210,432,60,'#bcd6a8',.8);
-const hedge=(x0,x1,base,h,c)=>{const p=[[x0,base+4,1]];for(let x=x0;x<=x1;x+=90)p.push([x,base-h*R(.6,1)]);p.push([x1,base+4,1]);a.p(furry(S(p),9,4,.3),c,'opacity=".9"')};
-hedge(-20,640,432,30,'#8fb06a');
-hedge(560,1220,434,34,'#7fa35e');
-
-// 1b. two middle-distance trees, right side, bases y 470 and 490, different greens, 190 and 230 high
-a.tree(1000,470,190,['#4e7a3f','#6f9b4d','#9bbd6a','#c3d98a'],{far:.25});
-a.tree(1135,492,230,['#5b8a45','#7fa958','#a6c774','#cadf92'],{far:.1});
-
-// ---- 2. Pond: far shore gently wavy, near shore curving down to 1110 and up to the right
-const farShore=[[-10,522],[120,514],[260,518],[400,508],[540,514],[680,504],[820,512],[960,500],[1080,504],[1210,498]];
-const nearShore=[[1210,928],[1080,948],[960,990],[840,1040],[700,1080],[560,1100],[420,1110],[300,1082],[160,1020],[-10,960]];
-const water=[...farShore,...nearShore];
-const waterS=S(water);
-a.pool(water,['#dbe9e6','#bdd6cc','#a6c3a6','#8fa77a'],{bank:'#8f8a55',reflect:[[400,90,30,'#6f9650'],[1010,110,120,'#476f3a'],[1140,120,130,'#4f7a40']]});
-
-// 2b. two thin ripple rings where the water is still
-[[430,772,1],[300,840,.8]].forEach(([x,y,k])=>{
-  a.raw(`<ellipse cx="${x}" cy="${y}" rx="${16*k}" ry="${5*k}" fill="none" stroke="#f4fbef" stroke-width="2.5" opacity=".75"/>`);
-  a.raw(`<ellipse cx="${x}" cy="${y}" rx="${34*k}" ry="${10*k}" fill="none" stroke="#f4fbef" stroke-width="2" opacity=".5"/>`);
-});
-
-// grassy point on the left shore, where the willow stands
-const point=S([[-20,628,1],[90,640],[190,672],[258,708],[300,748],[262,776],[180,770],[80,772],[-20,790,1]]);
-a.p(point,a.lg(0,630,0,790,['#b7d27a',0],['#8fb35a',.5],['#6e9646',1]));
-a.soft(230,700,80,30,'#4f7a3e',.5);
-
-// ---- 3. Weeping willow, the landmark: limbs from y 350 up off the top, then the trunk
-const bark=['#b5a383','#8c7a5f','#5f5040'];
-a.branch([[190,380],[150,260],[100,140],[40,-20]],70,20,bark);
-a.branch([[205,380],[240,250],[280,120],[320,-20]],60,18,bark);
-a.branch([[180,370],[175,240],[185,120],[170,-20]],46,16,bark);
-a.branch([[200,380],[120,300],[60,260],[-10,240]],40,12,bark);
-a.trunk({x:190,base:700,top:350,w:110,lean:24,col:['#b8a585','#8a7559','#5b4b38']});
-
-// dark crown lobes behind; the limbs show through the gaps at the top
-const lobe=(x,y,r,c)=>a.p(furry(S(ell(x,y,r*1.15,r*.9,10)),10,6,.3),a.lg(x-r,y-r,x+r*.6,y+r,[mix(c,'#ffffff',.1),0],[c,1]));
-lobe(-10,200,90,'#35602d');
-lobe(60,70,100,'#3d6a33');
-lobe(230,20,100,'#43723a');
-lobe(400,60,100,'#3d6a33');
-lobe(520,170,80,'#44743a');
-lobe(120,190,100,'#3f6c35');
-lobe(300,200,100,'#46773c');
-lobe(460,260,80,'#3a6631');
-lobe(240,320,60,'#3d6a33');
-
-// the hanging branches: one strand is a thin curved line with narrow paired leaves on both sides
-const strand=(sx,sy,ex,ey,bow,len,N=5)=>{
-  const P=[];for(let i=0;i<=N;i++){const t=i/N;P.push([sx+(ex-sx)*t+bow*Math.sin(Math.PI*t),sy+(ey-sy)*t])}
-  let line='',lv='';
-  P.forEach((p,i)=>{line+=(i?'L':'M')+rr(p[0])+' '+rr(p[1])});
-  // a pair of narrow leaves at each node, hanging out and down
-  for(let i=1;i<=N;i++){
-    const p0=P[i-1],p1=P[i],g=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
-    for(const side of[1,-1]){
-      const q=g+side*R(.14,.3),l=len*R(.9,1.15)*(1-.15*(i/N));
-      lv+=`M${rr(p1[0])} ${rr(p1[1])}l${rr(Math.cos(q)*l)} ${rr(Math.sin(q)*l)}`;
-    }
-  }
-  return{line,lv};
-};
-const back={l:'',v:''},mid={l:'',v:''},front={l:'',v:''};
-const add=(g,s)=>{g.l+=s.line;g.v+=s.lv};
-// depth 1, dark, behind the trunk
-for(let i=0;i<16;i++){const sx=R(0,560),sy=R(40,160),ex=sx+R(-30,30)+(sx-190)*.06;add(back,strand(sx,sy,ex,R(420,600),R(-30,30),R(20,26),4))}
-// depth 2, middle green
-for(let i=0;i<16;i++){const sx=R(20,560),sy=R(60,220),ex=sx+R(-30,30)+(sx-190)*.05;add(mid,strand(sx,sy,ex,R(480,700),R(-30,30),R(24,30)))}
-// depth 3, bright yellow-green in front; a few tips reach the water
-for(let i=0;i<13;i++){const sx=R(60,520),sy=R(80,260),ex=sx+R(-30,30);add(front,strand(sx,sy,ex,R(560,760),R(-25,25),R(27,33)))}
-a.line(back.l,'#3f6a34',1.8,.9).line(back.v,'#4f7c3c',3.2,.9,'stroke-linecap="round"');
-a.line(mid.l,'#7fa04a',2,.95).line(mid.v,'#93b55a',3.4,.95,'stroke-linecap="round"');
-a.line(front.l,'#9cba4e',2,1).line(front.v,'#c4dd62',3.6,1,'stroke-linecap="round"');
-
-// ---- 4. Water lilies: eleven flat pads with a V notch, larger near; two groups; no flowers
-const padS=(cx,cy,rx,ry)=>{const p=[];for(let i=0;i<11;i++){const t=(100+34*i)*Math.PI/180;p.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}p.push([cx,cy+ry*.12,1]);return S(p)};
-const pads=[[640,690,30,14],[700,712,26,12],[668,724,21,10],[722,690,17,8],[622,716,17,8],
-            [820,850,46,20],[884,868,40,17],[850,892,34,15],[906,846,30,13],[796,884,26,12],[872,826,22,10]];
-pads.forEach(([x,y,rx,ry])=>{
-  const s=padS(x,y,rx,ry);
-  a.soft(x+rx*.08,y+ry*.3,rx*1.05,ry*.5,'#2f5a40',.35);
-  a.p(s,a.lg(0,y-ry,0,y+ry,['#b5d67f',0],['#7fa955',.55],['#4b7a3a',1]));
-});
-
-// ---- 5. Reeds and bulrushes on the right shore, 200-330 high, with brown velvet heads; yellow flag irises beside them
-const reed=(x,base,h,lean,hd)=>{
-  a.branch([[x,base],[x+lean*.4,base-h*.5],[x+lean,base-h]],6,1.2,['#a9be6e','#7f9a4a','#4f6a33']);
-  if(hd){
-    const tx=x+lean,ty=base-h,s=S(ell(tx,ty+14,5,19,12));
-    a.p(s,a.lg(tx-5,0,tx+5,0,['#9a6b40',0],['#6b4526',.6],['#3f2716',1]));
-    a.fur(s,14,90,5,'#b98a58',1.4,.55,{jit:30,gap:3});
-  }
-};
-reed(990,990,250,-20,1);
-reed(1012,978,320,14,0);
-reed(1062,984,300,20,1);
-reed(1098,962,330,-14,0);
-reed(1124,980,250,16,1);
-reed(1178,976,260,12,0);
-// thinner blades between the clumps
-const iris=(x,y,k)=>{
-  a.branch([[x,y+60*k],[x-6*k,y+30*k],[x,y]],5*k,1,['#a6bc68','#7d9a48','#4c6a30']);
-  [-50,0,50].forEach(d=>a.e(x,y-6*k,3.8*k,9*k,'#f2c631',d+20,1));
-  a.e(x,y-6*k,1.6*k,2.4*k,'#8a6a10');
-};
-iris(958,950,1);iris(934,972,.85);iris(1040,1002,.8);
-
-// ---- 6. Little wooden jetty from the lower right, out over the water on four posts
-const deckCorners=[[800,952],[1200,1010],[1200,1110],[800,978]];
-a.boards(deckCorners,7,['#c8ad86','#b39670','#8a6f52'],{dir:'across'});
-const posts=[[812,982,8,30],[930,1021,8,30],[1060,1064,9,36],[1186,1105,12,44]];
-posts.forEach(([x,y,w,h])=>{
-  a.p(`M${x} ${y+h}h${w}v${h*.6}h${-w}Z`,'#8c9aa0','opacity=".28"');
-  a.raw(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${a.lg(x,0,x+w,0,['#d9c8a6',0],['#9c8868',.5],['#5d4f3c',1])}"/>`);
-});
-
-// ---- 7. Foreground bank: rich grass, forget-me-nots, round stones, a rough flat log lower left
-a.soft(260,1150,420,80,'#587d3b',.5).soft(1040,1100,200,60,'#587d3b',.35);
-a.def('tf',tuft(13,60));
-const deckS=S(deckCorners);
-const logS=S([[118,1094],[170,1082],[260,1080],[340,1084],[404,1090],[414,1104],[400,1116],[330,1120],[250,1118],[160,1116],[116,1108]]);
-a.scatter(22,1000,[waterS,deckS,logS,[440,1110,760,1200]],(x,y,k,i)=>a.use('tf',x,y,k*1.05,['#86a850','#a2bf62','#6f9645'][i%3]));
-// grass on the willow point and at the foot of the trunk
-[[70,680],[120,700],[160,720],[230,742],[280,760],[30,760]].forEach(([x,y],i)=>a.use('tf',x,y,.55,['#8fb35a','#a2c06a'][i%2]));
-// forget-me-nots: five petals and a yellow eye, in small clusters
-const petal=t=>`M0 0Q${rr(Math.cos(t-.6)*6)} ${rr(Math.sin(t-.6)*6)} ${rr(Math.cos(t)*9)} ${rr(Math.sin(t)*9)}Q${rr(Math.cos(t+.6)*6)} ${rr(Math.sin(t+.6)*6)} 0 0Z`;
-let fm='';for(let i=0;i<5;i++)fm+=petal(i*1.2566);
-a.def('fm',fm);
-a.def('fc','M-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0Z');
-[[70,1040],[330,1150],[860,1060]].forEach(([cx,cy],c)=>{
-  for(let i=0;i<5;i++){
-    const x=cx+R(-22,22),y=cy+R(-12,12),k=.9+R(0,.5);
-    a.use('fm',x,y,k,['#7aa6e8','#8fb6ef','#6b96d8'][i%3]);
-    a.use('fc',x,y,k,'#f5d65a');
-  }
-});
-// round stones on the bank
-a.rock(40,1075,46,28);
-a.rock(1010,1135,46,28);
-
-// the rough flat log, lying on the bank
-a.soft(260,1122,160,16,'#2f4a22',.7);
-a.p(logS,a.lg(0,1080,0,1120,['#b59a72',0],['#8c7254',.5],['#5b4632',1]));
-a.clip(logS,()=>{let d='',e='';for(let i=0;i<12;i++){const x=R(130,400),y=R(1086,1114),t=`M${rr(x)} ${rr(y)}q${rr(R(20,40))} ${rr(R(-3,2))} ${rr(R(50,80))} ${rr(R(-4,2))}`;i%3?d+=t:e+=t}a.line(d,'#3f3224',2.5,.55).line(e,'#d3bb92',2,.6)});
-a.p(S([[150,1082],[260,1077],[340,1081],[300,1088],[220,1086],[160,1090]]),'#8fb85a','opacity=".8"');
-a.e(120,1100,11,14,'#d7bc8a');a.e(120,1100,6,8,'#b8925f');a.e(120,1100,2,3,'#8a6a42');
-
+// Under the willow: early summer, sun from the upper left. The far bank and its trees are really mirrored in the water; the willow is a dome of hanging curtains in three depths.
+const {S,A,R,furry,leaves,tuft,flow,mix,n}=require('../../tools/draw.js');
+const a=A(1200,1200),r=Math.round;
+// 1. sky, sun glow, far country
+a.raw(`<rect width="1200" height="620" fill="${a.lg(0,0,0,520,['#a9d3e6',0],['#cfe6e6',.5],['#f4f1d8',1])}"/>`);
+a.soft(620,150,620,330,'#fffbe6',.85);a.cloud(840,196,300,62,{shade:'#cfdde2'}).cloud(1100,120,210,40,{shade:'#d3dfe4',op:.8}).cloud(640,268,170,26,{shade:'#dbe4e2',op:.75});
+const WY=512;
+a.sym('tr',()=>a.tree(0,0,236,['#4f7f42','#78a452','#a6c86c','#d9e795'],{far:.08}));
+const far=()=>{a.ridge(-20,1220,452,74,'#bcd3cf',{peaks:4});a.ridge(-20,1220,462,48,'#a9c7ae',{peaks:6});
+ a.farTrees(-30,1240,470,56,'#a8c698',.85);a.farTrees(-30,1240,484,42,'#8bb077',.9);
+ a.land([[-20,474],[260,466],[560,478],[860,466],[1220,478]],['#e3ecab','#bcd384','#93b661'],{bottom:WY+4,blades:36,mottle:5,horizon:440});
+ a.place('tr',806,500,.74,{flip:1,op:.82});a.place('tr',1010,504,1);
+ for(const[x,w,h]of[[560,60,26],[640,44,20],[905,54,24],[1130,70,34],[470,46,18]]){const s=S([[x-w,WY,1],[x-w*.8,WY-h*.7],[x-w*.3,WY-h],[x+w*.3,WY-h*.92],[x+w*.85,WY-h*.55],[x+w,WY,1]]);a.p(furry(s,7,4,.3),a.lg(0,WY-h,0,WY,'#b4cf7c','#6f9a52'))}};
+// 2. water: mirror first, then the colour of depth over it
+a.raw(`<rect y="${WY}" width="1200" height="700" fill="${a.lg(0,WY,0,1150,['#e9efda',0],['#c5ddd3',.22],['#94bcab',.55],['#5f8f7c',1])}"/>`);
+a.reflect(WY,far,{op:.62,squash:.95});
+a.p(`M-20 ${WY}H1220V1220H-20Z`,a.lg(0,WY,0,1100,['#dbe8d8',0,.05],['#8fb9a8',.45,.6],['#4f8270',1,.95]));
+a.soft(720,640,420,70,'#fdfbe2',.55).soft(640,850,330,90,'#d9ecdf',.5).soft(1080,900,240,120,'#3f6f58',.45).soft(180,860,420,170,'#2f5f48',.6);
+a.line(S([[-20,WY],[240,WY-2],[520,WY+2],[860,WY-1],[1220,WY+1]],false),'#6f8a52',3.500,.7);a.line(`M-20 ${WY+4}H1220`,'#f6f5dc',2,.7);
+{let l='',d='';for(let i=0;i<50;i++){const y=R(530,1080),k=(y-500)/600,x=R(240,1180),w=R(24,110)*(.4+k),h=.7+k*2;const t=`M${r(x)} ${r(y)}q${r(w/2)} ${n(-h)} ${r(w)} 0q${r(-w/2)} ${n(h)} ${r(-w)} 0`;i%3?l+=t:d+=t}a.p(l,'#f7faea','opacity=".6"').p(d,'#3c6a58','opacity=".4"')}
+const ring=(x,y,k)=>{for(const[q,o]of[[1,.8],[.62,.7],[.3,.8]])a.raw(`<ellipse cx="${x}" cy="${y}" rx="${n(64*k*q)}" ry="${n(13*k*q)}" stroke="#f4f9ec" stroke-width="${n(1.4+k)}" opacity="${o}"/>`);a.raw(`<ellipse cx="${x}" cy="${y+3}" rx="${n(64*k)}" ry="${n(13*k)}" stroke="#3f6f5c" stroke-width="1.500" opacity=".4"/>`)};
+ring(470,846,.9);ring(560,700,.55);
+// 3. grassy point with the willow
+a.soft(230,800,420,40,'#1f4a36',.6);
+a.land([[-20,694],[90,682],[210,690],[320,714],[396,742],[452,782]],['#cfe08a','#8fb557','#4f7d38'],{bottom:800,blades:50,mottle:4,horizon:500});
+a.p(furry(S([[-20,790,1],[120,798],[260,798],[380,792],[456,780,1],[400,802],[260,812],[100,810],[-20,804,1]]),9,5,.3),'#6b5a3a');
+const dome=(cx,cy,rx,ry,x)=>{const u=(x-cx)/rx;return cy-ry*Math.sqrt(Math.max(0,1-u*u))};
+// curtains: soft hanging masses behind the single strands
+const curtain=(x,top,w,len,c,op)=>{const p=[[x-w*.5,top+len*.12]],m=7;p.push([x-w*.28,top],[x+w*.28,top],[x+w*.5,top+len*.12],[x+w*.54,top+len*.6]);for(let i=0;i<=m;i++)p.push([x+w*.5-w*i/m,top+len*(i%2?.82:1)*R(.9,1.05),1]);p.push([x-w*.54,top+len*.6]);a.p(S(p),a.lg(0,top,0,top+len,[c,0,1],[c,.55,.9],[c,1,.1]),`opacity="${op}"`)};
+for(const[x,l]of[[-20,560],[70,600],[160,560],[250,600],[330,520]])curtain(x,dome(210,240,470,330,x)+40,140,l,'#3f6f38',.75);
+for(let i=0;i<34;i++){const x=-30+i*19+R(-6,6),t=Math.max(-10,dome(210,250,460,330,x)+30);a.strand(x,t,R(480,640)*(x>480?.72:1),i%2?'#356233':'#4a7a3b',{op:.9,wide:1.15})}
+const bk=['#c3ab84','#86704f','#46382a'];
+a.trunk({x:196,base:716,top:250,w:112,lean:16,col:bk});
+a.branch([[200,470],[110,320],[10,190],[-60,150]],56,18,bk);a.branch([[196,420],[180,260],[120,110],[100,-20]],52,18,bk);a.branch([[216,450],[270,290],[360,170],[470,110]],54,12,bk);a.branch([[232,470],[330,350],[440,290],[540,280]],38,8,bk);a.branch([[206,400],[236,220],[260,60],[262,-20]],46,16,bk);
+a.p(furry(S([[96,712],[140,700],[200,712],[262,700],[320,716],[300,730],[190,736],[110,730]]),8,9,.4),'#7fa84c');
+// crown: broken masses of leaf, then middle and bright strands
+a.foliage([[0,60,1.25],[130,20,1.2],[260,20,1.2],[390,60,1.1],[480,130,.9],[90,140,1],[220,130,1],[340,170,.9],[-20,190,1]],['#39683a','#5c8f43','#86b451','#b9d66c'],{dense:1});
+for(let i=0;i<40;i++){const x=-24+i*14.400+R(-7,7),t=Math.max(-10,dome(210,260,450,330,x)+R(20,130));if(x>150&&x<262&&i%3)continue;a.strand(x,t,R(380,600)*(x>450?.7:1),i%2?'#6a9c43':'#82b04c',{op:.96,wide:1.2})}
+for(let i=0;i<30;i++){const x=-10+i*19+R(-8,8),t=Math.max(-10,dome(210,270,430,330,x)+R(20,170));if(x>140&&x<270&&i%4)continue;a.strand(x,t,R(300,520)*(x>440?.72:1),i%2?'#b3d35f':'#cfe47d',{wide:1.05})}
+// 4. lily pads
+const pad=(x,y,k,g)=>{const w=54*k,h=17*k,p=[];for(let i=0;i<=14;i++){const t=(g+18+i*(324/14))/57.3;p.push([x+Math.cos(t)*w,y+Math.sin(t)*h])}const s=S([[x,y,1],...p.map((q,i)=>i===0||i===14?[...q,1]:q)]);a.soft(x+4*k,y+8*k,w*1.1,h*.9,'#264f3c',.6);a.p(s,a.lg(x-w,y-h,x+w,y+h,'#c0dc84','#7fae55','#4b7f40'));let d='';for(let i=1;i<14;i+=2)d+=`M${n(x)} ${n(y)}L${n(x+(p[i][0]-x)*.86)} ${n(y+(p[i][1]-y)*.86)}`;a.line(d,'#4b7f40',n(1.100*k),.5);a.line(S(p.slice(6,13),false),'#e9f3b6',n(1.800*k),.8)};
+for(const q of[[640,676,.55,30],[706,690,.62,200],[668,706,.6,100],[752,712,.66,330],[600,700,.5,160],[828,820,.95,20],[930,836,1.05,190],[866,862,1.15,120],[760,858,1,300],[980,884,1.200,60],[900,908,1.150,240]])pad(...q);
+// 5. reeds and bulrushes at the right shore, with their reflection of dark
+a.soft(1120,960,210,60,'#234a38',.6);
+const blade=(x,y,h,b,w)=>`M${n(x-w)} ${n(y)}Q${n(x+b*.2-w)} ${n(y-h*.6)} ${n(x+b)} ${n(y-h)}Q${n(x+b*.2+w)} ${n(y-h*.55)} ${n(x+w)} ${n(y)}Z`;
+for(const[c,m,h0,h1]of[['#3f6f3c',26,200,380],['#6a9a48',26,170,350],['#a4c864',20,120,300]]){let d='';for(let i=0;i<m;i++){const x=R(985,1210);d+=blade(x,R(930,975)+(x-985)*-.05,R(h0,h1)*(.62+.38*Math.min(1,(x-985)/90)),R(-46,40),R(3,6))}a.p(d,c)}
+for(const[x,h,b]of[[1030,300,-10],[1078,370,8],[1118,330,-6],[1160,400,10],[1192,340,4]]){a.line(`M${x} 955Q${x} ${955-h*.6} ${x+b} ${955-h}`,'#6f8f48',5);a.p(S([[x+b-9,955-h+60],[x+b-9,955-h+8],[x+b,955-h-2],[x+b+9,955-h+8],[x+b+9,955-h+60],[x+b,955-h+68]]),a.lg(x+b-9,0,x+b+9,0,'#b07a48','#7a4826','#472413'));a.line(`M${x+b} ${955-h-2}v-26`,'#8fae5c',3)}
+// yellow flag irises
+a.sym('ir',()=>{a.p('M0 0C-4-10-16-14-24-6C-20 6-8 10 0 2C8 10 20 6 24-6C16-14 4-10 0 0Z','#f0c22e').p('M0 0C-10-8-10-24 0-30C10-24 10-8 0 0Z','#ffe06a').p('M0 2C-8 8-8 22 0 26C8 22 8 8 0 2Z','#f7d145').line('M0 6v12','#a8701a',2.500)});
+for(const[x,y,k]of[[1002,800,.8],[1048,770,.9],[1016,858,.95],[1096,806,.9]]){a.line(`M${x} ${y+16}Q${x-4} ${y+90} ${x+6} 960`,'#5c8c42',4.500);a.place('ir',x,y,k)}
+// 6. jetty
+for(const[x,y,h]of[[812,966,70],[900,1000,70],[1010,1050,76],[1120,1100,80]]){a.p(`M${x-9} ${y}h18v${h}h-18z`,a.lg(x-9,0,x+9,0,'#c9b89a','#8a785c','#54462f'));a.soft(x,y+h,26,7,'#1f4434',.7);a.line(`M${x-12} ${y+h+2}h24`,'#e6efdc',2,.6)}
+a.soft(980,1100,260,34,'#1f4434',.5);
+a.boards([[790,948],[842,930],[1230,1012],[1230,1118]],17,['#e6d6b6','#bfa680','#7f6847'],{dir:'down',gap:.09,grain:0});
+{const q=[[790,948],[842,930],[1230,1012],[1230,1118]];const L=(p,z,t)=>[p[0]+(z[0]-p[0])*t,p[1]+(z[1]-p[1])*t];a.b=a.b;const B=(m)=>{};let u=0;const cuts=[0];for(let i=1;i<=13;i++)cuts.push(Math.pow(i/13,1.35));
+ for(let i=0;i<13;i++){const t0=cuts[i],t1=cuts[i+1]-.004,p=[L(q[0],q[3],t0),L(q[1],q[2],t0),L(q[1],q[2],t1),L(q[0],q[3],t1)],k=R(-.15,.15),c=k>0?mix('#c9b28c','#ead9b8',k*4):mix('#c9b28c','#8f7654',-k*3);a.p(S(p.map(z=>[...z,1])),a.lg(...p[0],...p[1],mix(c,'#6f5a3c',.12),mix(c,'#fff2d2',.35)));let d='';for(let j=0;j<4;j++){const v=R(.1,.9),A=L(p[0],p[3],v),Z=L(p[1],p[2],v);d+=`M${n(A[0]+4)} ${n(A[1]-1)}L${n(Z[0]-4)} ${n(Z[1]+1)}`}a.line(d,'#7f6847',1.200,.45);a.line([[...p[3]],[...p[2]]].reduce((o,z,j)=>o+(j?'L':'M')+n(z[0])+' '+n(z[1]),''),'#4a3a26',n(1.500+2.500*t1),.8);for(const v of[.1,.9]){const A=L(L(p[0],p[1],v),L(p[3],p[2],v),.5);a.e(A[0],A[1],1.200+2*t1,1+1.200*t1,'#5a4a34')}}
+ a.p('M790 948L1230 1118V1134L790 958Z',a.lg(0,950,0,1130,'#8a7150','#54432c'))}
+// 7. near bank
+a.land([[-20,986],[90,1010],[210,1060],[340,1096],[470,1112],[620,1108],[780,1096],[940,1110],[1080,1140],[1220,1136]],['#d2e288','#8bb552','#3f6f2e'],{blades:120,fringe:26,step:7,horizon:760,mottle:7});
+a.p(S([[60,1118],[120,1096],[260,1088],[372,1096],[398,1112],[392,1140],[360,1152],[200,1156],[90,1150],[62,1138]]),a.lg(0,1088,0,1156,'#c4ab82','#8a7150','#4a3a28'));{let d='',l='';for(let i=0;i<22;i++){const y=R(1098,1148),x=R(84,330);d+=`M${r(x)} ${r(y)}q${r(R(14,30))} ${r(R(-4,3))} ${r(R(34,64))} 0`;l+=`M${r(x+6)} ${r(y-4)}q14-3 30 0`}a.line(d,'#4a3a28',2.200,.6).line(l,'#ead3a6',1.600,.6)}
+a.e(386,1124,17,26,a.lg(370,1100,400,1150,'#efdcb4','#c4a474'),8);a.raw('<g stroke="#8a6b42" stroke-width="1.500" opacity=".7"><ellipse cx="386" cy="1124" rx="11" ry="18"/><ellipse cx="386" cy="1124" rx="5" ry="9"/></g>');a.p(furry(S([[96,1104],[160,1090],[250,1086],[300,1094],[250,1104],[160,1106]]),7,5,.3),'#8fb54e');
+a.rock(560,1166,74,40,{moss:'#9ab85a'});a.rock(622,1176,46,26);a.rock(1130,1186,96,52,{moss:'#9ab85a'});
+a.sym('fg',()=>{for(let i=0;i<13;i++){const x=R(-30,30),y=R(-14,14);a.p([0,72,144,216,288].map(g=>`M${n(x)} ${n(y)}m${n(Math.cos(g/57.3)*3.6)} ${n(Math.sin(g/57.3)*3.2)}m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0`).join(''),i%3?'#7fa6e0':'#a9c4f0');a.e(x,y,1.600,1.600,'#ffe680')}});
+a.def('tf',tuft(15,74));for(const[x,y,k,f]of[[30,1120,1.200],[450,1196,1.300],[700,1190,1.100],[830,1200,1.400],[960,1190,1.100],[1040,1204,1.300],[250,1204,1.200],[20,1210,1.500]]){a.use('tf',x,y,k,'#4f8238').use('tf',x+8,y+4,k*.8,'#a9cc62')}
+for(const[x,y,k]of[[480,1150,1],[728,1150,1.100],[900,1160,1.200],[150,1190,1.200],[330,1186,1],[660,1136,.8],[1010,1172,1]])a.place('fg',x,y,k);
+// a few near strands across the top corner, brightest of all
+for(const[x,l]of[[20,470],[62,390],[330,360],[372,420],[418,340]])a.strand(x,-10,l,'#dcec90',{wide:1.4});
 module.exports=a;

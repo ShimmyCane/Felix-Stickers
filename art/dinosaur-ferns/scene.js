@@ -1,105 +1,55 @@
-const {S,A,R,furry,leaves,tuft,flow,mix}=require('../../tools/draw.js');
-const a=A(1200,1200);
+// Late Cretaceous river valley, warm haze, light from the upper left. No grass: moss, mud and ferns. One tree fern, one monkey puzzle and one fern clump are drawn well and placed many times, paler with distance.
+const {S,A,R,furry,leaves,tuft,flow,mix,n,inPoly}=require('../../tools/draw.js');
+const a=A(1200,1200),r=Math.round;
+// 1. sky
+a.raw(`<rect width="1200" height="620" fill="${a.lg(0,0,0,560,['#8fc0cf',0],['#cfdcc8',.5],['#fbe6bd',.85],['#fbdcae',1])}"/>`);a.soft(260,240,460,330,'#fff3cc',.95).soft(260,240,130,120,'#fffbe8',.9);a.streak(980,110,460,30,'#fdf0d8',.6).streak(620,70,320,16,'#fdf0d8',.4);
+// 2. volcano: long concave slopes, gullies, a wide broken crater
+{const v=S([[470,560,1],[570,520],[650,452],[712,360],[748,282],[762,252,1],[782,260],[806,254],[830,262],[850,252,1],[868,286],[912,366],[984,452],[1080,516],[1220,552,1],[1220,570,1],[470,570,1]]);
+ a.soft(830,150,190,46,'#f3ead8',.75).soft(920,112,220,50,'#efe6d8',.65).soft(1050,86,240,46,'#efe6d8',.5).soft(808,214,56,44,'#f6eede',.85).soft(806,240,40,14,'#ffd0a0',.8);
+ a.p(v,a.lg(620,250,960,560,['#c3d6c8',0],['#9fbdb6',.45],['#7fa3a4',1]));a.clip(v,()=>{let d='',l='';for(let i=0;i<17;i++){const t=i/16*2-1,x=806+t*40,X=806+t*330,y=520+R(-20,40);d+=`M${r(x)} ${r(262+R(0,30))}Q${r(806+t*88)} ${r(400)} ${r(X)} ${r(y)}`;l+=`M${r(x-6)} ${r(266+R(0,40))}Q${r(798+t*88)} 400 ${r(X-16)} ${r(y-20)}`}a.line(d,'#6b9196',5,.35).line(l,'#e6ead2',4,.4);a.soft(690,470,120,100,'#e3ead0',.5).soft(960,470,150,110,'#6b9196',.4);a.soft(840,560,420,60,'#fbe6c4',.85)});
+ a.p(S([[762,252,1],[782,260],[806,254],[830,262],[850,252,1],[828,270],[806,264],[784,270]]),'#7a8f8c')}
+// jungle hills with mist between them
+const hill=(y,h,c0,c1,sd,op)=>{const p=[];for(let x=-20;x<=1220;x+=62)p.push([x,y-h*(.45+.4*Math.sin(x/170+sd)+R(-.12,.16))]);const s=S([[-20,y+70,1],...p,[1220,y+70,1]]);a.p(furry(s,9,(q,z)=>z>y+40?0:7,.3),a.lg(0,y-h,0,y+30,c0,c1),`opacity="${op}"`)};
+hill(520,70,'#a9c4b0','#cfd8b8',.6,.95);a.soft(500,530,620,26,'#fdf0d0',.8);hill(548,58,'#86ab8a','#b9cba0',2.1,1);a.soft(760,556,600,22,'#fdf0d0',.75);
+// 4. ground, laid in rolls
+a.land([[-20,556],[200,566],[420,556],[640,560],[900,554],[1220,566]],['#d9d79a','#b0b66f','#8c9a55'],{blades:0,bottom:760,mottle:6});
+// 3. river: paler water far off, mud flats inside each bend
+const riv=S([[660,548,1],[676,548,1],[664,566],[640,590],[600,622],[596,652],[660,690],[742,726],[776,770],[748,826],[668,880],[640,940],[664,1010],[700,1090],[720,1220,1],[180,1220,1],[250,1090],[340,990],[452,900],[560,826],[600,776],[580,734],[532,690],[512,650],[536,612],[604,582],[646,562]]);
+const mud=S([[652,552,1],[684,552,1],[664,594],[634,628],[650,656],[720,682],[806,718],[850,776],[826,850],[772,900],[790,980],[838,1070],[860,1220,1],[70,1220,1],[150,1100],[268,990],[400,884],[520,812],[540,770],[520,738],[476,700],[462,650],[500,604],[590,578]]);
+a.land([[-20,632],[160,618],[330,640],[470,652],[640,668],[860,652],[1040,630],[1220,646]],['#c9cf84','#93a457','#6f8542'],{blades:0,bottom:1215,depth:380,mottle:8,horizon:520});
+a.p(furry(mud,14,5,.2),a.lg(0,560,0,1220,['#ddc79c',0],['#bf9f72',.4],['#8f6d48',1]));
+a.soft(690,556,260,20,'#fdf0d0',.8);a.clip(mud,()=>{a.net([[760,840],[900,880],[900,1200],[660,1200],[640,900]],54,'#7a5a3a',2,.4,{flat:.5});let d='',l='';for(let i=0;i<40;i++){const y=R(600,1200),k=(y-540)/640,x=R(80,860),w=R(30,90)*(.3+k);d+=`M${r(x)} ${r(y)}q${r(w/2)} ${n(-3-4*k)} ${r(w)} 0`;l+=`M${r(x+4)} ${r(y+4)}q${r(w/2)} ${n(-3-4*k)} ${r(w*.9)} 0`}a.line(d,'#7d5c3c',2,.35).line(l,'#f7e6c0',1.800,.45)});
+a.line(riv,'#5f4a32',9,.55);a.p(riv,a.lg(0,560,0,1210,['#fdeecb',0],['#d9e2cc',.2],['#a3c9c4',.55],['#6da3a6',1]));
+a.clip(riv,()=>{a.line(riv,'#3f5f58',30,.35);a.soft(560,660,70,40,'#fff6dc',.8).soft(700,770,90,40,'#fff6dc',.7).soft(420,1080,190,80,'#fdf0d0',.6).soft(300,1190,240,60,'#3f7a7c',.5).soft(560,900,90,60,'#4f8a88',.35);let d='',l='';for(let i=0;i<46;i++){const y=R(590,1200),k=(y-540)/640,x=R(200,760),w=R(24,90)*(.3+k);const t=`M${r(x)} ${r(y)}q${r(w/2)} ${n(-1-3*k)} ${r(w)} 0q${r(-w/2)} ${n(1+3*k)} ${r(-w)} 0`;i%3?l+=t:d+=t}a.p(l,'#fdf8e4','opacity=".65"').p(d,'#3f7074','opacity=".4"')});
+// ---- plants drawn once
+a.sym('tf',()=>{a.trunk({x:0,base:0,top:-250,w:32,flare:.7,lean:-16,col:['#a8835a','#6f5038','#3a281c']});let d='';for(let i=0;i<26;i++){const y=-10-i*9;d+=`M${n(-16-y*.0)} ${y}l${n(R(8,14))} -7l${n(R(8,14))} 6`}a.line(d,'#2f2018',3,.6);const c=[-16,-252];for(const[g,l,k]of[[-172,175,0],[-150,190,0],[-30,190,0],[-8,175,0],[-128,170,0],[-52,170,0]])a.frond(c[0],c[1],l,g,'#3f6b34',{bend:62,pairs:15});for(const[g,l]of[[-162,165],[-18,165],[-140,180],[-40,180],[-108,150],[-74,150]])a.frond(c[0],c[1]-4,l,g,'#6f9a44',{bend:66,pairs:14});a.line(`M${c[0]} ${c[1]}q-14-26-4-42q12-8 14 6M${c[0]+6} ${c[1]}q14-22 24-26q12 4 4 14`,'#a8a04a',5);a.e(c[0],c[1]+2,16,11,'#4a3320')});
+a.sym('mp',()=>{a.trunk({x:0,base:0,top:-190,w:17,flare:.6,col:['#b59a76','#80664a','#4a3829']});for(const[y,w,c]of[[-150,74,'#2f5a3c'],[-172,92,'#3d6f46'],[-196,84,'#4d8450'],[-218,62,'#639a58'],[-236,36,'#86b466']]){let p=[[0,y-16]];const m=11,t=[],b=[];for(let i=0;i<=m;i++){const u=i/m*2-1;t.push([u*w,y-14*(1-u*u)+Math.abs(u)*10,i%2]);b.unshift([u*w*.96,y+8+Math.abs(u)*14+(i%2?9:0),1])}a.p(S([...t,...b]),a.lg(-w,y-16,w,y+20,mix(c,'#e9efa8',.35),c,mix(c,'#12281c',.4)));let d='';for(let i=0;i<9;i++){const u=i/8*2-1;d+=`M${n(u*w*.2)} ${y-8}Q${n(u*w*.7)} ${y-10} ${n(u*w*.95)} ${n(y+14)}`}a.line(d,mix(c,'#eef2b4',.45),1.800,.55)}});
+a.sym('fc',()=>{for(const[g,l]of[[-168,92],[-148,108],[-32,108],[-12,92],[-120,104],[-60,104]])a.frond(0,0,l,g,'#4a7a36',{bend:60,pairs:9});for(const[g,l]of[[-135,96],[-45,96],[-104,92],[-76,92]])a.frond(0,0,l,g,'#86ad4c',{bend:52,pairs:9})});
+const haze=(x,y,w,h,o)=>a.soft(x,y,w,h,'#f3ead0',o);
+// 5. conifers, far to near
+a.place('mp',232,604,.66,{op:.72});a.place('mp',942,600,.6,{op:.66});a.place('mp',1010,606,.8,{op:.8});haze(600,600,700,26,.7);
+for(const[x,y,k]of[[60,640,.3],[150,646,.34],[330,652,.32],[420,636,.26],[880,640,.3],[960,652,.36],[1070,646,.34],[1170,656,.4],[800,650,.28]])a.place('fc',x,y,k,{op:.85});
+a.soft(150,682,110,12,'#3f4a26',.5);a.place('mp',112,676,1.120);a.soft(1130,692,130,14,'#3f4a26',.5);a.place('mp',1112,686,1.250);
+a.place('tf',330,700,.62,{flip:1,op:.95});a.place('tf',872,690,.5,{op:.9});
+// nearer banks
+a.land([[-20,800],[80,786],[190,800],[300,850],[352,900],[290,956],[180,1040],[90,1130],[60,1216]],['#c3c974','#7f9345','#4a6230'],{blades:0,bottom:1215,mottle:7,horizon:560});
+a.land([[884,1216],[856,1120],[812,1040],[786,960],[800,892],[846,832],[910,800],[1000,792],[1090,776],[1220,784]],['#c3c974','#829648','#4a6230'],{blades:0,bottom:1215,mottle:7,horizon:560});
 
-// 1 Sky: hazy blue to warm cream, big soft glow at (260,240)
-a.raw(`<rect width="1200" height="1200" fill="${a.lg(0,0,0,540,['#8ec2da',0],['#bfe0e4',.45],['#f6eed0',.9],['#fbf4d6',1])}"/>`);
-a.soft(260,240,430,300,'#fffbe0',.95).soft(260,240,200,150,'#fffdf0',.7);
-
-// 2 Far: broad volcano x 560-1060, top (800,250), flat crater 90 across, thin smoke drifting right
-const volc=S([[548,524,1],[606,468],[664,396],[714,316],[744,264],[760,250,1],[842,250,1],[860,262],[886,312],[934,394],[992,468],[1072,524,1]]);
-a.p(volc,a.lg(560,250,1060,520,['#d6e8de',0],['#b2d0c4',.5],['#8fb3a6',1]),'opacity=".92"');
-a.soft(801,256,52,11,'#557f78',.7);
-a.line(S([[762,256],[800,262],[838,256]],false),'#eaf4e4',2,.6);
-a.line(S([[812,240],[870,214],[940,206],[1010,172],[1090,160],[1180,126]],false),'#c4dcd6',22,.3);
-a.line(S([[830,250],[900,236],[980,232],[1060,200],[1150,194]],false),'#dfeee9',12,.35);
-// 2b Far jungle hills in two layers, 60-100 high, full width
-a.ridge(-20,1220,524,78,'#a7c8b0',{peaks:7,rough:.15,op:.92});
-a.ridge(-20,1220,530,46,'#86ad92',{peaks:11,rough:.25,op:.95});
-
-// 4 Ground: moss green and warm brown earth, pools of light (drawn before the river)
-const ground=S([[-20,520,1],[300,512],[640,518],[1000,508],[1220,516,1],[1220,1220,1],[-20,1220,1]]);
-a.p(ground,a.lg(0,510,0,1200,['#cdd58e',0],['#a9bb6e',.3],['#8aa45a',.7],['#6f8d4b',1]));
-a.soft(200,600,260,90,'#fbf3c8',.7).soft(980,640,240,60,'#f4eeb0',.45);
-const earth=[S([[-20,760],[120,742],[300,770],[380,820],[300,866],[120,850],[-20,838]]),S([[820,700],[960,690],[1080,716],[1040,742],[900,748],[810,728]])];
-earth.forEach(e=>a.p(furry(e,10,5,.3),'#a58b5d','opacity=".45"'));
-a.soft(120,790,150,40,'#5b7f3a',.5).soft(1030,760,160,40,'#5b7f3a',.4);
-
-// 3 River: from (640,540) through (560,640),(700,760),(560,920) to (380,1210), near width 420
-const river=a.way([[640,540],[560,640],[700,760],[560,920],[380,1210]],520,420,a.lg(0,540,0,1210,['#e9efd2',0],['#cfe3da',.35],['#a9cdcb',.75],['#8fbab9',1]),{verge:'#6d7e4a'});
-a.line(river,'#6f7d4c',10,.35);
-a.clip(river,()=>{a.soft(640,600,40,30,'#f6d9a0',.5).soft(560,840,50,90,'#f3dcaa',.35,-20).soft(470,1100,90,40,'#f3e6c0',.5);
-  let d='';for(let i=0;i<18;i++){const y=R(560,1200),t=(y-540)/660,x=R(500,700)+t*R(-60,120);d+=`M${Math.round(x)} ${Math.round(y)}q${Math.round(14+t*26)} ${Math.round(R(-4,4))} ${Math.round(28+t*50)} 0`}a.line(d,'#f6fbf2',3,.55)});
-// mud flats: exposed banks on the inside of the bends, with ripple lines
-const mudR=S([[628,604],[676,600],[706,630],[690,672],[650,676],[622,646]]);
-a.p(mudR,a.lg(620,600,700,680,['#c9ad7e',0],['#a58a5f',1]),'opacity=".9"');
-a.line(S([[634,640],[668,636],[690,648]],false),'#eddcb5',2,.6);
-// sandbar in the river on the inside of the lower bend; the footprints sit here
-const bar=S([[610,880],[650,866],[690,900],[716,960],[724,1040],[690,1110],[610,1118],[568,1060],[572,990],[590,930]]);
-a.p(bar,a.lg(0,870,0,1120,['#e6d4a6',0],['#d2b987',.5],['#b39c6e',1]));
-a.clip(bar,()=>{a.soft(640,1000,90,60,'#8d7650',.4)});
-a.line(S([[598,950],[640,942],[690,960]],false),'#f2e6c2',2,.6).line(S([[600,1010],[650,1000],[700,1020]],false),'#f2e6c2',2,.6).line(S([[590,1080],[640,1072],[700,1086]],false),'#f2e6c2',2,.55);
-
-// moss patches on the ground by the trees
-[[70,700,50,18],[210,650,44,16],[1000,880,60,20],[620,600,20,8]].forEach(([x,y,w,h])=>{const m=S([[x-w,y],[x-w*.4,y-h],[x+w*.3,y-h*.9],[x+w,y+h*.1],[x+w*.2,y+h],[x-w*.7,y+h*.8]]);a.p(furry(m,8,4,.3),'#6f9a48','opacity=".8"')});
-
-// 5 Middle: four monkey-puzzle conifers, straight bare trunks with drooping whorls; far ones paler
-const monkey=(x,base,H,w,far)=>{
-  const air='#e2eadf',f=c=>far?mix(c,air,.42):c;
-  a.soft(x+H*.08,base,H*.22,H*.035,f('#3b4f2c'),.5);
-  a.trunk({x,base,top:base-H*.98,w,flare:.8,col:[f('#b9a886'),f('#8b7b62'),f('#5f5242')]});
-  const cols=[f('#2f5a3a'),f('#3f6b44'),f('#56804c')];
-  [[.92,.24],[.68,.34],[.46,.36]].forEach(([k,L],j)=>{
-    const y=base-H*k;
-    for(let i=0;i<5;i++){const ang=-160+i*36+R(-6,6);a.frond(x,y,H*L*R(.9,1.08),ang,cols[(i+j)%3],{bend:40,leaf:.16,pairs:6})}
-  });
-};
-monkey(230,640,230,13,true);
-monkey(930,640,190,11,true);
-monkey(120,700,300,16,false);
-monkey(1110,690,260,15,false);
-
-// 6 Two tree ferns: fibrous brown trunks with arching crowns, hanging leaflets
-const treeFern=(x,base,H,w,lean,n,len,c0,c1)=>{
-  a.soft(x+w,base,w*2.2,w*.22,'#3f5a2c',.55);
-  const top=base-H;
-  a.trunk({x,base,top,w,lean,flare:1.1,col:['#c9a77a','#8f6c44','#5b4029']});
-  for(let i=0;i<n;i++){const ang=-178+i*(176/(n-1));a.frond(x+lean,top,len*R(.92,1.06),ang,i%2?c1:c0,{bend:55,leaf:.3,pairs:9})}
-};
-treeFern(150,820,230,30,-10,8,170,'#4a7a45','#7aa862');
-treeFern(1040,900,330,40,-15,11,230,'#3f7040','#6a9a58');
-
-// 7 Fallen mossy log at (820-1100, y 1010), 60 thick, broken end showing rings
-const logS=S([[820,1000],[900,984],[1000,980],[1074,986],[1100,1000,1],[1096,1030,1],[1070,1040],[980,1042],[880,1040],[822,1030]]);
-a.soft(960,1046,160,18,'#3f5a2c',.6);
-a.p(logS,a.lg(820,980,820,1042,['#b59a72',0],['#8c7354',.5],['#5e4b36',1]));
-a.clip(logS,()=>{let d='',e='';for(let i=0;i<22;i++){const x=R(830,1090),y=R(990,1036),t=`M${Math.round(x)} ${Math.round(y)}q${Math.round(R(20,40))} ${Math.round(R(-4,2))} ${Math.round(R(50,90))} ${Math.round(R(-6,0))}`;i%3?d+=t:e+=t}a.line(d,'#4a3c2c',3,.5).line(e,'#d6c29e',2.5,.55)});
-const logMoss=S([[824,1000],[900,986],[1000,982],[1074,988],[1090,1000],[1000,1000],[900,1004],[826,1016]]);
-a.p(furry(logMoss,10,4,.3),a.lg(0,980,0,1010,['#9dbb5c',0],['#6f9447',1]));
-a.p(S([[1094,990],[1108,1000],[1106,1028],[1092,1036]]),'#e2c596');
-a.raw('<ellipse cx="1100" cy="1012" rx="8" ry="20" fill="none" stroke="#8a6a46" stroke-width="1.5"/>');
-a.raw('<ellipse cx="1100" cy="1012" rx="4" ry="10" fill="none" stroke="#8a6a46" stroke-width="1.2"/>');
-// three-toed footprints pressed into the sandbar
-const TRACK=[[0,44],[16,38],[26,16],[40,-8],[46,-20,1],[28,-24],[18,-14],[10,-40],[2,-54,1],[-8,-40],[-14,-14],[-30,-22],[-44,-20,1],[-28,4],[-24,30],[-10,40]];
-const track=(x,y,s,rot)=>{const c=Math.cos(rot/57.3),sn=Math.sin(rot/57.3),T=(P,k)=>S(P.map(p=>{const X=p[0]*s*k,Y=p[1]*s*k;return[x+X*c-Y*sn,y+X*sn+Y*c,p[2]||0]}));
-  const o=T(TRACK,1);a.p(o,'#6d5233','opacity=".6"');a.p(T(TRACK,.78),'#4f3b25','opacity=".35"');a.line(o,'#e4cf9e',2,.5);return o};
-track(600,1060,1.2,8);track(690,970,1.05,-10);track(640,880,.95,4);
-
-// 8 Foreground: big dark fern fronds and cycad leaves arching in from both bottom corners; horsetails at the left water's edge
-const horse=(x,base,h,lean)=>{let d='',n='';d+=`M${x} ${base}Q${Math.round(x+lean*.5)} ${Math.round(base-h*.5)} ${x+lean} ${base-h}`;for(let k=1;k<10;k++){const y=base-h*k/10,xx=Math.round(x+lean*Math.pow(k/10,1.5));n+=`M${xx-7} ${y}h14`}a.line(d,'#7d9a5c',5,.95).line(n,'#e4edb8',1.6,.75)};
-horse(236,1200,250,10);horse(272,1196,210,-8);horse(206,1206,180,6);
-a.frond(-10,1230,420,-64,'#3f6e38',{bend:50,leaf:.3,pairs:10});
-a.frond(-10,1230,360,-38,'#55834a',{bend:50,leaf:.3,pairs:10});
-a.frond(40,1240,330,-86,'#2f5c33',{bend:35,leaf:.28,pairs:9});
-a.frond(60,1240,300,-100,'#4b7a3a',{bend:22,leaf:.22,pairs:8});
-a.frond(1210,1230,440,-116,'#3f6e38',{bend:50,leaf:.3,pairs:10});
-a.frond(1210,1230,380,-142,'#55834a',{bend:50,leaf:.3,pairs:10});
-a.frond(1160,1240,320,-94,'#2f5c33',{bend:35,leaf:.28,pairs:9});
-a.frond(1120,1245,320,-78,'#5b8640',{bend:18,leaf:.2,pairs:8});
-
-// ground cover: small ferns and moss, never grass
-const avoid=[river,logS,bar,[1000,560,1100,910],[80,580,230,830]];
-a.scatter(22,520,avoid,(x,y,k,i)=>a.frond(x,y,70*k,-90+R(-40,40),['#6f9a48','#557f3c','#86ad5a'][i%3],{bend:30,leaf:.3,pairs:6}),{x0:0,x1:1200});
-
-// soft light from the upper left over everything
-a.soft(260,240,420,260,'#fffbe0',.18);
+const moss=(m,x0,x1,y0,y1)=>{for(const[c,o]of[['#3f5a2a',.45],['#d3d98a',.6]]){let d='';for(let i=0;i<m;i++){const y=R(y0,y1),k=(y-560)/600;d+=`M${r(R(x0,x1))} ${r(y)}q${n(4*k+1)} ${n(-7*k-2)} ${n(9*k+2)} 0`}a.line(d,c,3,o)}};moss(60,0,240,810,1190);moss(70,890,1200,800,1190);
+for(const[x,y,k]of[[40,820,.5],[250,850,.52],[880,836,.46],[1010,826,.55],[1170,838,.6],[960,890,.62]])a.place('fc',x,y,k);
+// low ferns everywhere, so the ground never reads as lawn
+a.sym('lf',()=>{let d='',e='';for(const[g,l]of[[-165,30],[-140,36],[-112,38],[-68,38],[-40,36],[-15,30]]){const q=g/57.3;for(let i=1;i<7;i++){const t=i/7,X=Math.cos(q)*l*t,Y=Math.sin(q)*l*t+t*t*12,w=9*(1-t*.75);const s=`M${n(X-w*.7)} ${n(Y-w*.5)}Q${n(X)} ${n(Y+1)} ${n(X+w*.7)} ${n(Y-w*.6)}`;i%2?d+=s:e+=s}}a.line(d,'#567d36',3.4).line(e,'#94b552',3)});
+a.scatter(110,560,[mud.poly.length?mud:0,[860,970,1200,1080]],(x,y,k,i)=>a.place('lf',x,y,k*R(1.1,1.7),{flip:i%2}),{near:.9});
+// 6. tree ferns
+a.soft(180,850,150,18,'#2f3a1e',.55);a.place('tf',150,846,1.020,{flip:1});a.soft(1090,920,190,22,'#2f3a1e',.55);a.place('tf',1050,914,1.420);
+// footprints: a three-toed track pressed into wet mud, walking up the bank
+a.sym('fp',()=>{const s=S([[0,34],[-13,24],[-18,8],[-32,-8],[-40,-24,1],[-26,-18],[-12,-10],[-8,-30],[0,-48,1],[8,-30],[12,-10],[26,-18],[40,-24,1],[32,-8],[18,8],[13,24]]);a.line(s,'#f3deb4',7,.7,'transform="translate(3 4)"');a.p(s,a.lg(-20,-40,20,34,'#5a3f28','#94714a'));a.clip(s,()=>a.line(s,'#33210f',12,.45,'transform="translate(5 6)"'))});
+for(const[x,y,k,g]of[[782,1130,1.250,-8],[738,1030,1.020,10],[768,946,.82,-6],[724,884,.66,8]])a.place('fp',x,y,k,{rot:g,flat:.62});
+// 7. fallen log, moss, broken end with rings
+a.soft(1010,1062,190,20,'#1f2814',.6);a.p(S([[866,1000],[930,988],[1010,992],[1100,984],[1230,990,1],[1230,1056,1],[1100,1058],[1000,1064],[900,1062],[868,1052]]),a.lg(0,986,0,1064,['#b3906a',0],['#7a5a40',.45],['#3a281c',1]));{let d='',l='';for(let i=0;i<20;i++){const y=R(1000,1056),x=R(890,1160);d+=`M${r(x)} ${r(y)}q20 ${r(R(-4,3))} ${r(R(40,70))} 0`;l+=`M${r(x+8)} ${r(y-4)}q14-3 30 0`}a.line(d,'#2f2018',2.400,.6).line(l,'#d6b48a',1.800,.55)}
+a.p(S([[866,998,1],[880,1004],[888,996,1],[890,1016],[898,1030],[888,1048],[884,1062,1],[868,1054],[858,1030],[858,1012]]),'#d9b98a');a.line('M872 1012q10 16 2 36M878 1018q5 12 0 24','#8a6540',2,.8);a.p(furry(S([[910,994],[980,984],[1070,986],[1150,980],[1190,994],[1120,1006],[1040,1002],[980,1012],[930,1004]]),8,7,.3),a.lg(0,980,0,1012,'#c3d472','#7f9a3e'));
+// 8. horsetails at the water, then the near frame of fronds
+{let d='',e='';for(let i=0;i<13;i++){const x=250+i*11+R(-9,9),y=1000+Math.abs(i-6)*3,h=R(60,175)*(1-Math.abs(i-6)/14);d+=`M${r(x)} ${r(y)}q${n(R(-5,5))} ${n(-h/2)} ${n(R(-6,6))} ${n(-h)}`;for(let j=1;j<6;j++)e+=`M${n(x-6)} ${n(y-h*j/6)}l6 4l6-4`}a.line(d,'#4f7a3a',5).line(d,'#93b45a',1.800,.8).line(e,'#2f4f2a',1.800,.8)}
+a.place('fc',40,1130,1.500);a.place('fc',1160,1150,1.450,{flip:1});a.place('fc',960,1186,.95);a.place('fc',210,1190,1.050,{flip:1});
+for(const[x,y,g,l,c]of[[-30,1200,-62,360,'#2f5a2c'],[-20,1150,-38,300,'#3f7034'],[40,1230,-76,300,'#5c8f3e'],[1230,1210,-118,360,'#2f5a2c'],[1226,1150,-146,290,'#3f7034'],[1150,1230,-104,290,'#5c8f3e']])a.frond(x,y,l,g,c,{bend:48,pairs:16});
 module.exports=a;

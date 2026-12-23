@@ -1,98 +1,65 @@
-const {S,A,R,furry,leaves,tuft,flow,mix}=require('../../tools/draw.js');
-const a=A(1200,1200);
-const r=v=>Math.round(v);
-// a wavy row of strokes along y, for ripples and surf
-const rip=(y,x0,x1,amp)=>{let d=`M${x0} ${y}q10 ${-amp} 20 0`;for(let x=x0+20;x<x1;x+=20)d+=`t20 0`;return d};
-// a small pebble with its soft shadow
-const pb=(x,y,q,c)=>{a.soft(x+q*.25,y+q*.5,q*1.3,q*.55,'#1f4c4c',.35);a.e(x,y,q,q*.7,c,R(-20,20),.95);a.e(x-q*.3,y-q*.3,q*.4,q*.22,'#ffffff',-20,.45)};
-// one thick bladder-wrack bunch: stems with olive bladders
-const wrack=(x,y,h,lean,c)=>{for(let i=0;i<5;i++){const tx=x+R(-16,16)+lean,ty=y-h*R(.75,1);a.line(`M${x} ${y}Q${r(x+(tx-x)*.2+R(-10,10))} ${r(y-h*.5)} ${r(tx)} ${r(ty)}`,'#56562a',2.6,.9);for(let j=1;j<=4;j++){const t=j/5,bx=x+(tx-x)*t+R(-9,9),by=y+(ty-y)*t;a.e(bx,by,3.6,5.6,c,R(-40,40),.95)}}};
-// a blob of lichen on rock
-const lichen=(x,y,rx,ry,c)=>a.p(furry(S([[x-rx,y],[x-rx*.4,y-ry],[x+rx*.5,y-ry*.9],[x+rx,y+ry*.2],[x,y+ry]]),5,3,.3),c,'opacity=".85"');
-// a mussel with a pointed top, blue-black
-const mussel=(x,y,w,h)=>{const s=S([[x-w,y+2],[x-w*.7,y-h*.55],[x,y-h,1],[x+w*.7,y-h*.55],[x+w,y+2],[x,y+h*.35]]);a.p(s,a.lg(x,y-h,x,y+h*.35,['#4d5673',0],['#27304a',.6],['#131827',1]));a.line(`M${r(x-w*.2)} ${r(y-h*.7)}Q${r(x-w*.45)} ${r(y-h*.1)} ${r(x-w*.15)} ${r(y+h*.2)}`,'#8a95b2',1.4,.6)};
-
-// the pool's shore line, one closed outline
-const W=[[130,800],[300,690],[560,650],[850,680],[1050,760],[1110,900],[1010,1050],[760,1120],[450,1110],[220,1000]];
-
-// 1. sky, soft blue with a bright sun upper left and thin high clouds
-a.raw(`<rect width="1200" height="1200" fill="${a.lg(0,0,0,380,['#8ec6e0',0],['#c6e6ef',.6],['#eaf6f2',1])}"/>`);
-a.soft(170,120,280,200,'#fffbe6',.9).soft(170,120,110,90,'#fffdf2',.8);
-a.streak(640,212,380,26,'#ffffff',.7).streak(1010,136,260,20,'#ffffff',.6).streak(120,300,240,18,'#ffffff',.5);
-a.cloud(420,250,190,40,{lit:'#ffffff',shade:'#c9dbe6',op:.85});
-
-// sea, blue-green, and three thin lines of far surf
-a.p(S([[-20,360,1],[792,360,1],[814,470,1],[-20,472,1]]),a.lg(0,360,0,470,['#a8d9dc',0],['#6fb9bd',.45],['#3e8f97',1]));
-a.line(rip(394,-20,300,2),'#f4fcfc',2.2,.85).line(rip(420,40,460,2),'#f4fcfc',2.2,.8).line(rip(446,200,520,2),'#f4fcfc',2,.7);
-
-// 1b. headland at the right: grey-brown cliff with a grassy top, 100 high
-a.rock(1012,472,396,114,{col:['#a79f8f','#877d6c','#5b5347']});
-const cap=S([[818,434],[846,412],[884,386],[940,374],[1010,368],[1080,370],[1150,364],[1222,360],[1224,392],[1150,392],[1080,394],[1010,392],[940,396],[884,406],[846,428]]);
-a.p(furry(cap,7,5,.3),a.lg(0,360,0,420,['#b8cc6e',0],['#8aa852',.6],['#627f3c',1]));
-a.def('gt',tuft(11,22));for(const[x,y,k]of[[860,408,.9],[920,396,1],[1000,388,.8],[1090,390,.9],[1160,388,1],[1200,392,1.1]])a.use('gt',x,y,k,['#6f9440','#8fb058'][x%2]);
-
-// 1c. the wet rock platform around the pool, from the sand down to the bottom edge
-const plat=S([[-20,640,1],[1220,640,1],[1220,1200,1],[-20,1200,1]]);
-a.p(plat,a.lg(0,640,0,1200,['#c2b08c',0],['#a09274',.35],['#8a7d68',.7],['#6f6557',1]));
-a.clip(plat,()=>{let d='';for(let i=0;i<8;i++){const x=R(-20,1220),y=R(700,1200);d+=`M${r(x)} ${r(y)}q${r(R(30,70))} ${r(R(-6,6))} ${r(R(60,120))} ${r(R(-4,4))}`}a.line(d,'#4e463b',2,.4);a.soft(300,760,300,30,'#f5eed8',.35).soft(900,700,260,26,'#f5eed8',.3).soft(560,1200,520,60,'#3f3a31',.35)});
-// 2. wet sand, y 470-650: pale, mirror-like wet patches, ripple ridges
-const sand=S([[-20,472,1],[240,468],[520,474],[818,471,1],[1224,470,1],[1224,650,1],[-20,650,1]]);
-a.p(sand,a.lg(0,470,0,650,['#c9b48a',0],['#e9dcb8',.5],['#f4ebd0',1]));
-a.soft(290,522,80,12,'#ffffff',.55,-3).soft(640,500,40,8,'#ffffff',.5).soft(470,580,110,14,'#ffffff',.45).soft(820,556,70,12,'#ffffff',.55).soft(1040,612,90,14,'#ffffff',.5);
-for(let y=490,i=0;y<650;y+=26+(i%3)*3,i++){a.line(rip(y,-20+R(0,30),1220,R(1.5,3)),'#c3ae82',1.6,.5)}
-
-// scattered sand rocks with green weed on top, bigger as they come nearer
-[[262,552,34,22],[612,512,22,14],[716,546,40,26],[188,616,64,42],[912,600,90,56],[1100,552,46,30]].forEach(([x,y,w,h])=>a.rock(x,y,w,h,{col:['#9b9b8c','#77776a','#4f4f46'],moss:'#6f8f3a'}));
-
-// 5a. rock rim behind the pool: boulders standing on the bank, above the waterline
-[[150,786,100,74],[290,688,120,88],[450,652,96,104],[600,646,110,70],[760,668,104,122],[940,708,130,90],[1078,812,110,84],[1150,930,110,120]].forEach(([x,y,w,h])=>a.rock(x,y,w,h,{col:['#8d857a','#6f675d','#4b453f'],moss:'#5f7f35'}));
-// lower-left rim, where the mussels cluster
-a.rock(40,880,120,90,{col:['#7b736a','#5e5850','#3d3933']});
-a.rock(110,1010,160,100,{col:['#7b736a','#5e5850','#3d3933']});
-// 5b. mussels: twelve pointed blue-black shells, top to bottom
-[[138,922],[78,944],[158,946],[100,930],[118,952],[136,960],[92,968],[165,972],[114,986],[150,990],[104,1008],[126,1010]].sort((p,q)=>p[1]-q[1]).forEach(([x,y],i)=>mussel(x,y,11+(i%3)*2,24+(i%4)*2));
-
-// 3. the big pool: clear water, pale sky at the back, blue-green towards the front
-const pool=a.pool(W,['#d4eaf0','#9ccfcf','#62b0b0','#4a9a9c','#5ea5a0'],{bank:'#8b7a5a',reflect:[[560,160,22,'#f0fbff'],[700,120,18,'#f5fcff'],[300,130,16,'#eaf7fb']]});
-a.clip(pool,()=>{
-  // bright net of light on the floor
-  let d='';for(let i=0;i<20;i++){const x=R(140,1100),y=R(660,1110),w=R(22,46),h=R(6,12);d+=`M${r(x)} ${r(y)}q${r(w*.5)} ${r(-h)} ${r(w)} 0q${r(-w*.5)} ${r(h)} ${r(-w)} 0Z`}
-  a.line(d,'#f2fffd',1.5,.35);
-  // a sunken ledge at the left
-  const ledge=S([[140,824],[200,792],[280,774],[360,782],[384,822],[322,852],[222,860],[152,848]]);
-  a.p(ledge,'#7fb0a4','opacity=".45"').line('M160 818Q230 790 300 778T376 806','#d6f0e4',3,.6);
-  // round pebbles in six colours, with soft shadows
-  const pc=['#c7b08a','#9a9a94','#d8c9a8','#7d8f8a','#b58f6a','#e0d9c6'];
-  [[200,820,7],[232,810,9],[262,830,6],[300,806,8],[332,824,7],[362,800,6],[212,854,8],[250,860,7],[296,852,9],[342,862,6],[606,1062,10],[648,1078,8],[694,1050,9],[540,1040,7],[582,1092,8],[744,1080,6],[430,1050,8],[470,1084,10],[806,1042,9],[872,1082,7]].forEach(([x,y,q],i)=>pb(x,y,q,pc[i%6]));
-  // patch of pink coralline crust
-  a.p(furry(S([[690,728],[706,714],[730,708],[752,716],[760,732],[742,738],[712,740]]),6,4,.3),'#d94f7c',"opacity=\".9\"");
-  a.p(S([[704,724],[722,716,0],[740,720],[748,730],[724,732]]),'#f58fb0','opacity=".55"');
-  // two bunches of olive bladder wrack, swaying
-  wrack(252,992,150,26,'#8c8a3c');
-  wrack(432,1072,120,-20,'#7f8038');
-  // sea lettuce, bright green, at (880,800)
-  const sl=S([[872,770],[888,778],[898,795],[890,812],[900,826],[884,842],[870,828],[862,812],[858,792]]);
-  a.p(sl,a.lg(860,770,900,840,['#b8ec6a',0],['#8fd14f',.5],['#4fa03a',1]));a.line('M874 778Q880 806 880 836M866 800Q876 806 888 812',"#3f8f33",1.2,.6);
-  // sand and pebbles showing through the blue-green water at the front
-  a.soft(600,690,420,48,'#3c7f85',.4);
-  a.p(W,a.lg(0,650,0,1120,['#e9dcb0',0,0],['#e3d3a4',.5,.22],['#dccb9a',1,.5]));
-  a.soft(560,1040,220,50,'#e9dcb0',.35);
-});
-// the shoreline's barnacle band: hundreds of tiny ring dots in one path
-{let d='';const cx=580,cy=880;for(let i=0;i<W.length;i++){const p=W[i],q=W[(i+1)%W.length];const L=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.ceil(L/7);for(let k=0;k<n;k++){const t=k/n,x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;if(y>1080||R()<.15)continue;const dx=x-cx,dy=y-cy,m=Math.hypot(dx,dy),ox=x+dx/m*3.5,oy=y+dy/m*3.5;d+=`M${r(ox)} ${r(oy)}h.1`}}a.line(d,'#f4f1e6',3.4,.9)}
-
-// 5c. rock rim along the right and the dripping brown weed over it
-a.rock(1140,1000,120,110,{col:['#7d756b','#60584e','#403a34']});
-[[1066,800,48,'#4e3b1f'],[1088,786,64,'#5b4420'],[1112,800,44,'#6b5226'],[1138,792,70,'#4e3b1f'],[1162,800,52,'#7d6030'],[1184,806,40,'#5b4420']].forEach(([x,y,l,c])=>a.strand(x,y,l,c));
-
-// 6. foreground rock at the bottom edge: bigger, warmer, with orange lichen
-a.rock(200,1190,200,120,{col:['#8b7d6c','#67594a','#4a4035']});
-a.rock(560,1230,430,170,{col:['#d9a77a','#b07a52','#7d4f35'],moss:'#8d8f3c'});
-lichen(420,1140,30,14,'#e08a3c');lichen(650,1160,40,16,'#f0b257');lichen(520,1196,26,12,'#c9c75a');lichen(730,1120,22,10,'#e08a3c');
-// a small second pool at (1080,1130) mirroring the sky
-a.rock(1100,1200,240,130,{col:['#c4936a','#9c6d4b','#6a4a34']});
-a.pool([[1000,1134],[1040,1112],[1100,1106],[1150,1118],[1172,1140],[1130,1162],[1060,1162]],['#d6eef6','#9bd1d6','#5eaab0'],{bank:'#5b4a33',reflect:[[1080,50,12,'#f4fcff']]});
-// a rock-pool rim line of light
-a.line('M1000 1134Q1080 1104 1170 1140','#fbfdff',1.6,.55);
+// Low tide, bright and breezy, sun upper left. A shelf of dark rock with an irregular pool let into it: far wall in shade, near wall lit, clear water you can see the floor through.
+const {S,A,R,furry,leaves,tuft,flow,mix,n,inPoly}=require('../../tools/draw.js');
+const a=A(1200,1200),r=Math.round;
+// 1. sky, sea right across, headland standing in it
+a.raw(`<rect width="1200" height="380" fill="${a.lg(0,0,0,370,['#8cc6e4',0],['#c3e2ea',.6],['#f3f4e2',1])}"/>`);
+a.soft(230,110,380,240,'#fffbe8',.95);a.streak(820,90,520,26,'#ffffff',.75).streak(520,190,420,18,'#ffffff',.6).streak(1020,220,360,16,'#ffffff',.55);a.cloud(560,322,260,40,{shade:'#cfdfe6',op:.85}).cloud(330,336,150,22,{shade:'#d6e3e6',op:.7});
+a.raw(`<rect y="358" width="1200" height="140" fill="${a.lg(0,358,0,492,['#5fa6b8',0],['#6fbcc0',.4],['#a4d8cc',.8],['#d3ebd8',1])}"/>`);a.soft(240,372,420,14,'#fdfbe6',.8);
+{let l='',d='';for(let i=0;i<60;i++){const y=R(364,462),k=(y-358)/110,x=R(-20,1180),w=R(16,70)*(.4+k);const t=`M${r(x)} ${r(y)}q${r(w/2)} ${n(-1-k*2)} ${r(w)} 0`;i%2?l+=t:d+=t}a.line(l,'#f3fbf4',1.600,.6).line(d,'#3f8a9c',1.500,.5)}
+// headland
+{const h=S([[1220,300,1],[1140,286],[1060,290],[980,304],[910,322],[860,340],[826,360],[806,384,1],[900,392],[1040,396],[1220,398,1]]);a.reflect(392,()=>{a.p(h,a.lg(0,290,0,396,'#c9b79a','#94826c','#6b5e54'));a.clip(h,()=>{let d='',l='';for(let i=0;i<26;i++){const x=820+i*16;d+=`M${x} ${r(R(330,356))}l${r(R(-8,4))} ${r(R(24,50))}`;l+=`M${x+6} ${r(R(326,350))}l${r(R(-6,3))} ${r(R(20,40))}`}a.line(d,'#574a42',3,.5).line(l,'#ead9ba',2,.55);a.p(furry(S([[800,372],[850,350],[912,334],[984,318],[1064,306],[1140,302],[1230,314],[1230,270],[800,270]]),9,6,.3),a.lg(0,284,0,340,'#c8dc8a','#86ab58'))})},{op:.4,squash:.4})}
+for(const[y,a0,w]of[[430,3,3],[454,4,5],[480,6,9]]){const p=[],q=[];for(let x=-20;x<=1220;x+=62)p.push([x,y+Math.sin(x/90+y)*a0+R(-2,2)]);a.line(S(p.map(z=>[z[0],z[1]+w]),false),'#4f9aa4',w*.8,.4).line(S(p,false),'#ffffff',w,.92)}
+// 2. wet sand with sky in it
+a.land([[-20,488],[200,494],[460,486],[760,496],[1000,488],[1220,496]],['#f3e8c6','#dcc79a','#b89c70'],{blades:0,bottom:760,mottle:5});
+for(const[x,y,w,h]of[[200,536,250,13],[640,520,300,9],[980,548,260,13],[430,584,300,16],[820,602,240,15],[90,610,200,14]]){a.p(S([[x-w/2,y,1],[x-w*.3,y-h*.8],[x,y-h*.5],[x+w*.28,y-h],[x+w/2,y,1],[x+w*.24,y+h*.7],[x-w*.1,y+h*.5],[x-w*.32,y+h*.9]]),a.lg(0,y-h,0,y+h,'#e6f3ee','#a9d0d2'),'opacity=".9"')}
+{let d='';for(let i=0;i<46;i++){const y=R(500,660),k=(y-490)/170,x=R(-20,1160),w=R(50,140)*(.4+k);d+=`M${r(x)} ${r(y)}q${r(w/4)} ${n(-2-3*k)} ${r(w/2)} 0t${r(w/2)} 0`}a.line(d,'#a58a60',1.800,.45)}
+const RC=['#b5a898','#7a6d62','#3f3835'],weed='#6f8a3a';
+for(const i of[0,1,2])a.sym('rk'+i,()=>a.rock(0,0,160,[70,84,60][i],{col:RC,moss:weed,noShadow:1}));
+for(const[x,y,w,h]of[[70,560,90,40],[330,546,60,26],[560,560,74,32],[1130,566,100,48],[900,556,56,24],[250,640,130,62],[690,628,110,50],[1040,640,140,70]]){a.soft(x+w*.2,y+3,w*.8,8,'#6b5a42',.5);a.place('rk'+(x%3),x,y,w/160,{flip:x%2})}
+// 5. the rock shelf
+const J=q=>q.flatMap((p,i)=>{const z=q[(i+1)%q.length];return i%4===2||Math.abs(p[1]-1220)<2?[[p[0],p[1],1]]:[[p[0],p[1],i%2],[p[0]+(z[0]-p[0])*R(.4,.6)+R(-9,9),p[1]+(z[1]-p[1])*R(.4,.6)+R(-10,10),0]]});
+const shelf=S([[-20,676,1],[52,648,1],[120,662],[168,640,1],[262,634,1],[300,652],[372,626,1],[470,622,1],[540,604,1],[632,612],[668,596,1],[790,600,1],[850,618],[930,604,1],[1040,622,1],[1092,644],[1170,632,1],[1220,650,1],[1220,1220,1],[-20,1220,1]]);
+a.soft(600,628,700,24,'#4a3d30',.5);
+a.p(shelf,a.lg(0,600,0,1200,['#b3a493',0],['#8b7c6d',.3],['#6b5e53',.7],['#51473f',1]));
+a.clip(shelf,()=>{a.line(S([[-20,682,1],[52,654,1],[120,668],[168,646,1],[262,640,1],[300,658],[372,632,1],[470,628,1],[540,610,1],[632,618],[668,602,1],[790,606,1],[850,624],[930,610,1],[1040,628,1],[1092,650],[1170,638,1],[1220,656,1]],false),'#ddd0bb',9,.7);
+ let d='',l='';for(let i=0;i<64;i++){const x=R(-20,1200),y=R(640,1200),k=.4+(y-600)/700,w=R(20,70)*k;d+=`M${r(x)} ${r(y)}l${r(w*.4)} ${r(R(-8,4)*k)}l${r(w*.5)} ${r(R(-4,9)*k)}`;if(i%2)l+=`M${r(x+4)} ${r(y+5*k)}l${r(w*.4)} ${r(R(-8,4)*k)}l${r(w*.4)} ${r(R(-3,6)*k)}`}a.line(d,'#332c28',2.200,.5).line(l,'#d6c8b2',1.800,.4);
+ for(let i=0;i<16;i++)a.soft(R(0,1200),R(660,1190),R(60,150),R(14,34),i%2?'#cdbfa8':'#38302b',.4,R(-10,10))});
+// 3. the pool
+const pp=[[118,842],[170,770],[282,748],[352,700],[470,712],[560,664],[676,684],[766,650],[884,690],[972,676],[1056,742],[1036,806],[1104,868],[1076,960],[986,990],[960,1052],[836,1070],[742,1118],[604,1086],[486,1122],[372,1078],[262,1064],[236,1000],[146,958],[166,896]];
+const pool=S(J(pp)),up=(d)=>`transform="translate(0 ${d})"`;
+a.line(pool,'#2b2420',22,.55).line(pool,'#d8c9b0',7,.55,up(9));
+a.p(pool,a.lg(0,660,0,1110,['#d5ecea',0],['#9fd2cd',.2],['#6fb3ad',.5],['#86b89f',.78],['#b9c797',1]));
+const vis=S([[180,900],[330,820],[560,800],[800,800],[1000,840],[1050,930],[930,1010],[760,1070],[560,1050],[400,1050],[270,1000]]);
+a.clip(pool,()=>{a.soft(600,960,470,150,'#ead9a4',.9).soft(480,890,240,90,'#f3e7ba',.6).soft(600,690,520,46,'#f4fbf4',.85);
+ // ledge under water
+ const lg=S([[90,800],[250,782],[372,812],[410,870],[350,930],[250,960],[120,980]]);a.soft(380,900,120,70,'#2f5f5c',.55);a.p(lg,a.lg(0,780,0,970,'#a9b79c','#6f8d80','#4a6f6a'),'opacity=".9"');a.line(S([[250,784],[372,814],[410,872],[350,932]],false),'#dfe6c4',4,.6);
+ // pebbles
+ for(let i=0;i<40;i++){const x=R(250,1030),y=R(850,1080),k=.5+(y-800)/360,w=R(8,22)*k;if(!inPoly(pool.poly,x,y+8))continue;const c=['#e8dcc0','#b9a48a','#8f9aa0','#c98f72','#6f7a70','#f2eee0'][i%6];a.e(x+w*.2,y+w*.42,w*1.100,w*.5,'#3f6a5c',0,.4);a.e(x,y,w,w*.62,c,R(-15,15)|0);a.e(x-w*.3,y-w*.24,w*.36,w*.16,'#ffffff',0,.5)}
+ // pink crust, sea lettuce, bladder wrack
+ for(const[x,y,w]of[[300,806,70],[196,868,52],[980,770,56]]){a.p(furry(S([[x-w,y],[x-w*.5,y-w*.34],[x+w*.2,y-w*.4],[x+w,y-w*.05],[x+w*.6,y+w*.34],[x-w*.3,y+w*.36]]),8,5,.2),'#d98a9c');a.fur(S([[x-w,y],[x,y-w*.4],[x+w,y],[x,y+w*.36]]),20,0,5,'#f7c9cf',3,.8,{gap:9})}
+ const let1=(x,y,k)=>{for(const[g,c]of[[-150,'#5f9a3c'],[-100,'#7fb94a'],[-55,'#69a53f'],[-20,'#8cc452'],[-125,'#a4d868']]){const q=g/57.3,X=x+Math.cos(q)*44*k,Y=y+Math.sin(q)*34*k,s=S([[x-6*k,y],[(x+X)/2-18*k,(y+Y)/2-6*k],[X-22*k,Y-4*k],[X-8*k,Y-14*k],[X+6*k,Y-8*k],[X+20*k,Y-8*k],[X+16*k,Y+10*k],[(x+X)/2+16*k,(y+Y)/2+10*k],[x+8*k,y+2]]);a.p(furry(s,9,4,.2),c,'opacity=".92"');a.line(`M${n(x)} ${n(y)}L${n(X)} ${n(Y)}`,'#d5f09a',2,.5)}};a.soft(900,860,80,22,'#2f5f5c',.5);let1(890,850,1.200);let1(960,872,.8);let1(430,1050,.8);
+ const wr=(x,y,k)=>{for(const g of[-34,-14,6,26]){let px=x,py=y;const p=[[x,y,7*k]],b=[];for(let i=1;i<6;i++){px+=(g*.45+Math.sin(i+g)*7)*k;py-=(22-i)*k;p.push([px,py,(8-i)*k]);b.push([px+5*k,py],[px-5*k,py+7*k])}a.limb(p,g%4?'#7d7a30':'#96913c');for(const q of b)a.e(q[0],q[1],3.600*k,4.600*k,'#b9ae52')}};wr(700,1040,1.250);wr(780,1066,1);wr(258,900,1);
+ // net of light
+ a.net([[150,830],[600,760],[1090,820],[1080,960],[760,1120],[250,1070]],118,'#fffff2',7,.16,{flat:.42});a.net([[230,900],[600,850],[1000,900],[760,1110],[300,1070]],118,'#ffffff',2.4,.26,{flat:.42});
+ // far wall in shade, sky on the surface
+ a.line(pool,'#2a3a38',34,.4,up(-6)).line(pool,'#2a3a38',14,.45,up(-2));let g='';for(let i=0;i<30;i++){const y=R(690,1040),k=(y-660)/420,x=R(180,960),w=R(40,130)*(.4+k*.7);g+=`M${r(x)} ${r(y)}q${r(w/2)} ${n(-2-3*k)} ${r(w)} 0q${r(-w/2)} ${n(2+2*k)} ${r(-w)} 0`}a.p(g,'#ffffff','opacity=".6"');a.soft(560,740,260,24,'#ffffff',.55)});
+a.line(pool,'#f3f7ea',2.500,.75);
+// barnacles: a white band just above the water
+{let d='',e='';const P=pool.poly;for(let i=0;i<P.length;i+=1){const[x,y]=P[i];if((x>560&&x<760&&y>1050)||i%3||(x>250&&x<330)||(x>850&&x<960))continue;for(let j=0;j<4;j++){const u=R(8,26),q=Math.atan2(y-880,(x-610)*.6),X=x+Math.cos(q)*u*1.1,Y=y+Math.sin(q)*u*.8;d+=`M${n(X)} ${n(Y)}h.1`;if(j<2)e+=`M${n(X)} ${n(Y)}h.1`}}a.line(d,'#efe8d8',7,.9).line(e,'#5a5048',2.600,.8)}
+// rim boulders, few and uneven
+a.sym('rb0',()=>a.rock(0,0,180,124,{col:RC,moss:weed,noShadow:1}));a.sym('rb1',()=>a.rock(0,0,180,112,{col:RC,noShadow:1}));
+for(const[x,y,w,h]of[[60,824,170,120],[176,1010,150,96],[1136,820,170,130],[1096,1036,190,120],[1006,700,110,66],[420,700,96,50],[60,1010,150,110]]){a.soft(x,y+4,w*.62,16,'#1f1a17',.55);a.place('rb'+(x%2),x,y,w/180,{flip:x>500})}
+// dripping weed on the right
+for(let i=0;i<16;i++){const x=1050+i*9.500+R(-3,3),y=740+R(-8,16),l=R(60,130);a.limb([[x,y,9],[x+R(-7,7),y+l*.5,8],[x+R(-10,10),y+l,2]],['#5b4a22','#7d6a2e','#a08c42'][i%3])}
+// mussels, lower left
+a.sym('ms',()=>{const s=S([[0,-34,1],[13,-20],[18,4],[12,24],[0,31],[-12,24],[-17,4],[-11,-20]]);a.form(s,['#8fa2c8','#3a4468','#141828'],{k:.3});a.line('M-9 2q8 14 18 2M-12-6q12 12 24 0M-7 14q7 8 14 0','#a9b8dc',1.300,.5)});
+[[86,934,1.050,-24],[122,922,1,12],[158,938,1.100,30],[100,966,1.150,-8],[138,972,1.150,16],[174,980,1,44],[66,972,1,-40],[84,1004,1.100,-16],[122,1010,1.150,6],[160,1014,1.050,28],[196,1012,.9,50],[56,1020,.9,-34]].forEach(([x,y,k,g])=>{a.soft(x+5,y+12,20,18,'#181412',.5);a.place('ms',x,y,k,{rot:g})});
+// 6. front rock, warm, with lichen and its own small pool
+const fr=S([[270,1220,1],[300,1160],[380,1128],[470,1142],[570,1112],[690,1132],[800,1106],[900,1088],[1010,1072],[1120,1080],[1220,1064,1],[1220,1220,1]]);
+a.soft(740,1112,480,26,'#1f1a17',.55);a.p(fr,a.lg(0,1070,0,1220,'#dcbd97','#ab8465','#75543f'));
+a.clip(fr,()=>{let d='',l='';for(let i=0;i<40;i++){const x=R(280,1200),y=R(1110,1215),w=R(30,90);d+=`M${r(x)} ${r(y)}l${r(w*.4)} ${r(R(-9,5))}l${r(w*.5)} ${r(R(-5,10))}`;l+=`M${r(x)} ${r(y+7)}l${r(w*.4)} ${r(R(-9,5))}`}a.line(d,'#5a3c2c',2.600,.5).line(l,'#f7e0ba',2.200,.5)});
+for(const[x,y,w]of[[420,1172,40],[620,1160,52],[700,1194,34],[860,1136,40],[540,1204,30]]){a.p(furry(S([[x-w,y],[x-w*.4,y-w*.32],[x+w*.4,y-w*.36],[x+w,y-w*.02],[x+w*.5,y+w*.3],[x-w*.5,y+w*.32]]),6,4,.2),'#e8a02e','opacity=".9"');a.fur(S([[x-w,y],[x,y-w*.36],[x+w,y],[x,y+w*.32]]),16,0,4,'#ffd877',2.600,.8,{gap:7})}
+a.pool([[960,1142],[1010,1118],[1080,1112],[1150,1124],[1186,1144],[1150,1170],[1080,1182],[1000,1172]],['#e9f6f4','#a9d4dc','#6fa9b4'],{bank:'#5a3c2c'});
+// two foam lines of small shells and weed scraps on the sand
 
 module.exports=a;

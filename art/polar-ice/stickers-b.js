@@ -1,26 +1,21 @@
 // Part b of Out on the Polar Ice: puffin, snowy owl, arctic tern, musk ox, arctic hare, icebreaker.
 // Look: node tools/build_set.js polar-ice look b <folder>
-const {S,A,R,furry,flow,mix,n}=require('../../tools/draw.js');
+const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
-{ // ---- puffin, standing. Checked: black back and cap, white face and front, big deep bill in orange, grey-blue and yellow, short orange feet
-const a=A(138,178),K=['#343d44','#1b2126','#0b0e11'],W=['#ffffff','#f1efe8','#c5c1b3'];
-const bd=S([[36,34],[40,22],[48,14],[58,9],[70,8],[80,11],[88,18],[93,28],[95,40],[97,52],[101,64],[105,78],[108,96],[109,114],[107,130],[102,146],[96,158],[88,166],[78,170],[66,171],[54,169],[46,164],[40,156],[36,144],[34,128],[33,110],[33,92],[34,74],[35,54]]);
-// orange feet first, behind the body
-for(const x of[58,80]){a.line(`M${x} 158L${x-1} 170`,'#c9641c',4.4);a.p(S([[x-2,169],[x-13,172,1],[x-4,174,1],[x+9,172]]),'#f08a24');}
-a.p(bd,a.lg(33,0,109,0,[W[0],0],[W[1],.3],[K[0],.5],[K[1],.85],[K[2],1]));
-a.clip(bd,()=>{ a.soft(58,126,18,40,'#ffffff',.9,6).soft(96,120,8,40,'#000000',.4,-8).soft(56,160,30,8,'#e6e1d4',.5); a.soft(90,60,14,30,'#3d474f',.5,-18); });
-// black cap, white face patch, eye
-a.p(S([[36,34],[40,22],[48,14],[58,9],[70,8],[80,11],[88,18],[93,28],[84,30],[74,26],[62,28],[50,34],[40,42]]),K[1]);
-a.p(S([[38,34],[50,32],[62,34],[72,40],[70,52],[58,58],[46,58],[38,50]]),a.lg(38,32,72,58,[W[0],0],[W[1],1]));
-a.eye(60,44,3.2,'#2b2f33');
-// black wing folded along the back, feather lines
-const wing=S([[74,54],[92,62],[101,90],[103,120],[97,146],[86,140],[80,112],[72,82]]);
-a.p(wing,a.lg(72,54,103,146,[K[0],0],[K[1],.6],[K[2],1]));
-a.clip(wing,()=>{ a.line('M78 66Q92 80 100 110M80 82Q92 96 98 124M84 100Q94 112 98 138','#4e5963',1.2,.7); });
-// big deep bill: orange base, yellow middle, grey-blue tip, ridge stripes
-const bill=S([[42,24],[28,28],[12,40,1],[26,46],[40,52]]);
-a.p(bill,a.lg(42,24,12,40,['#e8702e',0],['#f3a13c',.4],['#f7d35a',.68],['#7d939f',1]));
-a.clip(bill,()=>{ a.line('M36 18L28 56M26 18L19 52M16 22L12 42','#7d939f',2.4,.85).line('M40 26L33 42','#c9521f',1.4,.55); });
+{ // ---- Atlantic puffin: checked: deep triangular bill banded blue-grey, yellow, orange-red; white cheek with a grey crease; black back and collar; white belly; webbed orange feet. Not a penguin: huge bill, wing folded over the back, short tail
+const a=A(138,178);
+for(const[x,k]of[[84,1],[60,0]]){const o=k?['#d9701f','#b5520f','#7a3308']:['#ff9b45','#ee7220','#a2430d'];a.limb([[x,146,8],[x-1,166,6]],o[1]);a.form([[x+4,162],[x+8,171,1],[x-4,170],[x-10,173,1],[x-15,169],[x-24,170,1],[x-10,163],[x-3,160]],o,{k:.3});a.line(`M${x-2} 164l-6 7M${x-3} 164l-14 5`,o[2],1.200,.7)}
+const b=S([[42,20],[58,8],[78,8],[93,20],[99,40],[108,60],[118,86],[122,112],[124,132],[133,148,1],[116,150],[102,156],[80,160],[56,157],[38,144],[28,120],[28,94],[35,74],[40,60],[34,40]]);
+a.form(b,['#5d646c','#2a2d33','#0f1013'],{k:.3});
+const w=S([[33,76],[50,80],[70,84],[84,98],[90,120],[88,142],[78,160],[56,158],[38,144],[28,120],[27,96]]);
+a.clip(b,()=>{a.form(furry(w,5,2,.4),['#ffffff','#f3f1ea','#a9aeb4'],{k:.34,marks(){a.fur(w,22,95,8,'#c3c6c8',1,.7,{gap:9})}});a.fur(b,16,80,8,'#7d858e',1.100,.5,{where:(x,y)=>x>40&&y<30||(y>60&&y<78),gap:7})});
+const f=S([[34,38],[44,25],[60,20],[76,25],[86,38],[84,50],[72,58],[56,62],[42,62],[35,52]]);a.form(f,['#ffffff','#eeece6','#a7abb0'],{k:.26});a.line(S([[62,40],[72,44],[84,48]],false),'#8b8f95',1.800,.7);
+// wing over the back
+const g=S([[92,74],[106,82],[116,104],[121,130],[122,150,1],[104,138],[92,120],[84,100],[84,84]]);a.form(g,['#6a6660','#383431','#131212'],{k:.24});a.line('M94 88q14 22 24 52M90 98q12 22 26 44M100 86q12 20 18 44','#8b857c',1.300,.6);
+// bill
+const bl=S([[42,18],[30,20],[17,32],[8,47],[4,58,1],[18,62],[34,64],[44,62],[46,40]]);a.form(bl,['#ff8a4c','#e2501f','#8e2609'],{k:.22,marks(){a.p([[36,8],[52,8],[52,72],[37,72],[31,44]],'#62707f').p([[33,8],[38,8],[33,44],[40,72],[34,72],[27,44]],'#f3cc55');a.line('M22 22q-7 20 1 44M14 32q-4 14 1 34','#f0b54e',2.200,.9)}});
+a.line(S([[5,57],[20,49],[40,46]],false),'#4a1a0c',1.700,.85);a.form([[40,44],[47,40],[52,46],[48,53],[41,51]],['#ffd87a','#f0a92c','#a8660f'],{k:.3});
+a.p([[53,37,1],[60,24,1],[68,38,1]],'#59636e').line('M53 40h14','#59636e',2.600);a.e(60,36,5.400,5.200,'#d8502a');a.eye(60,36,3.600,'#3a2a20');
 list.push({id:'puffin',label:'Atlantic puffin',finish:'vinyl',w:138,h:178,svg:a.out()});
 }
 { // ---- snowy owl, seen from the front, perched on a rock. Checked: round head with no ear tufts, yellow eyes, dark bill, bars on white, feathered feet
@@ -50,33 +45,15 @@ a.p(S([[80,76],[92,76],[88,88,1]]),a.lg(80,76,92,88,'#4b4640','#22201c'));
 for(const x of [76,98]){ a.p(furry(S([[x-9,166],[x+9,166],[x+10,176],[x,182,1],[x-10,176]]),3,2,.5),'#f3f1ea').line(`M${x-4} 180l-1 4M${x} 181l0 4M${x+4} 180l1 4`,'#3b3630',1.4); }
 list.push({id:'snowy-owl',label:'Snowy owl',finish:'paper',w:158,h:208,svg:a.out()});
 }
-{ // ---- arctic tern, in flight. Checked: long pointed wing with five finger feathers, black cap on a round head, long slim red bill, forked streamers
-const a=A(268,148),K='#15171b';
-// tail streamers, forked, behind the body
-const tail=S([[170,72],[190,74],[220,60],[244,42],[262,34,1],[244,64,1],[254,98,1],[226,86],[204,88],[186,90],[172,86]]);
-a.p(tail,a.lg(170,34,262,98,['#f4f7f8',0],['#dfe6ea',.6],['#8f9ba4',1]));
-a.line('M182 80Q210 72 248 48M182 84Q212 84 250 96',"#5e6a73",1,.6);
-// far wing, low and dark, behind the body
-const farW=S([[104,88],[116,102],[140,120],[166,134,1],[172,124],[160,110],[138,92]]);
-a.p(farW,a.lg(116,88,170,134,['#a4afb7',0],['#7b8891',.6],['#4b5660',1]));
-// body: round head, grey back, white belly
-const body=S([[54,58],[56,48],[64,40],[76,38],[88,42],[100,50],[116,56],[134,60],[152,64],[168,68],[182,74],[190,80],[180,88],[164,92],[146,96],[126,98],[106,96],[88,92],[72,88],[60,80],[54,70]]);
-a.p(body,a.lg(60,40,70,94,['#c7d0d6',0],['#b5c0c7',.35],['#f7fafb',.7],['#ffffff',1]));
-a.clip(body,()=>{ a.soft(126,70,40,8,'#ffffff',.9).soft(110,46,30,6,'#8c97a0',.55).soft(66,60,12,14,'#ffffff',.6); });
-// black cap down the nape, white cheek and forehead
-a.p(S([[56,52],[62,40],[74,36],[88,40],[92,50],[78,50],[64,56]]),K);
-a.p(S([[60,56],[72,52],[80,56],[78,66],[64,68]]),a.lg(60,52,80,68,['#ffffff',0],['#f1f5f7',1]));
-// long slim red bill, a fine pale line along it
-const bill=S([[58,56],[38,58],[22,62,1],[38,64],[58,66]]);
-a.p(bill,a.lg(22,56,58,66,['#e0382a',0],['#b5201a',1]));
-a.line('M56 61L30 61','#f78a7a',.8,.7);
-// eye with a dark rim
-a.eye(72,58,2.8,'#26241f');
-// near wing, raised, leading edge to the tip, five finger feathers along the trailing edge
-const wing=S([[106,68],[122,46],[142,28],[168,14],[200,2,1],[196,14],[206,16,1],[190,24],[196,30,1],[178,34],[184,40,1],[164,44],[150,58],[130,74],[112,82]]);
-a.p(wing,a.lg(120,30,200,70,['#eef3f5',0],['#d1d9de',.55],['#8d9aa3',1]));
-a.clip(wing,()=>{ a.p(S([[164,18],[200,4],[198,30],[178,48],[150,62],[140,50]]),'#55616b','opacity=".6"'); a.line('M122 62Q150 40 188 14M132 74Q160 56 186 40M150 60Q168 46 184 34','#6f7b85',1.2,.7); });
-a.line('M106 68Q122 44 150 20Q176 6 200 4','#7f8b94',1.2,.8);
+{ // ---- arctic tern in flight: checked: long narrow wings raised and swept, black cap to the eye, blood-red dagger bill, white cheek, grey body, two long tail streamers. Not a gull: red bill, forked streamers
+const a=A(268,148),W=['#ffffff','#dfe6ea','#8898a5'],G=['#eef3f6','#b5c1cb','#61707d'];
+const far=S([[84,78],[78,58],[62,38],[40,20],[14,7,1],[48,10],[80,24],[104,46],[116,76]]);a.form(far,['#d5dde3','#94a3af','#4f5d69'],{k:.24,marks(){a.line('M98 70Q80 36 24 10M106 72Q92 40 44 14','#4f5d69',1.300,.5)}});
+for(const p of[[[172,92,13],[210,100,7],[262,120,1.500]],[[172,96,13],[204,112,7],[246,140,1.500]]])a.form(a.limb(p),W,{k:.4});
+const b=S([[34,78],[40,68],[54,61],[70,64],[92,74],[126,80],[160,84],[186,92],[184,102],[156,110],[118,112],[82,106],[56,97],[40,90]]);a.form(b,W,{k:.36,marks(){a.p(S([[70,60],[120,70],[190,84],[190,94],[130,88],[84,80]]),'#b5c1cb','opacity=".8"')}});
+const nr=S([[82,84],[92,58],[114,38],[150,24],[196,14],[250,8,1],[214,26],[226,26,1],[196,37],[206,39,1],[178,48],[162,62],[146,84],[124,96],[98,98]]);a.clip(b,()=>a.soft(124,96,38,9,'#61707d',.5));a.form(nr,G,{k:.24,marks(){a.line('M112 74Q150 38 240 10M118 80Q150 52 216 26M126 84Q152 62 198 38M136 86Q154 70 176 50','#61707d',1.400,.6);a.line('M88 74Q104 46 152 27','#fff',3.500,.7);a.line('M190 20L250 8','#39434c',3,.7)}});
+a.clip(b,()=>{a.p(S([[32,76],[42,74],[54,76],[70,78],[84,74],[74,56],[50,54],[34,62]]),'#17191c');a.soft(52,64,12,4,'#5c6670',.8)});
+a.form([[42,73],[26,74],[6,83,1],[24,85],[40,83]],['#ff7a62','#c81f1f','#6e0a10'],{k:.3});a.line('M10 82l30-4','#6e0a10',1.200,.8);a.eye(54,75,2.700,null);a.e(54,75,4,3.600,'none');
+a.line('M96 108l10 3M106 110l8 2','#c81f1f',3);
 list.push({id:'arctic-tern',label:'Arctic tern',finish:'vinyl',w:268,h:148,svg:a.out()});
 }
 { // ---- musk ox, side view. Checked: broad dark coat hanging to the knees, pale saddle, four short legs with dark hooves, horns from a boss on the forehead

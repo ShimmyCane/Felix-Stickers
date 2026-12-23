@@ -1,108 +1,56 @@
-const {S,A,R,furry,leaves,tuft,flow,mix}=require('../../tools/draw.js');
-const a=A(1200,1200);
-const rr=v=>Math.round(v*10)/10;
-
-// one kelp leaf, drawn once: a crinkled ribbon from 0,0 up to -120, bending a little toward +x at the tip.
-// every leaf is a use of it, scaled to length and rotated; left-side leaves are flipped copies
-const hw=t=>9*Math.sin(Math.PI*(.02+.9*t));
-const BEND=14;
-{const p=[];for(let i=0;i<=6;i++){const t=i/6,c=(i%2?-1.6:1.6)*(i>0&&i<6?1:0);p.push([-hw(t)-c+BEND*t*t,-120*t])}
- for(let i=5;i>=1;i--){const t=i/6,c=(i%2?1.6:-1.6)*(i>0&&i<6?1:0);p.push([hw(t)+c+BEND*t*t,-120*t])}
- a.def('bl',S(p));}
-// the light rib running down the middle of a leaf
-{const p=[];for(let i=0;i<=5;i++){const t=i/5;p.push([BEND*t*t-1.3*(1-t*.5),-120*t])}for(let i=5;i>=0;i--){const t=i/5;p.push([BEND*t*t+1.3*(1-t*.5),-120*t])}a.def('rb',S(p));}
-// one leaf at (x,y): length L, tilt th (degrees, positive leans right), flip for the left side
-const leaf=(x,y,L,th,col,flip,op,rib)=>{a.use('bl',x,y,L/120,col,{rot:th,flip,op});if(rib)a.use('rb',x,y,L/120,rib,{rot:th,flip,op:.5})};
-
-// a stem: centre line from yb (floor) to yt (top), S-curved with a shared current (drift) and sway (amp)
-const stemAt=(s,t)=>[s.x0+s.drift*t+s.amp*Math.sin(Math.PI*1.5*t+s.ph),s.yb+(s.yt-s.yb)*t];
-const stemShape=(s,w0,w1)=>{const L=[],Q=[];for(let i=0;i<=6;i++){const t=i/6,[x,y]=stemAt(s,t),h=(w0+(w1-w0)*t)/2;L.push([x-h,y]);Q.unshift([x+h,y])}return S([...L,...Q])};
-// blades every o.step px, alternating sides, each with its own length and tilt
-const kelp=(s,o)=>{let i=0,fl='';for(let y=s.yb-35;y>s.yt+30;y-=o.step,i++){const t=(s.yb-y)/(s.yb-s.yt),[x,yy]=stemAt(s,t),right=i%2===0;
- const th=right?R(o.thR[0],o.thR[1]):R(o.thL[0],o.thL[1]),L=R(o.Lr[0],o.Lr[1]);
- leaf(x,yy,L,th,right?o.col[0]:o.col[1],!right,o.op,o.rib);
- if(o.float)fl+=`M${rr(x-o.float)} ${rr(yy)}a${o.float} ${rr(o.float*1.2)} 0 1 0 ${rr(o.float*2)} 0a${o.float} ${rr(o.float*1.2)} 0 1 0 ${rr(-o.float*2)} 0`;}if(fl)a.p(fl,'#b9c46a','opacity=".95"')};
-// holdfast: root-like grip where a stem meets the floor
-const hold=(x,y,col)=>{a.branch([[x,y+4],[x-6,y+14],[x-18,y+22]],6,1.5,col)};
-const HOLD=['#8c7a4a','#6b5a33','#463a20'];
-
-// 0. water: pale gold-green at the top, teal in the middle, deep blue-green at the sides and bottom
-a.raw(`<rect width="1200" height="1200" fill="${a.lg(0,0,0,1200,['#e4f1cc',0],['#bfe3c9',.18],['#7cc4b5',.42],['#3a8f8e',.7],['#1c5d66',.88],['#0e3a48',1])}"/>`);
-a.soft(740,40,520,300,'#fffbd6',.95);
-a.soft(-40,620,300,760,'#0a3140',.5).soft(1260,620,260,700,'#0a3140',.5).soft(600,1260,900,300,'#082b38',.5);
-
-// 1. the underside of the surface: broken wavy bright lines in y 0-90
-for(const[y0,ph] of[[14,0],[44,1.7],[72,3.1]]){let x=-30,i=0;while(x<1230){const len=R(90,200),pts=[];for(let k=0;k<=4;k++)pts.push([x+k*len/4,y0+5*Math.sin(k*1.9+ph+i)]);a.line(S(pts,false),'#fff9dc',y0<30?5:3,.8);x+=len+R(25,70);i++}}
-
-// 2. far kelp: 12 faint stems, nearly the water's colour, with small blades
-[25,75,140,205,270,300,905,950,1000,1060,1110,1170].forEach(x=>{const s={x0:x,yb:945+R(-12,12),yt:R(-20,170),drift:R(-40,40),amp:R(10,22),ph:R(0,6)};
- a.p(stemShape(s,9,3),'#9fcdbb','opacity=".34"');kelp(s,{step:130,Lr:[40,60],thR:[35,55],thL:[35,55],col:['#a6d2c0','#9bc9b6'],op:.34})});
-
-// 3. far school of 30 tiny silver fish, simple slivers in one path, at (300,330)
-{let d='';for(let i=0;i<30;i++){const x=300+R(-70,70),y=330+R(-35,35),l=R(6,11),h=l*.3;d+=`M${rr(x)} ${rr(y)}q${rr(l/2)} ${rr(-h)} ${rr(l)} 0q${rr(-l/2)} ${rr(h)} ${rr(-l)} 0Z`}a.p(d,'#f4fbf8','opacity=".8"')}
-
-// 4. middle kelp: 8 olive stems from the floor to the surface, one current, blades every 45 px with a gas float at each base.
-// the left-hand stems lean their blades left, the right-hand ones right, so the middle stays open
-[[125,'L'],[250,'L'],[270,'L'],[872,'R'],[935,'R'],[1000,'R'],[1065,'R'],[1150,'R']].forEach(([x,side],i)=>{
- const s={x0:x,yb:955,yt:-20,drift:40,amp:16+R(0,8),ph:.3+R(0,.3)};
- a.p(stemShape(s,11,5),'#6c7a36');
- kelp(s,{step:45,Lr:[90,140],thR:side==='R'?[40,58]:[14,26],thL:side==='R'?[25,40]:[38,58],col:['#7f8f3f','#66773a'],float:3});
- hold(x,952,HOLD)});
-
-// 4b. seven long soft beams fanning down from the light at (740,-80), laid over the kelp
-[-30,-18,-8,0,9,19,30].forEach(th=>{const xc=740+1080*Math.tan(th/57.3),w=R(26,60);a.p(`M737 -80L743 -80L${rr(xc+w)} 1000L${rr(xc-w)} 1000Z`,a.lg(0,-80,0,1000,['#fff7cc',0],['#f6f6d0',.45],['#e4f4e6',1]),'opacity=".3"')});
-
-// 5. sea floor from y 930, with the sand pocket in the middle
-a.p(S([[-20,950,1],[200,934],[450,944],[700,928],[950,940],[1220,950,1],[1220,1220,1],[-20,1220,1]]),a.lg(0,920,0,1220,['#2c6160',0],['#1c4c52',.5],['#0d3441',1]));
-{const sand=S([[420,1080,1],[468,1052],[560,1044],[660,1050],[760,1040],[806,1066],[792,1110],[700,1136],[580,1146],[468,1134],[424,1110]]);
- a.p(sand,a.lg(0,1040,0,1146,['#d9cb94',0],['#bba56e',.6],['#8f7d4f',1]),'opacity=".9"');
- // ripples: rows of small wave crests, in a darker sand tone
- a.clip(sand,()=>{for(let k=0;k<4;k++){let d='';const y0=1062+k*20;for(let i=0;i<4;i++){const x=436+i*96+R(-20,20);d+=`M${rr(x)} ${rr(y0)}q${rr(22)} ${rr(-6)} ${rr(44)} 0q${rr(22)} ${rr(6)} ${rr(44)} 0`}a.line(d,'#7d6c44',2,.3)}
-  // caustic light lying on the sand
-  a.soft(600,1090,150,26,'#fffbd8',.6).soft(520,1122,80,14,'#fffbd8',.45).soft(720,1110,70,12,'#fffbd8',.4)});}
-
-// far boulders, pink crust, behind the rest
-a.rock(150,962,84,46,{col:['#7ea3a3','#5f8585','#416366'],moss:'#d77c98'});
-
-// 6. rock arch on the right, x 850-1130, y 760-1010, with a dark blue opening you can see through
-{a.soft(990,1012,160,20,'#0c2a3a',.55);const outer=S([[850,1010,1],[858,930],[884,852],[930,790],[990,764],[1052,776],[1098,820],[1124,900],[1132,1010,1]]);
- a.p(outer,a.lg(850,760,1130,1010,['#b5cbc4',0],['#73908a',.5],['#33525c',1]));
- a.clip(outer,()=>{a.soft(1120,930,44,130,'#1f3d4a',.75).soft(872,930,30,90,'#e4f6ee',.4);let d='';for(let i=0;i<12;i++){const x=R(860,1125),y=R(800,1000);d+=`M${rr(x)} ${rr(y)}q${rr(R(-4,4))} ${rr(20)} ${rr(R(-3,3))} ${rr(40)}`}a.line(d,'#2f4d55',2.5,.35)});
- const hole=S([[930,1010,1],[934,950],[952,898],[990,868],[1030,890],[1048,950],[1050,1010,1]]);
- a.p(hole,a.lg(0,868,0,1010,['#2a5a86',0],['#17365e',.5],['#0a1d3a',1]));
- a.line(S([[930,950],[952,898],[990,868],[1030,890],[1048,950]],false),'#e3fff3',4,.75);
- a.line(S([[884,852],[930,790],[990,764],[1052,776],[1098,820]],false),'#eafff6',5,.55);
- // sea fans fanned from one point on top of the arch
- for(let i=0;i<4;i++)a.frond(985,772,R(110,140),-115+i*30,i%2?'#d2567e':'#a4508e',{bend:40});}
-
-// 7. middle and far stems stand on the floor: stop them where the holdfasts grip, with red weed and orange cups on the rocks
-[[300,1036,'#c9584a'],[1040,1180,'#b8413f']].forEach(([x,y,c])=>{for(let i=0;i<2;i++)a.frond(x+R(-14,14),y,R(40,60),R(-120,-60),c,{bend:40})});
-[[120,1046],[240,1040],[560,930],[970,1080],[1110,1058]].forEach(([x,y])=>{a.p(S([[x-6,y],[x-4,y-8],[x,y-10],[x+4,y-8],[x+6,y]]),'#f08a3e');a.e(x,y-9,4,1.5,'#7a2e14',0,.6)});
-[[230,1098],[520,1132],[1140,1110]].forEach(([x,y])=>a.p(S([[x-16,y],[x-12,y-12],[x-2,y-18],[x+10,y-12],[x+16,y],[x,y+4]]),'#e39a5c','opacity=".9"'));
-
-// 8. near kelp: three big translucent golden stems at x 60, 190 and 1120, blades running off the edges
-[[60,30],[190,20],[1120,-30]].forEach(([x0,drift0])=>{
- const s={x0,yb:1078,yt:-30,drift:drift0,amp:14,ph:x0>600?0:.6};
- const sh=stemShape(s,44,24);
- a.p(sh,a.lg(x0-26,0,x0+26,0,['#5f5a22',0],['#d4c86c',.45],['#7a7230',1]),'opacity=".92"');
- a.clip(sh,()=>{let d='';for(let k=0;k<10;k++){const t=R(.05,.95),[x,y]=stemAt(s,t);d+=`M${rr(x+R(-14,14))} ${rr(y)}q${rr(R(-6,6))} 20 ${rr(R(-4,4))} 40`}a.line(d,'#4e4619',2.5,.35);a.soft(x0+6,600,12,520,'#fff3b8',.45)});
- if(x0===60)kelp(s,{step:70,Lr:[180,260],thR:[40,62],thL:[30,45],col:['#c9b55a','#a99a46'],op:.85,rib:'#f3ea9e'});
- if(x0===190)kelp(s,{step:70,Lr:[150,190],thR:[14,30],thL:[40,60],col:['#c9b55a','#a99a46'],op:.85,rib:'#f3ea9e'});
- if(x0===1120)kelp(s,{step:70,Lr:[190,240],thR:[40,60],thL:[30,45],col:['#c9b55a','#a99a46'],op:.85,rib:'#f3ea9e'});
-});
-
-// near boulders in front of the bottoms of the stems
-a.rock(90,1196,210,124,{col:['#3d6469','#2d5058','#1d3d46'],moss:'#c96a8e'});
-a.rock(330,1200,150,92,{col:['#3d6469','#2d5058','#1d3d46'],moss:'#c96a8e'});
-a.rock(1040,1204,230,132,{col:['#3d6469','#2d5058','#1d3d46'],moss:'#c96a8e'});
-a.rock(40,1046,150,84,{col:['#4f7c7e','#3d6a6e','#2a5358'],moss:'#c96a8e'});
-a.rock(300,1046,108,60,{col:['#4f7c7e','#3d6a6e','#2a5358'],moss:'#c96a8e'});
-hold(90,1078,HOLD);hold(190,1090,HOLD);hold(1120,1092,HOLD);
-
-// 9. fine bubbles in two loose strings with highlights, and a few drifting specks
-const bub=(x,y,r)=>{a.e(x,y,r,r*.97,'#e8fbff',0,.32);a.e(x-r*.35,y-r*.38,r*.32,r*.24,'#ffffff',0,.9)};
-for(let i=0;i<10;i++){const t=i/9;bub(300-40*t+6*Math.sin(i*1.7),990-790*t,R(4,10))}
-for(let i=0;i<9;i++){const t=i/8;bub(1000-60*t+5*Math.sin(i*2.1),690-610*t,R(6,15))}
-for(let i=0;i<14;i++)a.e(R(20,1180),R(20,1100),R(1,2.2),R(1,2.2),'#fff4cf',0,.6);
-
+// Inside a kelp forest, looking slightly up. Light falls from the surface, right of centre; every stem and blade streams the same way, as one current would push them.
+const {S,A,R,furry,leaves,tuft,flow,mix,n,inPoly}=require('../../tools/draw.js');
+const a=A(1200,1200),r=Math.round;
+// 1. water
+a.raw(`<rect width="1200" height="1200" fill="${a.lg(0,0,0,1200,['#dcefb8',0],['#9fdcc0',.16],['#58b7ae',.42],['#2b8590',.7],['#17566a',1])}"/>`);
+a.soft(740,20,560,330,'#fffbd0',.95).soft(700,420,420,420,'#a9e6c8',.5).soft(-20,700,340,620,'#0f4a5c',.65).soft(1220,700,330,620,'#0f4a5c',.65);
+// surface seen from below
+{let d='',e='';for(let i=0;i<44;i++){const y=R(-6,92),k=1-y/120,x=R(-60,1160),w=R(60,170)*(.5+k);const t=`M${r(x)} ${r(y)}q${r(w*.25)} ${n(-9*k-3)} ${r(w*.5)} ${n(R(-3,3))}t${r(w*.5)} ${n(R(-3,3))}q${r(-w*.3)} ${n(10*k+3)} ${r(-w*.5)} ${n(4*k+2)}t${r(-w*.5)} ${n(-3*k)}`;i%3?d+=t:e+=t}a.p(d,'#fffde4','opacity=".7"').p(e,'#7fcfb4','opacity=".55"')}
+// beams: narrow, uneven, gone before they reach the floor
+{const g=a.lg(740,0,700,900,['#fffde0',0,.42],['#eafbd2',.45,.15],['#d8f5d0',1,0]);for(const[x0,w0,x1,w1]of[[610,18,230,90],[650,30,360,60],[690,20,470,120],[735,34,610,70],[770,16,700,110],[806,30,850,60],[846,20,960,110],[880,14,1080,50]])a.p(`M${x0} -10h${w0}L${x1+w1} 930H${x1}Z`,g)}
+// 2. far kelp, nearly water, and a far shoal
+const stem=(x,y0,y1,A0,ph)=>{const p=[];for(let i=0;i<=12;i++){const t=i/12;p.push([x+Math.sin(t*5.2+ph)*A0*(.35+t*.9)+t*A0*.7,y0+(y1-y0)*t])}return p};
+a.def('b0','M0 0C12-9 26-15 44-14Q50-18 58-16Q66-20 76-18Q86-22 96-18Q106-19 116-12Q126-12 136-4Q150 0 178 22Q150 14 136 14Q126 18 114 13Q104 17 92 12Q80 17 70 11Q58 15 46 9C30 10 14 8 0 0Z');
+a.def('b1','M0 0C10-6 22-9 40-10Q48-15 58-11Q70-17 82-12Q94-16 104-10Q118-13 128-5Q144-6 154 4Q170 10 182 34Q164 24 148 22Q136 24 126 17Q112 20 100 14Q86 19 74 12Q60 16 46 10C28 10 12 7 0 0Z');
+a.def('m0','M4 0Q70-8 120 2T170 20M34-8q16 6 30-1M70-10q16 7 30 0M60 8q18-6 34-1M104-6q12 6 22 3');
+const kelp=(x,y0,y1,am,w,col,o)=>{const p=stem(x,y0,y1,am,o.ph||0),c=S(p,false).poly;a.line(S(p,false),mix(col[2],'#0f3a3c',.25),w*1.5).line(S(p,false),col[1],w).line(S(p,false),col[0],w*.35,.7);let acc=0,k=0;for(let i=1;i<c.length;i++){acc+=Math.hypot(c[i][0]-c[i-1][0],c[i][1]-c[i-1][1]);if(acc<o.gap)continue;acc=0;k++;const t=i/c.length,sd=k%2?1:-1,g=(sd>0?-34:-112)+R(-16,16)+(o.lean||0),z=o.len/175*(1-.35*t)*R(.85,1.15),[X,Y]=c[i],T=`transform="translate(${r(X)} ${r(Y)})rotate(${r(g)})scale(${z.toFixed(2)} ${(z*(sd>0?1:-1)*(o.fat||1)).toFixed(2)})"`;
+ a.raw(`<use href="#b${k%2}" fill="${col[k%3?1:(k%2?0:2)]}" ${T}/>`);if(o.vein)a.raw(`<g ${T}><use href="#m0" stroke="${mix(col[0],'#ffffff',.35)}" stroke-width="1.800" opacity=".45"/></g>`);if(o.float){const q=g/57.3;a.e(X+Math.cos(q)*o.float*1.1,Y+Math.sin(q)*o.float*1.1,o.float*1.15,o.float*.8,col[0],g)}}};
+for(const[x,ph]of[[70,0],[180,1],[290,.4],[352,2],[850,.7],[930,1.6],[1010,.2],[1090,1.2],[1160,2.2]])kelp(x,960,-30,40,3.5,['#8fd3b4','#6fbfae','#5cb0a6'],{gap:58,len:62,ph});
+{let d='';for(let i=0;i<34;i++){const t=R(0,6.28),q=Math.sqrt(R()),x=420+Math.cos(t)*q*130,y=360+Math.sin(t)*q*46;d+=`M${r(x)} ${r(y)}q8-5 17 0l6-4v8l-6-4q-9 5-17 0`}a.p(d,'#e3f7e6','opacity=".62"')}
+// far floor and rocks
+a.land([[-20,952],[160,930],[340,956],[560,942],[780,960],[980,936],[1220,950]],['#4f9f9c','#2f7780','#1d5364'],{blades:0,bottom:1215,mottle:6});
+for(const[x,y,w,h]of[[250,962,90,46],[330,968,60,28],[760,966,84,40],[560,956,50,22]])a.p(furry(S([[x-w/2,y,1],[x-w*.42,y-h*.6],[x-w*.1,y-h],[x+w*.25,y-h*.86],[x+w/2,y,1]]),7,3,.2),a.lg(0,y-h,0,y,'#6fb0a6','#2f7079'));
+// 3. middle kelp
+const mid=['#b5b04a','#7f8a38','#53682f'];
+for(const[x,ph,l]of[[128,.3,120],[262,1.1,112],[318,.1,92],[888,.9,96],[960,.2,116],[1052,1.4,124]])kelp(x,1000,-40,56,5,mid,{gap:44,len:l*1.25,ph,float:5});
+// 6. the arch: one weathered mass with a crooked opening you see through
+const ar=S([[812,1040,1],[826,980],[818,930],[846,876],[850,832],[892,790],[930,776],[978,752],[1040,760],[1078,780],[1126,784],[1166,832],[1180,890],[1206,940],[1222,1050,1]]);
+const hole=S([[912,1042,1],[906,990],[922,946],[916,914],[950,880],[986,870],[1022,884],[1052,912],[1056,956],[1078,996],[1076,1042,1]]);
+a.soft(1010,1040,260,30,'#0c3442',.7);
+a.form(ar,['#8fb0a4','#4f7a80','#1f4552'],{k:.26,marks(){let d='',l='';for(let i=0;i<30;i++){const x=R(830,1190),y=R(780,1020);d+=`M${r(x)} ${r(y)}l${r(R(8,18))} ${r(R(-8,4))}l${r(R(4,14))} ${r(R(6,20))}`;l+=`M${r(x+3)} ${r(y-5)}l${r(R(8,16))} ${r(R(-8,3))}`}a.line(d,'#1a3a46',2.600,.55).line(l,'#c5dccb',2,.5);for(let i=0;i<9;i++)a.soft(R(840,1180),R(790,1000),40,22,i%2?'#a9c6b4':'#1f4552',.45)}});
+a.p(hole,a.lg(0,870,0,1040,['#4fa6ac',0],['#2b7f8c',.6],['#226a78',1]));a.clip(hole,()=>{a.soft(990,900,60,60,'#8fdcc8',.6);a.p('M900 1010q50-14 100-6t90-4v50H900z','#2f7780');a.line(hole,'#10303c',30,.55,'transform="translate(9 11)"');a.p(furry(S([[930,1012],[950,990],[976,1012]]),5,3,.2),'#3f8a90')});a.line(S([[912,1042],[906,990],[922,946],[916,914],[950,880],[986,870]],false),'#b9d8c6',3,.5);
+// pink crust and sea fans on it
+a.p(furry(S([[846,876],[852,834],[892,792],[930,778],[978,754],[1040,762],[1078,782],[1124,786],[1160,826],[1120,816],[1070,812],[1030,790],[980,790],[930,812],[890,836],[868,880]]),8,5,.2),a.lg(0,756,0,880,'#f3a9b4','#b7607c'));
+a.sym('fan',()=>{const br=(x,y,g,l,w)=>{if(l<9)return'';const q=g/57.3,X=x+Math.cos(q)*l,Y=y+Math.sin(q)*l;F[w>3?0:1]+=`M${n(x)} ${n(y)}Q${n((x+X)/2+R(-3,3))} ${n((y+Y)/2)} ${n(X)} ${n(Y)}`;br(X,Y,g-R(12,26),l*.78,w*.7);br(X,Y,g+R(12,26),l*.78,w*.7)},F=['',''];br(0,0,-90,30,7);a.line(F[0],'#a33a5e',5).line(F[1],'#d9688a',2.200)});
+a.place('fan',1000,768,.95);a.place('fan',1096,792,.75,{rot:14});a.place('fan',900,800,.6,{rot:-16});
+// 5. sand pocket: scooped between the rocks, lit, rippled
+a.land([[-20,1046],[140,1030],[300,1050],[430,1040],[640,1034],[820,1042],[980,1050],[1220,1036]],['#5b9c94','#2c6a74','#15404f'],{blades:0,mottle:6});
+const sand=a.land([[-20,1100],[140,1084],[290,1090],[420,1064],[560,1050],[700,1046],[830,1058],[950,1086],[1090,1080],[1220,1098]],['#ece5b4','#bfc495','#5f9088'],{blades:0,mottle:5,horizon:900});a.soft(0,1160,300,130,'#15404f',.75).soft(1200,1160,300,130,'#15404f',.75);
+a.clip(sand,()=>{let d='',l='';for(let i=0;i<9;i++){const y=1056+i*15,w=5+i*.8;let p=`M-20 ${y}`;for(let x=-20;x<1200;x+=62)p+=`q15 ${n(-w)} 31 0t31 0`;d+=p;l+=p.replace(`M-20 ${y}`,`M-14 ${y-4}`)}a.line(d,'#7d8a68',3,.4).line(l,'#fbf6cf',2.500,.5);a.soft(640,1080,220,40,'#fffbd0',.6)});a.net([[300,1110],[560,1056],[860,1070],[960,1130],[800,1196],[400,1196]],96,'#fffff0',4,.24,{flat:.4});
+// boulders, crusts, corals
+const BC=['#7fa3a0','#456e78','#1a3b49'];for(const i of[0,1])a.sym('kb'+i,()=>a.rock(0,0,200,[130,100][i],{col:BC,moss:'#d5748c',noShadow:1}));
+for(const[x,y,w,i,f]of[[60,1100,210,0],[236,1076,130,1,1],[1130,1112,240,0,1],[968,1092,110,1],[190,1190,230,1],[1010,1204,190,1,1],[330,1204,120,0]]){a.soft(x+8,y+3,w*.62,14,'#0b2c3a',.6);a.place('kb'+i,x,y,w/200,{flip:f})}
+a.sym('cup',()=>{for(const[x,y,k]of[[-16,0,1],[2,-6,1.2],[18,2,.9]]){a.p(`M${x-7*k} ${y-14*k}Q${x-5*k} ${y} ${x-4*k} ${y+6}H${x+4*k}Q${x+5*k} ${y} ${x+7*k} ${y-14*k}Z`,a.lg(x-7,0,x+7,0,'#ffb35c','#c9541c'));a.e(x,y-14*k,7.500*k,3.600*k,'#ffd08a').e(x,y-14*k,4.500*k,2*k,'#a8401a')}});
+for(const[x,y,k]of[[36,1010,1.200],[150,1128,1.300],[256,1018,.9],[1092,1012,1.100],[1168,1030,1],[980,1034,.8],[1040,1150,1.200],[330,1128,.9]])a.place('cup',x,y,k);
+a.def('rw',tuft(11,58));for(const[x,y,k,c]of[[104,1024,1.200,'#a8385a'],[214,1132,1.100,'#c74f6c'],[1130,1000,1,'#a8385a'],[1030,1128,.9,'#c74f6c'],[300,1140,.9,'#8f2f52'],[930,1050,.8,'#a8385a'],[1186,1150,1.300,'#c74f6c']])a.use('rw',x,y,k,c);
+a.place('fan',60,1010,1.050,{rot:-8});a.place('fan',1180,1022,1.100,{rot:10});
+// 4. near kelp at the frame, glowing where the light is behind it
+const nearK=['#e6cf5c','#b3982f','#7a6a22'];
+const hold=(x,y,k)=>{let d='';for(let i=0;i<9;i++){const g=(20+i*17.500)/57.3;d+=`M${x} ${y-26*k}Q${n(x+Math.cos(g)*30*k)} ${n(y-16*k)} ${n(x+Math.cos(g)*54*k)} ${n(y+Math.sin(g)*16*k)}`}a.line(d,'#5b4d1a',9*k).line(d,'#a88f34',4*k)};
+hold(70,1120,1.200);hold(196,1160,1.100);hold(1140,1140,1.200);
+kelp(70,1110,-60,60,10,nearK,{gap:80,len:270,ph:.2,float:10,vein:1,fat:1.1});
+kelp(1150,1130,-60,-52,10,nearK,{gap:80,len:255,ph:.6,float:10,vein:1,fat:1.1});
+kelp(196,1150,-60,-56,9,['#d6c24e','#9c8c2c','#65601f'],{gap:92,len:200,ph:1.5,float:9,vein:1});
+// 7. bubbles and drifting specks
+{let i=0;for(const[x0,y0,m]of[[390,900,12],[820,740,11]])for(let j=0;j<m;j++){const x=x0+Math.sin(j*1.3)*15+R(-6,6),y=y0-j*46+R(-9,9),q=3+j*.75+R(-1,1.5);a.e(x,y,q,q,'#eafff4',0,.32);a.raw(`<circle cx="${n(x)}" cy="${n(y)}" r="${n(q)}" stroke="#f3fff8" stroke-width="1.400" opacity=".85"/>`);a.e(x-q*.35,y-q*.4,q*.28,q*.22,'#ffffff')}let d='';for(;i<70;i++)d+=`M${r(R(0,1200))} ${r(R(100,1000))}h.1`;a.line(d,'#f3ffe6',2.600,.5)}
 module.exports=a;
