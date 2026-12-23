@@ -38,6 +38,17 @@ Do not count elements; few, well-made shapes beat many simple ones. Up to 110 KB
 | `a.scatter(count,horizon,[avoid...],(x,y,k,i)=>{...},{x0,x1})` | ground cover at the right size `k` for its distance. `avoid` takes shapes (the path) and boxes `[x0,y0,x1,y1]` |
 | `a.leaf(x,y,size,colour,{flat:.5})` | one leaf. `flat:.5` lies on the ground; leave it out for a falling leaf |
 
+| `a.rock(x,base,w,h,{col:[lit,own,shade],moss:'#7d9048'})` | a boulder with planes. Overlap three or four of different sizes; never draw rocks as ovals |
+| `a.pool([[x,y],...],[far,...,near],{bank:'#7d6a48',reflect:[[x,w,h,colour]]})` | still water inside your shore line: soft wet bank, glints, reflections hanging down from the far shore. Make the shore wide, flat and uneven, 10 to 16 points |
+| `a.cloud(x,base,w,h,{lit,shade,op})` `a.streak(x,y,w,h,colour,opacity)` | heaped cloud with a flat base; thin high streaks for evening |
+| `a.ridge(x0,x1,base,h,colour,{peaks:5,rough:0..1})` | far hills (rough 0) or mountains (rough 1). Use two or three, palest at the back |
+| `a.peak([x,y],base,x0,x1,{col:[lit,shade],snow:.45})` | one great mountain in planes with snow |
+| `a.spruce(x,base,h,tones,{far,snow:1,width:.2})` | pointed fir or spruce. tones dark to bright |
+| `a.umbrella(x,base,h,w,tones)` | acacia with flat layered crown |
+| `a.frond(x,y,length,angle,colour,{bend:55})` | one arching fern or palm frond; angle -90 is up. A fern is 7 to 11 of them fanned from one point, back ones darker; a tree fern the same on a trunk |
+| `a.boards([tl,tr,br,bl],count,[lit,own,dark],{dir:'down'})` | planks inside four corners, in perspective: table, dock, floor, door, fence, wall. `dir:'across'` lays them side to side, wider when nearer |
+| `a.courses(wall,w,h,[light,dark],{kind:'brick'})` | brick or `stone` courses over a wall you have already painted, clipped to it |
+
 Example: `a.def('t',tuft(13,60)); a.scatter(40,540,[path,[700,400,980,640]],(x,y,k,i)=>a.use('t',x,y,k,['#7f8f45','#a7ae5c'][i%2]));`
 Shapes may be given as plain point lists anywhere. Everything the brushes do not cover (buildings, benches, lamps) you build with the tools above.
 
