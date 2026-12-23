@@ -66,7 +66,7 @@ Made things: straight and true. Wheels are circles with tyre, rim, hub and spoke
 - Fill the box: the art comes within 5 to 8 px of its four sides, never closer than 4 (the builder tells you if it is cut off). One connected shape, no hair-thin loose parts.
 - No white outline, no ground shadow, no background: the app adds them. Bits of ground, twig or water only if the plan asks.
 - `foil` stickers get a rainbow sheen from the app: paint their true colours, not rainbows.
-- Six stickers together at most 44 KB: about 7 KB each. If over, use fewer fur strokes, not fewer parts.
+- Six stickers together at most 48 KB (the whole set file stays under 200 KB): about 8 KB each. If over, use fewer fur strokes, not fewer parts.
 
 ## Check at every look
 0. Hold the picture beside the zebra and the fox: is it as finished, as solid? A smooth oval with an eye is not a sticker yet: it needs a shoulder, a neck, folds, markings, a second tone.

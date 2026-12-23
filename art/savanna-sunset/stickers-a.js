@@ -27,7 +27,7 @@ list.push({id:'elephant',label:'African elephant',finish:'vinyl',w:286,h:226,svg
 }
 { // ---- giraffe, standing, neck nearly upright. Checked: two ossicones with dark tufts, patches tan-brown with cream lines between, legs pale below the knee, tufted tail
 const a=A(168,316);
-const z=a.quad({x:78,base:308,h:134,len:.62,depth:.4,leg:.07,rump:.88,neck:[80,1.35],neckW:[.36,.17],head:[28,.33],type:'deer',foot:'hoof',
+const z=a.quad({x:78,base:306,h:132,len:.62,depth:.4,leg:.07,rump:.88,neck:[80,1.28],neckW:[.36,.17],head:[28,.33],type:'deer',foot:'hoof',
  col:['#e8b56a','#c88a48','#9a6230'],legCol:['#f2e3c4','#ddc49a','#b29a72'],footCol:'#3a2a1e',
  marks(part,s,at,pts){
   const blob=(cx,cy,r,k)=>S(Array.from({length:6},(_,i)=>{const t=i/6*6.283,q=r*(1+.22*Math.sin(i*2.3+k));return[cx+Math.cos(t)*q*1.1,cy+Math.sin(t)*q*.9]}));

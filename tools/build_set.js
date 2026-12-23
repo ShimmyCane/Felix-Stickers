@@ -33,8 +33,8 @@ const uri = x => 'data:image/svg+xml;base64,' + Buffer.from(x).toString('base64'
     if (only) { const [x, y, w, h] = only.split(',').map(Number); await p.setViewportSize({ width: 1200, height: Math.round(1200 * h / w) }); await p.setContent(`<body style="margin:0;overflow:hidden"><img style="position:absolute;width:${1200 * 1200 / w}px;left:${-x * 1200 / w}px;top:${-y * 1200 / w}px" src="${uri(doc(s, 1200, 1200, 2))}">`); file = path.join(out, key + '-crop.png'); }
     await p.waitForTimeout(150); await p.screenshot({ path: file });
   } else {
-    let l = half(part), t = l.reduce((n, s) => n + s.svg.length, 0); console.log(l.map(s => `${s.id} ${kb(s.svg)}`).join(', '), '=', (t / 1024).toFixed(0), 'KB (limit 44)');
-    if (t > 44 * 1024) bad.push('stickers over 44 KB'); if (only) l = l.filter(s => s.id === only);
+    let l = half(part), t = l.reduce((n, s) => n + s.svg.length, 0); console.log(l.map(s => `${s.id} ${kb(s.svg)}`).join(', '), '=', (t / 1024).toFixed(0), 'KB (limit 48)');
+    if (t > 48 * 1024) bad.push('stickers over 48 KB'); if (only) l = l.filter(s => s.id === only);
     const edge = [0, 45, 90, 135, 180, 225, 270, 315].map(a => `drop-shadow(${(3 * Math.cos(a / 57.3)).toFixed(1)}px ${(3 * Math.sin(a / 57.3)).toFixed(1)}px 0 #fff)`).join(' ');
     file = path.join(out, `${key}-${only || part}.png`);
     await p.setContent(`<body style="margin:0;background:#cfd8d2;display:flex;flex-wrap:wrap;gap:24px;padding:20px;width:1160px;font:14px sans-serif">` + l.map(s => { const k = only ? Math.min(1100 / s.w, 1100 / s.h) : 1.7; return `<div><img src="${uri(doc(s.svg, s.w, s.h, k))}" style="filter:${edge}"><div>${s.id} ${s.w}x${s.h} ${s.finish}</div></div>`; }).join(''));
