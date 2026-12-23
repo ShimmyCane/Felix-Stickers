@@ -27,7 +27,7 @@ function furry(sh,step,amp,lean=1){step*=1.35;const w=walk(sh.poly,step);let c=0
   to(tx,ty);to(b[0],b[1])}
  return{d:d+'Z',poly:sh.poly}}
 class Art{constructor(w,h){this.w=w;this.h=h;this.defs='';this.b='';this.k=0;this.sg={}}
- id(){return'abcdefghijklmnopqrstuvwxyz'[this.k%26]+(this.k++/26|0||'')}
+ id(){return'abcdefghijklmnopqrstuvwxyz'[this.k%26]+(this.k++/26|0||'')+'_'} // the _ keeps these names apart from names given by hand, such as b1
  raw(s){this.b+=s;return this}
  lg(x1,y1,x2,y2,...st){const i=this.id();this.defs+=`<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}">${this.st(st)}</linearGradient>`;return`url(#${i})`}
  rg(cx,cy,r,...st){const i=this.id();this.defs+=`<radialGradient id="${i}" gradientUnits="userSpaceOnUse" cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}">${this.st(st)}</radialGradient>`;return`url(#${i})`}
@@ -169,6 +169,24 @@ Art.prototype.boards=function(quad,count,cols,o={}){const[a,b,c,d]=quad,L=(p,q,t
 // courses of brick or stone over a wall already painted, clipped to it. w,h = size of one block; kind 'brick' (even) or 'stone' (uneven, some blocks toned)
 Art.prototype.courses=function(shape,w,h,cols,o={}){const s=shp(shape),[x0,y0,x1,y1]=bbox(s.poly),st=o.kind==='stone';this.clip(s,()=>{let j='',hi='',A='',B='',r=0;for(let y=y0;y<y1;y+=h,r++){j+=`M${n(x0)} ${n(y)}H${n(x1)}`;for(let x=x0-(r%2)*w/2;x<x1;){const l=w*(st?R(.7,1.35):1);if(!st||R()<.9)j+=`M${n(x+l)} ${n(y)}v${n(h)}`;const z=R();const q=`M${n(x+1)} ${n(y+1)}h${n(l-2)}v${n(h-2)}h${n(2-l)}Z`;if(z<(o.tone||.13))A+=q;else if(z>1-(o.tone||.13))B+=q;x+=l}}
  if(A)this.p(A,cols[0],'opacity=".4"');if(B)this.p(B,cols[1],'opacity=".35"');this.line(j,cols[1],Math.max(.7,h/14),o.op||.32)});return this};
+// ---- brushes, third box: ground that rolls, true reflections, one good drawing used many times ----
+// a stretch of ground from its top edge down. top = [[x,y],...] left to right; cols [crest in light, own, deep]. Lit crest, pools of light and shade, grass strokes that grow toward the viewer, blades along the crest.
+// Lay two to five over one another, far to near, each starting lower: that is what makes land roll
+Art.prototype.land=function(top,cols,o={}){const bt=o.bottom||1215,x0=top[0][0],x1=top[top.length-1][0],y0=Math.min(...top.map(p=>p[1])),H=bt-y0,hz=o.horizon??y0-40,T=top.map((p,i)=>i===0||i===top.length-1?[p[0],p[1],1]:p),s=S([...T,[x1,bt,1],[x0,bt,1]]),tp=S(T,false),K=y=>Math.max(.06,(y-hz)/(1200-hz)),[a,b,c]=cols;
+ this.p(s,this.lg(0,y0,0,y0+Math.min(H,o.depth||H),[a,0],[b,.4],[c,1]));
+ this.clip(s,()=>{this.line(tp,mix(a,'#fffbe0',.45),n(8+26*K(y0+40)),.45,`transform="translate(0 ${n(4+10*K(y0+40))})"`);
+  for(let i=0;i<(o.mottle??9);i++){const y=y0+H*R(.08,.95),k=K(y);this.soft(R(x0,x1),y,R(130,300)*(.35+k),R(12,30)*(.4+k*1.5),i%2?mix(a,'#fffbe0',.2):c,o.mottleOp??.5,R(-4,4))}
+  if(o.blades!==0){const N=o.blades||70;for(const[col,sg]of[[mix(c,'#1f2c18',.12),1],[mix(a,'#fbf7c4',.3),2]]){for(const[lo,hi]of[[0,.4],[.4,1]]){let d='';for(let i=0;i<N/2;i++){const y=y0+H*R(lo,hi),k=K(y),l=(4+26*k)*R(.5,1.2);if(y>1212)continue;d+=`M${Math.round(R(x0,x1))} ${Math.round(y)}q${n(R(-1,1)*l*.1)} ${n(-l*.6)} ${n(R(-.4,.4)*l)} ${n(-l)}`}if(d)this.line(d,col,n(.9+3*K(y0+H*(lo+hi)/2)),o.bladeOp||.5)}}}});
+ if(o.fringe){let d='';const P=tp.poly,st=Math.max(1,Math.round((o.step||9)/3));let acc=0;for(let i=1;i<P.length;i++){acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);while(acc>(o.step||9)){acc-=(o.step||9);const l=o.fringe*R(.4,1.2);d+=`M${n(P[i][0])} ${n(P[i][1]+3)}q${n(R(-.1,.1)*l)} ${n(-l*.6)} ${n(R(-.5,.5)*l)} ${n(-l)}`}}this.line(d,mix(a,b,.6),n(Math.max(1,o.fringe/9)),.95)}return s};
+// draw something, then again upside down below the line y, as still water shows it. squash .9, op .5
+Art.prototype.reflect=function(y,fn,o={}){const id=this.id()+'r',b=this.b;this.b='';fn();const g=this.b;this.b=b;this.defs+=`<g id="${id}">${g}</g>`;const k=o.squash||.9;const f=`<use href="#${id}" transform="matrix(1 0 0 ${-k} 0 ${n(y*(1+k))})" opacity="${o.op||.5}"/>`;this.b+=o.only?f:f+`<use href="#${id}"/>`;return this};
+// one detailed drawing made round 0,0, then placed many times for a few bytes each: trees, ferns, flowers, reeds
+Art.prototype.sym=function(id,fn){const b=this.b;this.b='';fn();this.defs+=`<g id="${id}">${this.b}</g>`;this.b=b;return this};
+Art.prototype.place=function(id,x,y,k=1,o={}){this.b+=`<use href="#${id}" transform="translate(${n(x)} ${n(y)})${o.rot?`rotate(${n(o.rot)})`:''}scale(${+(o.flip?-k:k).toFixed(3)} ${+(k*(o.flat||1)).toFixed(3)})"${o.op?` opacity="${o.op}"`:''}/>`;return this};
+// a net of joined cells inside a shape: sunlight on the bottom of clear water, cracked mud, giraffe skin. size = width of a cell; flat .5 lays it on the ground
+Art.prototype.net=function(shape,size,col,w=2.5,op=.45,o={}){const sh=shp(shape),[x0,y0,x1,y1]=bbox(sh.poly),v={},f=o.flat||1,V=(i,j)=>v[i+','+j]=v[i+','+j]||[(i*.5+R(-.2,.2))*size,(j*.29+R(-.16,.16))*size*f];let d='';const near=o.grow?y=>1:0;
+ for(let r=0,y=y0;y<y1+size;y+=size*.87*f,r++)for(let c=0,x=x0;x<x1+size;x+=size,c++){const i=c*2+(r%2),j=r*3,q=[[i,j+2],[i+1,j+1],[i+1,j-1],[i,j-2]].map(([a,b])=>{const z=V(a,b);return[x0+z[0],y0+z[1]]});const m=(a,b)=>`Q${n((a[0]+b[0])/2+R(-.08,.08)*size)} ${n((a[1]+b[1])/2+R(-.08,.08)*size*f)} ${n(b[0])} ${n(b[1])}`;d+=`M${n(q[0][0])} ${n(q[0][1])}${m(q[0],q[1])}${m(q[1],q[2])}${m(q[2],q[3])}`}
+ return this.clip(sh,()=>this.line(d,col,w,op))};
 // hanging strands of narrow leaves: weeping willow, trailing plants. Falls from (x,y) for len px; sway bends it sideways. The three drawings are reused, so fifty strands stay light
 Art.prototype.strand=function(x,y,len,col,o={}){if(!this.snd){this.snd=1;for(let v=0;v<3;v++){let d='',k=[-10,8,14][v];for(let i=0;i<30;i++){const t=i/30,X=k*Math.sin(t*2.2),Y=t*200,sd=i%2?1:-1,l=R(13,20)*(1-.35*t);d+=`M${n(X)} ${n(Y)}q${n(sd*l*.42)} ${n(l*.22)} ${n(sd*l*.45+R(-2,2))} ${n(l)}q${n(-sd*l*.38)} ${n(-l*.35)} ${n(-sd*l*.45)} ${n(-l)}Z`}d+=`M-1 0Q${n(k*.6-1)} 60 ${n(k*Math.sin(1.1))} 100T${n(k*Math.sin(2.2))} 204Q${n(k*Math.sin(1.1)+2)} 110 1 0Z`;this.def('sd'+v,d)}}
  const k=len/200;this.b+=`<use href="#sd${Math.floor(R()*3)}" fill="${col}" transform="translate(${n(x)} ${n(y)})rotate(${n(o.rot??R(-3,3))})scale(${n((R()<.5?-1:1)*(o.wide||Math.min(1.25,Math.max(.7,k*.6))))} ${k.toFixed(2)})"${o.op?` opacity="${o.op}"`:''}/>`;return this};
