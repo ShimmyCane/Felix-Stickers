@@ -50,7 +50,7 @@ class Art{constructor(w,h){this.w=w;this.h=h;this.defs='';this.b='';this.k=0;thi
   return min(`<defs>${ex}${defs}</defs><g fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</g>`)}}
 const setInt=()=>{snap=Math.round};const min=s=>s.replace(/ d="([^"]+)"/g,(m,d)=>` d="${mind(d)}"`).replace(/ (opacity|stroke-width|stop-opacity|offset)="0\./g,' $1=".');
 // number formatting: 1 decimal, no leading zero, drop separators that are not needed
-function mind(d){const T=d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)/g),AR={M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2,Z:0};let o='',prev='',last='',x=0,y=0,sx=0,sy=0,i=0,cmd='';
+function mind(d){if(/[aA]/.test(d))return d;const T=d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)/g),AR={M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2,Z:0};let o='',prev='',last='',x=0,y=0,sx=0,sy=0,i=0,cmd='';
  const put=(c,v)=>{const N=v.map(q=>n(q));let s=(c===last&&c!=='M')||(last==='m'&&c==='l'&&0)?'':c,p=s?'':prev;for(const t of N){s+=(p===''||t[0]==='-'||(t[0]==='.'&&p.includes('.')))?t:' '+t;p=t}return[s,p]};
  while(i<T.length){if(/[a-zA-Z]/.test(T[i]))cmd=T[i++];const u=cmd.toUpperCase(),k=AR[u];if(u==='Z'){o+='Z';last='Z';prev='';x=sx;y=sy;continue}
   let v=T.slice(i,i+k).map(q=>snap(+q));i+=k;const rel=cmd!==u;const ab=v.map((q,m)=>u==='H'?q+(rel?x:0):u==='V'?q+(rel?y:0):q+(rel?(m%2?y:x):0)),re=ab.map((q,m)=>u==='H'?q-x:u==='V'?q-y:q-(m%2?y:x));
@@ -62,8 +62,8 @@ const A=(w,h)=>new Art(w,h);
 const flow=pts=>(x,y)=>{let sx=0,sy=0;for(const[a,b,g]of pts){const w=1/((x-a)**2+(y-b)**2+20);sx+=w*Math.cos(g/57.3);sy+=w*Math.sin(g/57.3)}return Math.atan2(sy,sx)*57.3};
 // many leaves in ONE path, scattered in an oval w x h around 0,0
 const leaves=(count,w,h,len)=>{let p='';const r=Math.round;for(let i=0;i<count;i++){const t=R(0,6.28),k=Math.sqrt(R()),x=Math.cos(t)*k*w,y=Math.sin(t)*k*h,g=R(0,6.28),l=len*R(.7,1.3),c=Math.cos(g)*l,s=Math.sin(g)*l;p+=`M${r(x)} ${r(y)}q${r(c*.4-s*.42)} ${r(s*.4+c*.42)} ${r(c)} ${r(s)}q${r(-c*.4+s*.42)} ${r(-s*.4-c*.42)} ${r(-c)} ${r(-s)}`}return p};
-// one grass tuft in ONE path, root at 0,0
-const tuft=(blades=13,tall=60)=>{let p='';const r=Math.round,m=(blades-1)/2;for(let i=0;i<blades;i++){const x=(i-m)*5,l=R(.55,1.15)*tall*(1-Math.abs(i-m)/(m+5)),b=(i-m)*5.5+R(-6,6);p+=`M${r(x-3)} 0Q${r(x+b*.2-2)} ${r(-l*.6)} ${r(x+b)} ${r(-l)}Q${r(x+b*.2+3)} ${r(-l*.5)} ${r(x+3)} 0Z`}return p};
+// one grass tuft in ONE path, root at 0,0. Blades spring from one small spot, so the foot is never a flat cut
+const tuft=(blades=13,tall=60)=>{let p='';const r=v=>Math.round(v*10)/10,m=(blades-1)/2;for(let i=0;i<blades;i++){const u=(i-m)/(m||1),x=u*blades*1.1,y=(1-u*u)*tall*.07,l=R(.55,1.15)*tall*(1-.42*Math.abs(u)),b=u*blades*3.4+R(-6,6),w=tall*.05+.8;p+=`M${r(x)} ${r(y)}Q${r(x+b*.2-w)} ${r(-l*.55)} ${r(x+b)} ${r(-l)}Q${r(x+b*.2+w)} ${r(-l*.5)} ${r(x)} ${r(y)}Z`}return p};
 Art.prototype.def=function(id,d){this.defs+=`<path id="${id}" d="${d.d||d}"/>`;return this};
 Art.prototype.use=function(id,x,y,k,col,o={}){this.b+=`<use href="#${id}" fill="${col}" transform="translate(${n(x)} ${n(y)})scale(${+(o.flip?-k:k).toFixed(3)} ${+(k*(o.flat||1)).toFixed(3)})${o.rot?`rotate(${Math.round(o.rot)})`:''}"${o.op?` opacity="${o.op}"`:''}/>`;return this};
 Art.prototype.save=function(f){require('fs').writeFileSync(f,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}">${this.out()}</svg>`)};
@@ -94,9 +94,9 @@ Art.prototype.tree=function(x,base,h,tones,o={}){const far=o.far||0,air=o.air||'
  this.trunk({x,base,top:base-h*.46,w,flare:.8,col:b});for(const[dx,dy]of[[-.2,-.66],[.21,-.7],[-.07,-.84],[.1,-.86]])this.branch([[x,base-h*.4],[x+dx*h*.4,base-h*.54],[x+dx*h,base+dy*h]],w*.62,w*.14,b);
  // crown: seven to nine overlapping boughs of leaves, dark ones behind, sunlit ones upper left
  const L=[[.02,.16,.62,0],[.62,.2,.5,0],[-.62,.24,.5,0],[.34,-.42,.56,0],[-.78,-.02,.42,1],[.74,-.1,.44,1],[-.36,-.36,.56,1],[.12,-.7,.46,1],[.2,.08,.5,1],[-.28,.18,.44,2]],id='tr';
- if(!this.trd){this.trd=1;for(let v=0;v<3;v++)this.def(id+v,leaves(40,58,42,11))}
+ if(!this.trd){this.trd=1;for(let v=0;v<3;v++)this.def(id+v,leaves(34,58,42,12))}
  for(const[dx,dy,z,k]of L){const X=x+dx*r*R(.92,1.08),Y=cy+dy*r*R(.92,1.08),q=r*z*R(.92,1.08),m=[];for(let i=0;i<9;i++){const g=i/9*6.28,u=R(.84,1.14);m.push([X+Math.cos(g)*q*1.12*u,Y+Math.sin(g)*q*.82*u])}
-  const lo=mix(t[0],t[1],k*.3),mi=mix(t[0],t[1],.45+k*.27),hi=mix(t[1],t[2],k*.36);this.p(furry(S(m),Math.max(5,h*.03),h*.024,.3),this.lg(X-q*.7,Y-q*.8,X+q*.5,Y+q*.8,[hi,0],[mi,.5],[lo,1]));
+  const lo=mix(t[0],t[1],k*.3),mi=mix(t[0],t[1],.45+k*.27),hi=mix(t[1],t[2],k*.36);this.p(furry(S(m),Math.max(6,h*(h<150?.07:.042)),h*.026,.3),this.lg(X-q*.7,Y-q*.8,X+q*.5,Y+q*.8,[hi,0],[mi,.5],[lo,1]));
   const e=q/62;this.use(id+k,X+q*.12,Y+q*.16,e,lo,{rot:R(0,360),op:.6});this.use(id+(k+1)%3,X-q*.05,Y-q*.06,e*.95,mix(t[1],t[2],k*.4),{rot:R(0,360),op:.9});if(k)this.use(id+(k+2)%3,X-q*.22,Y-q*.28,e*.62,k>1?(t[3]||mix(t[2],'#fff2c8',.35)):t[2],{rot:R(0,360),op:.95})}
  return this};
 // a misty row of far trees along the horizon, one shape
@@ -109,4 +109,69 @@ Art.prototype.way=function(pts,horizon,nearWidth,paint,o={}){const c=S(pts,false
 Art.prototype.scatter=function(count,horizon,avoid,fn,o={}){let g=0,k=0;while(k<count&&g++<count*40){const t=Math.pow(R(),o.near||.7),y=horizon+25+(1190-horizon-25)*t,x=R(o.x0??0,o.x1??1200);if(avoid.some(z=>inside(z,x,y)))continue;fn(x,y,.18+.95*(y-horizon)/(1200-horizon),k++)}return this};
 // single leaves: falling through the air (flat 1) or lying on the ground (flat .4)
 Art.prototype.leaf=function(x,y,size,col,o={}){if(!this.lf1){this.lf1=1;this.def('leaf1','M-10 0Q-4-7 10 0Q-3 6-10 0Z')}return this.use('leaf1',x,y,size/20,col,{rot:R(0,360),...o})};
+
+// ---- brushes, second box: rock, water, sky, mountains, other trees, built surfaces ----
+// a boulder with planes: top lit, front in its own colour, right side in shade. Stands on base, x = middle
+Art.prototype.rock=function(x,base,w,h,o={}){const c=o.col||['#d3cbbb','#a39a8b','#6d665e'],v=(a,b)=>R(a,b),X=u=>x+u*w,Y=t=>base-t*h;
+ const p={a:[X(-.5*v(.94,1.04)),Y(.05)],b:[X(-.47),Y(v(.38,.52))],c:[X(-.3*v(.9,1.1)),Y(v(.78,.9))],d:[X(v(-.08,.06)),Y(1)],e:[X(v(.2,.28)),Y(v(.84,.95))],f:[X(.42),Y(v(.5,.64))],g:[X(.5),Y(.1)],h:[X(.36),Y(-.04)],i:[X(-.1),Y(-.07)],j:[X(-.38),Y(-.04)],m:[X(v(-.12,-.02)),Y(v(.56,.68))],q:[X(v(.16,.24)),Y(v(.48,.58))]};
+ const out=S([p.a,p.b,[...p.c,1],p.d,[...p.e,1],p.f,p.g,p.h,p.i,p.j]);if(!o.noShadow)this.soft(x+w*.1,base+h*.02,w*.72,Math.max(5,h*.14),o.shadow||'#2f3328',.5);
+ this.p(out,this.lg(X(-.5),Y(.9),X(.5),Y(0),[c[0],0],[c[1],.5],[c[2],1]));
+ this.clip(out,()=>{this.p(S([p.b,[...p.c,1],p.d,[...p.e,1],[...p.q,1],[...p.m,1]]),this.lg(0,Y(1),0,Y(.45),[mix(c[0],'#fff8e8',.35),0],[c[0],1]),'opacity=".85"').p(S([[...p.q,1],[...p.e,1],p.f,p.g,p.h,[X(.14),Y(-.05)]]),mix(c[2],'#2c2a33',.18),'opacity=".5"');
+  this.soft(X(0),Y(-.02),w*.6,h*.28,mix(c[2],'#23221f',.4),.6);
+  const seam=S([p.m,[X(-.1),Y(.34)],[X(-.16),Y(.05)]],false);this.line(seam,mix(c[2],'#201d1a',.3),Math.max(1,w/70),.55).line(S([p.b,p.m,p.q],false),mix(c[0],'#ffffff',.4),Math.max(1,w/80),.5);
+  let d='',g='';for(let i=0;i<14;i++){const a=X(R(-.45,.45)),b=Y(R(.05,.9)),l=w*R(.02,.07);d+=`M${n(a)} ${n(b)}q${n(l*.5)} ${n(-l*.3)} ${n(l)} ${n(l*.2)}`;g+=`M${n(X(R(-.45,.3)))} ${n(Y(R(.3,.95)))}l${n(l*.7)} ${n(-l*.12)}`}this.line(d,c[2],Math.max(.8,w/110),.55).line(g,'#fff6e2',Math.max(.8,w/120),.5);
+  if(o.moss)this.p(furry(S([[X(-.52),Y(.55)],[...p.c],[...p.d],[...p.e],[X(.3),Y(.72)],[X(.05),Y(.78)],[X(-.2),Y(.62)]]),6,5,.3),this.lg(0,Y(1.05),0,Y(.5),[mix(o.moss,'#f2f4b0',.35),0],[o.moss,1]))});return out};
+// still water: a closed shore line in points, sky colours far to near. Soft wet bank instead of an outline; glints; optional reflections of things standing behind it
+Art.prototype.pool=function(pts,cols,o={}){const s=shp(pts),[x0,y0,x1,y1]=bbox(s.poly),W=x1-x0,H=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2,bank=o.bank||'#7d6a48';
+ const grow=(kx,ky,dy)=>S(s.poly.filter((_,i)=>i%4===0).map(p=>[cx+(p[0]-cx)*kx,cy+(p[1]-cy)*ky+dy]));
+ this.p(grow(1+34/W,1+16/H,3),bank,'opacity=".28"').p(grow(1+18/W,1+9/H,2),mix(bank,'#2b2318',.25),'opacity=".45"').p(grow(1+5/W,1+3/H,-1.5),mix(bank,'#1d1812',.45),'opacity=".6"');
+ this.p(s,this.lg(0,y0,0,y1,...cols.map((c,i)=>[c,i/(cols.length-1)])));
+ this.clip(s,()=>{for(const[rx,rw,rh,c]of o.reflect||[]){let d='';for(let i=0;i<9;i++){const y=y0+rh*i/9,h=rh/9*.8,w=rw*(1-i*.05);d+=`M${n(rx-w/2+R(-4,4))} ${n(y)}h${n(w)}l${n(R(-6,6))} ${n(h)}h${n(-w)}Z`}this.p(d,c,'opacity=".22"');this.soft(rx,y0+rh*.4,rw*.7,rh*.62,c,.5)}
+  this.soft(cx,y0,W*.55,H*.16,mix(bank,'#20251c',.5),.4);let d='',g='';for(let i=0;i<22;i++){const t=R(),y=y0+H*(.08+.88*t),l=W*R(.03,.12)*(.5+t),x=R(x0,x1);(i%3?d+=`M${n(x)} ${n(y)}q${n(l/2)} ${n(-1.5-2*t)} ${n(l)} 0q${n(-l/2)} ${n(1.5+2*t)} ${n(-l)} 0`:g+=`M${n(x)} ${n(y)}q${n(l/2)} 2 ${n(l)} 0q${n(-l/2)} -1 ${n(-l)} 0`)}this.p(d,o.glint||mix(cols[0],'#ffffff',.6),'opacity=".55"').p(g,mix(cols[cols.length-1],'#1c2c30',.35),'opacity=".35"')});return s};
+// fair-weather cloud: flat soft base, heaped lit top. base = y of its underside
+Art.prototype.cloud=function(x,base,w,h,o={}){const lit=o.lit||'#ffffff',sh=o.shade||'#b9c8d6',op=o.op||.95,N=Math.max(5,Math.round(w/42)),pk=R(-.25,.2),e=[];
+ for(let i=0;i<=N;i++){const u=i/N*2-1,f=Math.exp(-Math.pow((u-pk)*1.55,2))*(1-u*u*u*u);e.push([x+u*w/2,base-h*Math.max(i&&i<N?.12:0,f*.82*R(.72,1.08))])}
+ let d=`M${n(e[0][0])} ${n(e[0][1])}`;const top=[];for(let i=0;i<N;i++){const[a,b]=e[i],[c,f]=e[i+1],l=Math.hypot(c-a,f-b),nx=(f-b)/l,ny=-(c-a)/l,k=l*R(.5,.68);d+=`C${n(a+nx*k)} ${n(b+ny*k)} ${n(c+nx*k)} ${n(f+ny*k)} ${n(c)} ${n(f)}`;top.push([(a+c)/2+nx*k*.4,(b+f)/2+ny*k*.4,l])}
+ d+=`C${n(x+w*.42)} ${n(base+h*.07)} ${n(x-w*.42)} ${n(base+h*.07)} ${n(e[0][0])} ${n(e[0][1])}Z`;this.p(d,this.lg(0,base-h,0,base+h*.05,[lit,0],[mix(lit,sh,.3),.62],[sh,1]),`opacity="${op}"`);
+ this.clip(d,()=>{for(const[cx,cy,l]of top){this.soft(cx+l*.25,cy+l*.75,l*.8,l*.42,sh,.6);this.soft(cx-l*.12,cy+l*.12,l*.62,l*.42,lit,.95)}});return this};
+// thin high streaks of cloud, feathered at both ends
+Art.prototype.streak=function(x,y,w,h,col,op=.6){for(const[dx,dy,a,b,k]of[[0,0,1,.5,1],[-.18,-.4,.6,.35,.8],[.2,.35,.7,.35,.7],[.05,-.1,.4,.3,.9]])this.soft(x+dx*w,y+dy*h,w/2*a,h/2*b*1.6,col,op*k,-1.5);return this};
+// a ridge of far hills or mountains in one shape. peaks = how many, rough 0 (rolling) to 1 (jagged)
+Art.prototype.ridge=function(x0,x1,base,h,col,o={}){const N=o.peaks||5,k=o.rough||0,p=[[x0-20,base+4,1]];for(let i=0;i<=N*2;i++){const u=i/(N*2),y=base-h*(i%2?R(.7,1):R(.35,.6));p.push([x0+(x1-x0)*u,y,k>.5?1:0]);if(k&&i<N*2)p.push([x0+(x1-x0)*(u+R(.15,.35)/(N*2)),y+(i%2?1:-1)*h*R(.05,.18)*k,k>.5?1:0])}p.push([x1+20,base+4,1]);const s=S(p);this.p(s,Array.isArray(col)?this.lg(0,base-h,0,base,...col):col,`opacity="${o.op||1}"`);return s};
+// one big mountain in planes, light from the left. top = [x,y]; col = [lit rock, shaded rock]; snow 0..1 = how far down it reaches
+Art.prototype.peak=function(top,base,x0,x1,o={}){const[tx,ty]=top,H=base-ty,c=o.col||['#b9b0ae','#6f7488'],sn=o.snow??.45,L=[],Q=[],M=[],N=7;
+ for(let i=1;i<=N;i++){const t=i/N;L.push([tx+(x0-tx)*Math.pow(t,1.12)+R(-1,1)*H*.035,ty+H*t-(i<N?R(0,.05)*H:0),1]);Q.push([tx+(x1-tx)*Math.pow(t,1.12)+R(-1,1)*H*.035,ty+H*t-(i<N?R(0,.05)*H:0),1]);M.push([tx+(i%2?1:-1)*H*.05*R(.5,1.3)+H*.1*t,ty+H*t,1])}
+ const T=[tx,ty,1],all=S([T,...Q,...L.slice().reverse()]),lt=S([T,...M,...L.slice().reverse()]),rt=S([T,...Q,...M.slice().reverse()]);
+ this.p(all,c[1]).p(lt,this.lg(0,ty,0,base,[c[0],0],[mix(c[0],o.air||'#c9d3d8',.45),1])).p(rt,this.lg(0,ty,0,base,[c[1],0],[mix(c[1],o.air||'#c9d3d8',.45),1]));
+ this.clip(all,()=>{for(let i=0;i<9;i++){const t=R(.12,.85),y=ty+H*t,left=i%2,ax=left?M[Math.min(N-1,Math.floor(t*N))][0]+(x0-tx)*t*R(.1,.75):M[Math.min(N-1,Math.floor(t*N))][0]+(x1-tx)*t*R(.1,.75),l=H*R(.12,.3),d=left?-1:1;this.p(S([[ax,y,1],[ax+d*l*.35,y+l*.5,1],[ax+d*l*.7,y+l*1.1,1],[ax+d*l*.12,y+l*.95,1],[ax-d*l*.12,y+l*.45,1]]),left?mix(c[0],c[1],.55):mix(c[1],'#3f4458',.35),'opacity=".45"')}
+  if(sn){const zig=(A,B,k)=>{const e=[],m=6;for(let i=0;i<=m;i++){const u=i/m;e.push([A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u+(i%2?1:-1)*H*.055*R(.5,1.6)*k,1])}return e},iy=Math.max(1,Math.round(sn*N)),l=L[iy-1],q=Q[iy-1],m=M[iy-1];
+   this.p(S([T,...M.slice(0,iy-1),...zig(m,l,1),...L.slice(0,iy-1).reverse()]),'#fdfaf5').p(S([T,...Q.slice(0,iy-1),...zig(q,m,1),...M.slice(0,iy-1).reverse()]),mix('#b8c8dc',c[1],.12));
+   for(let i=0;i<7;i++){const t=R(sn*.9,Math.min(.92,sn+.35)),left=i%2,x=tx+((left?x0:x1)-tx)*t*R(.1,.7),y=ty+H*t,g=H*R(.06,.16),d=left?-1:1;this.p(S([[x,y,1],[x+d*g*.35,y+g*.55,1],[x+d*g*.42,y+g*1.1,1],[x+d*g*.1,y+g*.5,1]]),left?'#fbf8f3':'#c3d0e0')}}});return all};
+// a spruce or fir, pointed, drooping layered boughs. snow:1 loads it
+Art.prototype.spruce=function(x,base,h,tones,o={}){const far=o.far||0,air=o.air||'#dfe6e2',t=tones.map(c=>mix(c,air,far)),w=h*(o.width||.24);this.soft(x+h*.05,base,w*1.25,h*.03,mix('#2f3a2c',air,far),.45);this.p(S([[x-h*.018,base-h*.2,1],[x+h*.018,base-h*.2,1],[x+h*.024,base,1],[x-h*.024,base,1]]),mix('#6b5341',air,far));
+ const N=o.layers||(h>220?10:h>110?7:5);for(let i=N;i>=0;i--){const u=i/N,y=base-h*.1-h*.86*(1-u),b=w*(.1+.9*u)*R(.88,1.1),dp=h*.86/N*1.75,m=Math.max(3,Math.round(3+u*4)),q=[[x,y-dp*.55,1]],lf=[];for(let k=0;k<=m*2;k++){const v=1-k/m,ed=Math.abs(v);lf.push([x+v*b,y+dp*(.5-.02*ed*ed)+(k%2?-dp*.09:dp*.07)*R(.6,1.3),1])}q.push(...lf);
+  this.p(S(q),this.lg(x-b,y,x+b,y+dp*.3,[t[2],0],[t[1],.45],[t[0],1]));if(h>110){let d='';for(let k=0;k<m*2;k++){const v=R(-.85,.6);d+=`M${n(x+v*b*.4)} ${n(y-dp*.05+R(0,dp*.2))}q${n(v*b*.25)} ${n(dp*.1)} ${n(v*b*.45)} ${n(dp*.34)}`}this.line(d,t[3]||mix(t[2],'#eef5c8',.3),Math.max(.8,h/260),.5)}
+  if(o.snow&&i%1===0)this.p(S([[x,y-dp*.55,1],[x+b*.45,y+dp*.02],[x+b*.8,y+dp*.38,1],[x+b*.3,y+dp*.14],[x-b*.1,y+dp*.2],[x-b*.45,y+dp*.16],[x-b*.92,y+dp*.44,1],[x-b*.5,y+dp*.02]]),this.lg(x-b,0,x+b,0,'#ffffff','#c5d3e4'),'opacity=".92"')}return this};
+// an umbrella tree (acacia): limbs fan from a short trunk into flat layered crowns
+Art.prototype.umbrella=function(x,base,h,w,tones,o={}){const bark=o.bark||['#b99a72','#80664b','#4e3c2e'],fk=base-h*.34,tw=h*.075;this.soft(x+w*.25,base+h*.01,w*.55,h*.04,o.shadow||'#4a3a22',.5);
+ const L=[[-.3,-.7,.36],[.32,-.72,.34],[-.02,-.86,.46],[-.14,-.64,.22],[.17,-.63,.22]];for(const[dx,dy]of L)this.branch([[x,fk+tw],[x+dx*w*.3,fk-(h*(-dy)-h*.34)*.45],[x+dx*w,base+dy*h]],tw*.62,tw*.2,bark);this.trunk({x,base,top:fk-tw*.2,w:tw,flare:.7,lean:o.lean||0,col:bark});
+ if(!this.umd){this.umd=1;for(let v=0;v<3;v++)this.def('um'+v,leaves(46,64,16,6))}
+ for(const[dx,dy,z]of L.slice(0,3).concat([[-.42,-.74,.2],[.44,-.77,.18]])){const X=x+dx*w,Y=base+dy*h,a=z*w,b=h*.085,top=[],bot=[];for(let i=0;i<=8;i++){const u=i/8*2-1,e=Math.sqrt(Math.max(0,1-u*u));top.push([X+u*a,Y-b*(.35+1.05*e)*R(.85,1.12)]);bot.unshift([X+u*a*.97,Y+b*.32*R(.2,1.3)*(.4+e)])}const s=S([...top,...bot]);this.p(furry(s,6,h*.014,.3),this.lg(0,Y-b*1.4,0,Y+b*.5,[tones[2],0],[tones[1],.5],[tones[0],1]));
+  const m=Math.max(2,Math.round(a/42));for(let i=0;i<m;i++){const u=(i+.5)/m*2-1;this.use('um'+i%3,X+u*a*.72,Y+b*.12,b/22,tones[0],{op:.75}).use('um'+(i+1)%3,X+u*a*.7,Y-b*.45,b/24,tones[1],{op:.9}).use('um'+(i+2)%3,X+u*a*.62-a*.05,Y-b*.85,b/30,tones[3]||mix(tones[2],'#fff3c0',.3),{op:.9})}}return this};
+// an arching fern or feather-palm frond from (x,y); ang = direction it sets off (-90 up), bend = how far it droops
+Art.prototype.frond=function(x,y,len,ang,col,o={}){const N=o.pairs||Math.round(8+len/16),bend=o.bend??55,dir=Math.cos(ang/57.3)>=0?1:-1,p=[];let px=x,py=y;for(let i=0;i<=N;i++){p.push([px,py]);const g=(ang+dir*bend*Math.pow(i/N,1.3))/57.3;px+=Math.cos(g)*len/N;py+=Math.sin(g)*len/N}
+ for(const side of[1,-1]){let d='';for(let i=1;i<N;i++){const u=i/N,[ax,ay]=p[i],b=p[i+1],g=Math.atan2(b[1]-ay,b[0]-ax),l=len*(o.leaf||.24)*Math.pow(Math.sin(Math.PI*Math.min(.97,.16+u*.84)),.75)*R(.9,1.08),q=g+side*(1.12-.35*u),c=Math.cos(q),s=Math.sin(q),w=l*.13+.5;d+=`M${n(ax)} ${n(ay)}q${n(c*l*.45-s*w)} ${n(s*l*.45+c*w)} ${n(c*l)} ${n(s*l+l*.12)}q${n(-c*l*.5+s*w)} ${n(-s*l*.5-c*w)} ${n(-c*l)} ${n(-s*l-l*.12)}`}this.p(d,side>0?mix(col,'#16301c',.28):mix(col,'#eaf3a8',.14))}
+ this.line(S(p.filter((_,i)=>i%2===0||i===N),false),mix(col,'#f3efb8',.4),Math.max(1,len/110),.9);return this};
+// boards between two edges. quad = [topLeft, topRight, bottomRight, bottomLeft]; boards run from the top edge to the bottom edge (dir 'down') or across (dir 'across'). far edge first
+Art.prototype.boards=function(quad,count,cols,o={}){const[a,b,c,d]=quad,L=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],box=k=>S(k.map(p=>[p[0],p[1],1])),ac=o.dir==='across',ln=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]),r=ac?Math.max(1,ln(c,d)/Math.max(1,ln(a,b))):1,pos=i=>{const u=i/count;return ac&&r>1.02?u/(r-(r-1)*u):u};this.p(box(quad),cols[2]);
+ for(let i=0;i<count;i++){const u=pos(i),v=pos(i+1),g=(v-u)*(o.gap??.04),q=ac?[L(a,d,u+g),L(b,c,u+g),L(b,c,v-g),L(a,d,v-g)]:[L(a,b,u+g),L(a,b,v-g),L(d,c,v-g),L(d,c,u+g)],k=R(-.16,.16),s=box(q),m=ac?[q[0],q[3],q[1],q[2]]:[q[0],q[1],q[3],q[2]],col=k>0?mix(cols[1],cols[0],k*3):mix(cols[1],cols[2],-k*2);this.p(s,this.lg(...m[0],...(ac?m[2]:m[2]),[mix(col,cols[0],.25),0],[col,1]));
+  let e='';for(let j=0;j<(o.grain||4);j++){const t=R(.1,.9),s0=R(0,.55),s1=s0+R(.2,.45),A=L(L(m[0],m[1],t),L(m[2],m[3],t),s0),B=L(L(m[0],m[1],t),L(m[2],m[3],t),s1);e+=`M${n(A[0])} ${n(A[1])}Q${n((A[0]+B[0])/2+R(-2,2))} ${n((A[1]+B[1])/2+R(-2,2))} ${n(B[0])} ${n(B[1])}`}this.line(e,cols[2],1.1,.5).line(`M${n(m[0][0])} ${n(m[0][1])}L${n(m[2][0])} ${n(m[2][1])}`,mix(cols[0],'#ffffff',.3),1.2,.55)}return this};
+// courses of brick or stone over a wall already painted, clipped to it. w,h = size of one block; kind 'brick' (even) or 'stone' (uneven, some blocks toned)
+Art.prototype.courses=function(shape,w,h,cols,o={}){const s=shp(shape),[x0,y0,x1,y1]=bbox(s.poly),st=o.kind==='stone';this.clip(s,()=>{let j='',hi='',A='',B='',r=0;for(let y=y0;y<y1;y+=h,r++){j+=`M${n(x0)} ${n(y)}H${n(x1)}`;for(let x=x0-(r%2)*w/2;x<x1;){const l=w*(st?R(.7,1.35):1);if(!st||R()<.9)j+=`M${n(x+l)} ${n(y)}v${n(h)}`;const z=R();const q=`M${n(x+1)} ${n(y+1)}h${n(l-2)}v${n(h-2)}h${n(2-l)}Z`;if(z<(o.tone||.13))A+=q;else if(z>1-(o.tone||.13))B+=q;x+=l}}
+ if(A)this.p(A,cols[0],'opacity=".4"');if(B)this.p(B,cols[1],'opacity=".35"');this.line(j,cols[1],Math.max(.7,h/14),o.op||.32)});return this};
+// hanging strands of narrow leaves: weeping willow, trailing plants. Falls from (x,y) for len px; sway bends it sideways. The three drawings are reused, so fifty strands stay light
+Art.prototype.strand=function(x,y,len,col,o={}){if(!this.snd){this.snd=1;for(let v=0;v<3;v++){let d='',k=[-10,8,14][v];for(let i=0;i<30;i++){const t=i/30,X=k*Math.sin(t*2.2),Y=t*200,sd=i%2?1:-1,l=R(13,20)*(1-.35*t);d+=`M${n(X)} ${n(Y)}q${n(sd*l*.42)} ${n(l*.22)} ${n(sd*l*.45+R(-2,2))} ${n(l)}q${n(-sd*l*.38)} ${n(-l*.35)} ${n(-sd*l*.45)} ${n(-l)}Z`}d+=`M-1 0Q${n(k*.6-1)} 60 ${n(k*Math.sin(1.1))} 100T${n(k*Math.sin(2.2))} 204Q${n(k*Math.sin(1.1)+2)} 110 1 0Z`;this.def('sd'+v,d)}}
+ const k=len/200;this.b+=`<use href="#sd${Math.floor(R()*3)}" fill="${col}" transform="translate(${n(x)} ${n(y)})rotate(${n(o.rot??R(-3,3))})scale(${n((R()<.5?-1:1)*(o.wide||Math.min(1.25,Math.max(.7,k*.6))))} ${k.toFixed(2)})"${o.op?` opacity="${o.op}"`:''}/>`;return this};
+
+require('./draw_life.js')(Art,{S,R,mix,n,furry:furry2,inPoly});
 module.exports={S,A,R,reseed,n,inPoly,bbox,walk,furry:furry2,flow,leaves,tuft,mix};
