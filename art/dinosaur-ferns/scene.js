@@ -35,7 +35,7 @@ a.p(mudR,a.lg(620,600,700,680,['#c9ad7e',0],['#a58a5f',1]),'opacity=".9"');
 a.line(S([[634,640],[668,636],[690,648]],false),'#eddcb5',2,.6);
 // sandbar in the river on the inside of the lower bend; the footprints sit here
 const bar=S([[610,880],[650,866],[690,900],[716,960],[724,1040],[690,1110],[610,1118],[568,1060],[572,990],[590,930]]);
-a.p(bar,a.lg(0,870,0,1120,['#d2b987',0],['#c2a673',.5],['#9d8358',1]));
+a.p(bar,a.lg(0,870,0,1120,['#e6d4a6',0],['#d2b987',.5],['#b39c6e',1]));
 a.clip(bar,()=>{a.soft(640,1000,90,60,'#8d7650',.4)});
 a.line(S([[598,950],[640,942],[690,960]],false),'#f2e6c2',2,.6).line(S([[600,1010],[650,1000],[700,1020]],false),'#f2e6c2',2,.6).line(S([[590,1080],[640,1072],[700,1086]],false),'#f2e6c2',2,.55);
 
@@ -48,9 +48,9 @@ const monkey=(x,base,H,w,far)=>{
   a.soft(x+H*.08,base,H*.22,H*.035,f('#3b4f2c'),.5);
   a.trunk({x,base,top:base-H*.98,w,flare:.8,col:[f('#b9a886'),f('#8b7b62'),f('#5f5242')]});
   const cols=[f('#2f5a3a'),f('#3f6b44'),f('#56804c')];
-  [[.95,.22],[.75,.34],[.55,.4],[.36,.3]].forEach(([k,L],j)=>{
+  [[.92,.24],[.68,.34],[.46,.36]].forEach(([k,L],j)=>{
     const y=base-H*k;
-    for(let i=0;i<6;i++){const ang=-165+i*30+R(-6,6);a.frond(x,y,H*L*R(.9,1.08),ang,cols[(i+j)%3],{bend:40,leaf:.16,pairs:7})}
+    for(let i=0;i<5;i++){const ang=-160+i*36+R(-6,6);a.frond(x,y,H*L*R(.9,1.08),ang,cols[(i+j)%3],{bend:40,leaf:.16,pairs:6})}
   });
 };
 monkey(230,640,230,13,true);

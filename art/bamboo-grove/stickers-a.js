@@ -61,7 +61,7 @@ list.push({id:'red-panda',label:'Red panda',finish:'vinyl',w:260,h:164,svg:a.out
 }
 { // ---- red-crowned crane, standing. Checked: white body, black neck and head, black wing plumes curving over the tail, red crown patch, long dark legs.
 const a=A(202,280),K='#1d1b1a',W='#fbfaf4';
-const b=a.bird({x:100,y:150,L:118,tilt:14,fat:.5,neck:[72,.72,.2],head:.085,bill:[.34,.07,0],billCol:['#6e6862','#3b3632'],billDown:0,tail:.3,tailW:.14,legs:1.5,legW:.034,legCol:['#3a3634','#24201e','#110f0e'],col:[W,'#eeece4','#b9b5aa'],belly:['#fbfaf4','#eeeae0','#c4bfb2'],wing:['#f6f5ef','#dedbd0','#a7a296'],headCol:['#f1efe9','#d6d2c8','#7d7970'],tailCol:['#1d1b1a','#151413','#080707'],
+const b=a.bird({x:100,y:150,L:118,tilt:14,fat:.5,neck:[72,.72,.2],head:.085,bill:[.34,.07,0],billCol:['#6e6862','#3b3632'],billDown:0,tail:.3,tailW:.14,legs:1.5,legW:.034,legCol:'#2a2624',col:[W,'#eeece4','#b9b5aa'],belly:['#fbfaf4','#eeeae0','#c4bfb2'],wing:['#f6f5ef','#dedbd0','#a7a296'],headCol:['#f1efe9','#d6d2c8','#7d7970'],tailCol:['#1d1b1a','#151413','#080707'],
  marks(part,s,{T,C,hr,N}){
   if(part==='body'){a.p(S([N(0,.5,1),N(.5,.5,1),N(1,.6,1),N(1,.6,-1),N(.5,.5,-1),N(0,.5,-1)]),K);a.soft(...C,hr*.8,hr*.8,'#2b2927',.5)}
   if(part==='wing'){for(let i=0;i<6;i++){const u=-.12+i*.07;a.line(S([T(u,.1),T(u+.2,-.02),T(u+.36,-.26)],false),K,2.2,.85)}}
@@ -80,7 +80,7 @@ list.push({id:'red-crowned-crane',label:'Red-crowned crane',finish:'vinyl',w:202
 { // ---- golden pheasant, perched on a branch, very long mottled tail. Checked: gold crest, orange and black barred cape, scarlet body, mottled tail.
 const a=A(298,144),Sc='#d8242c',Gd='#f2c02a',Or='#e0712a',K='#1b1614';
 a.p(S([[4,118],[80,112],[160,110],[240,106],[294,104,1],[292,112],[240,118],[160,120],[80,124],[4,128]]),a.lg(0,104,0,128,['#8e7150',0],['#5f4a34',.5],['#372a1e',1]));
-const b=a.bird({x:120,y:72,L:110,tilt:32,fat:.5,neck:[60,.14,.16],head:.14,bill:[.2,.08,0],billCol:['#d9c79a','#8a7a58'],tail:1.05,tailW:.16,perch:110,legs:1,legW:.03,legCol:['#8b7a66','#5d5043','#2e261f'],col:[Sc,'#b81e26','#6e1014'],belly:[Sc,'#c0202a','#6e1014'],wing:[Or,'#b4501c','#4e1d0a'],headCol:[Gd,'#d9a420','#8a5a10'],tailCol:['#c9a979','#8c6f4e','#4a3a28'],
+const b=a.bird({x:120,y:72,L:110,tilt:32,fat:.5,neck:[60,.14,.16],head:.14,bill:[.2,.08,0],billCol:['#d9c79a','#8a7a58'],tail:1.05,tailW:.16,perch:110,legs:1,legW:.03,legCol:'#8b7a66',col:[Sc,'#b81e26','#6e1014'],belly:[Sc,'#c0202a','#6e1014'],wing:[Or,'#b4501c','#4e1d0a'],headCol:[Gd,'#d9a420','#8a5a10'],tailCol:['#c9a979','#8c6f4e','#4a3a28'],
  marks(part,s,{T,C,hr,N}){
   if(part==='body'){for(let i=0;i<7;i++){const u=-.42+i*.11;a.line(S([T(u,.2),T(u+.02,-.1),T(u-.04,-.28)],false),K,2.4,.85)}}
   if(part==='wing'){for(let i=0;i<7;i++){const u=-.3+i*.08;a.line(S([T(u,.12),T(u+.05,-.12)],false),'#140e0b',2.6,.9);a.line(S([T(u+.03,.13),T(u+.08,-.1)],false),'#f2b050',1,.6)}}

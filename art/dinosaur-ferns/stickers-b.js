@@ -15,11 +15,9 @@ a.p(far,a.lg(46,76,66,110,[Gd,0],[Dk,1])).p(hindFar,a.lg(132,78,152,110,[Gd,0],[
 const body=S([[14,64],[18,50],[30,42],[48,38],[66,34],[90,30],[120,28],[150,30],[174,36],[184,48],[186,64],[180,78],[158,86],[120,88],[84,88],[52,86],[30,80],[18,74]]);
 a.p(body,a.lg(0,28,0,88,[Gl,0],[G,.45],[Gd,.8],[Dk,1]));
 a.clip(body,()=>{a.soft(100,40,60,10,'#e6e9b8',.7,0).soft(120,84,80,8,Dk,.6,0).soft(30,50,14,8,'#e0e4b0',.6,-20);
-  for(let x=60;x<=176;x+=12){const y=28+((x-118)/60)**2*8+6;a.e(x,y,5.2,4.2,Gl,0,.92).e(x-1.5,y-1.5,2,1.4,'#eef0cc',0,.85).e(x+2,y+2,2.6,1.8,Dk,0,.35)}
-  for(let x=72;x<=170;x+=16){a.e(x,y4(x),4,3.2,Gd,0,.7)}
+  for(let x=64;x<=176;x+=16){const y=28+((x-118)/60)**2*8+6;a.e(x,y,5.2,4.2,Gl,0,.92).e(x-1.5,y-1.5,2,1.4,'#eef0cc',0,.85).e(x+2,y+2,2.6,1.8,Dk,0,.35)}
   a.line('M40 58Q90 52 150 58','#2f3119',1,.35);
 });
-function y4(x){return 40+((x-118)/60)**2*6}
 const near=S([[60,78],[84,78],[88,96],[90,110],[76,112],[70,104],[64,96]]);
 const hind=S([[150,80],[176,80],[178,98],[182,110],[166,112],[160,104],[152,96]]);
 a.p(near,a.lg(60,78,90,112,[G,0],[Gd,.7],[Dk,1])).p(hind,a.lg(150,80,182,112,[G,0],[Gd,.7],[Dk,1]));
@@ -38,8 +36,7 @@ list.push({id:'ankylosaurus',label:'Ankylosaurus',finish:'vinyl',w:260,h:124,svg
 const a=A(260,192),Sd='#e7c893',Sm='#d1a96a',Sh='#9c7444',Rs='#a4502a';
 const z=a.quad({x:100,base:182,h:84,len:1.2,depth:.5,leg:.08,rump:.95,neck:[50,.7],neckW:[.45,.26],head:[30,.44],type:'horse',foot:'pad',col:[Sd,Sm,Sh],legCol:[Sm,Sh,'#6f5030'],headCol:[Sd,Sm,Sh],
  marks(part,s,at,pts){ if(part==='body'){for(let i=0;i<7;i++){const x=112+i*14;a.limb([[x+4,60,1],[x,96,4],[x-4,130,4],[x-6,150,1]],Rs)}}
-  if(part==='head'){a.limb([at(.1,.1),at(.4,.2),at(.7,.1)],Rs)}
-  if(part==='leg'){for(const p of pts){a.limb([[p[0],p[1],2]],Rs)}} }});
+  if(part==='head'){const p1=at(.1,.1),p2=at(.7,.1);a.limb([[...p1,3],[...p2,2]],Rs)} }});
 const[px,py]=z.poll;
 // tube crest, swept back and up
 a.limb([[px+2,py,10],[px+18,py-10,10],[px+36,py-18,9],[px+52,py-18,8],[px+60,py-14,4]],'#c48c52');
@@ -59,7 +56,7 @@ a.p(tail,a.lg(136,78,204,100,[tan,0],[sp,.6],[dk,1]));
 a.fur(tail,10,(x,y)=>-6,6,dk,.9,.6,{where:(x,y)=>x>150});
 const fan=S([[186,92],[200,78],[210,86],[212,104],[204,118],[190,108]]);
 a.p(fan,a.lg(186,78,212,118,[tan,0],[sp,.7],[dk,1]));
-for(let i=0;i<5;i++){a.line(S([[190,100],[198+i*2,84+i*4]],false),cr,1,.6)}
+a.line(S([[190,100],[200,86]],false),cr,1,.6);
 const far=S([[98,86],[114,84],[110,98],[104,114],[96,120],[84,122],[88,116],[96,108]]);
 a.p(far,a.lg(84,84,114,122,[sp,0],[dk,1]));
 a.limb([[108,88,6],[104,104,4],[98,112,3],[92,104,2]],sp);
@@ -82,7 +79,6 @@ a.clip(head,()=>{a.soft(40,30,16,6,cr,.9,-10);a.line('M18 46Q40 50 64 40',dk,1.2
 a.p(S([[24,46],[30,48],[36,52],[28,52]]),cr,'opacity=".9"');
 a.eye(44,34,3,'#d9a13a');
 a.line('M16 42Q34 46 56 40','#3a2416',1.2,.9);
-for(let i=0;i<5;i++){a.p(S([[18+i*4,44],[20+i*4,48,1],[22+i*4,44]]),cr,'opacity=".85"')}
 list.push({id:'velociraptor',label:'Velociraptor',finish:'glitter',w:212,h:134,svg:a.out()});
 }
 { // ---- ammonite fossil: flat coiled shell, strong curved ribs, polished brown and pearly. Checked: whorls shrink towards the centre, ribs bend forward on the outside, a dark ring at the mouth
@@ -91,8 +87,8 @@ const ring=(r,k)=>S(Array.from({length:16},(_,i)=>{const t=i/16*2*Math.PI;const 
 const outer=ring(56,1);
 a.p(outer,a.rg(50,50,62,[Pl,0],['#c99a5a',.45],[Br,.8],[Dk,1]));
 a.clip(outer,()=>{a.soft(46,44,26,16,'#fff7e6',.8,-30);a.soft(84,86,20,18,Dk,.55,30);
-  for(let k=0;k<30;k++){const t0=k/30*2*Math.PI;const pts=[];for(let j=0;j<=6;j++){const r=58-j*6.5;const ang=t0+(58-r)*.022;pts.push([c+Math.cos(ang)*r,c+Math.sin(ang)*r])}
-    a.line(S(pts,false),Dk,1.5,.7);a.line(S(pts.map(q=>[q[0]+.6,q[1]+.6]),false),'#fff3d8',.7,.6)}
+  for(let k=0;k<18;k++){const t0=k/18*2*Math.PI;const pts=[];for(let j=0;j<=4;j++){const r=58-j*9;const ang=t0+(58-r)*.022;pts.push([c+Math.cos(ang)*r,c+Math.sin(ang)*r])}
+    a.line(S(pts,false),Dk,1.5,.7)}
 });
 a.line(ring(42,1),'#5a3516',2,.75);
 a.line(ring(37,1),'#7a4a20',1.4,.7);
@@ -123,8 +119,7 @@ const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
 function wing(lead0,lead1,trail0,trail1,tip){
   const s=S([lead0,...tip?[[tip[0],tip[1],1]]:[lead1],trail1,trail0]);
   a.p(s,a.lg(lead0[0],lead0[1],lead1[0],lead1[1],['#eefbf7',0],['#b8e4d8',.55],['#6aa898',1]),'opacity=".8"');
-  a.clip(s,()=>{for(let k=1;k<9;k++){const L=lerp(lead0,lead1,k/9),T=lerp(trail0,trail1,k/9);a.line(S([L,lerp(L,T,.5),T],false),Vn,.7,.75)}
-    for(let k=1;k<4;k++){const L=lerp(lead0,lead1,k/4);a.line(S([L,lerp(trail0,trail1,k/4)],false),Vn,.9,.6)}});
+  a.clip(s,()=>{for(let k=1;k<6;k++){const L=lerp(lead0,lead1,k/6),T=lerp(trail0,trail1,k/6);a.line(S([L,lerp(L,T,.5),T],false),Vn,.7,.75)}});
   a.line(S([lead0,lead1],false),'#5a4a2a',2.2,.85);
 }
 const wFront=[[84,64],[100,34],[112,14],[124,8]], wFrontT=[[94,68],[108,40],[122,18],[130,14]];

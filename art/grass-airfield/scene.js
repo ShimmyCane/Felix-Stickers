@@ -21,12 +21,12 @@ a.cloud(96,440,130,26,{lit:'#fdfefd',shade:'#d4e0e4',op:.8});
 
 // ---- 2. Far: three layers of patchwork hills, 40 to 90 high, palest at the back. Hedges as dark thin lines
 a.ridge(-20,1220,560,88,'#c4dcd0',{peaks:7,rough:0});
-a.line('M-20 540Q180 524 360 540T700 534T1000 542T1220 532','#5d8a72',2,.45);
-a.line('M-20 512Q240 500 470 514T930 506T1220 518','#6f9a80',1.6,.35);
+a.line('M-20 540Q180 524 360 540T700 534T1000 542T1220 532','#4f7a62',3.2,.7);
+a.line('M-20 512Q240 500 470 514T930 506T1220 518','#5f8c70',2.6,.55);
 a.ridge(-20,1220,556,62,'#a9cbb8',{peaks:5,rough:0.2});
-a.line('M-20 536Q260 524 520 538T1000 530T1220 540','#4f7d63',2,.5);
+a.line('M-20 536Q260 524 520 538T1000 530T1220 540','#43705a',3,.7);
 a.ridge(-20,1220,553,42,'#93bca6',{peaks:4,rough:0.3});
-a.line('M-20 546Q300 538 600 548T1220 544','#457a5d',2.2,.5);
+a.line('M-20 546Q300 538 600 548T1220 544','#3b6b52',3.4,.7);
 // far trees along the hill line, small and misty
 a.farTrees(-20,1220,556,34,'#9cc3ab',.7);
 a.farTrees(-20,1220,552,22,'#8fb9a0',.6);
