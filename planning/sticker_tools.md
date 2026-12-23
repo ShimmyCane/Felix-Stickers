@@ -38,7 +38,11 @@ Good starting numbers (then adjust by looking):
 | wolf, dog, coyote, fox | 1.15 | .46 | .08 | .98 | [40,.34] | [.42,.28] | [14,.42] | dog, paw |
 | cat, lion | 1.35 | .44 | .11 | 1 | [28,.34] | [.46,.36] | [14,.38] | cat, paw |
 
-Dinosaurs on four legs: use it too, with `depth` .5 to .6, a long tail as your own outline behind it and your own head over `z.at`. For animals sitting, lying or hanging, trace the outline yourself, 24 to 34 points, like the fox.
+Dinosaurs on four legs: use it too, with `depth` .5 to .6, a long tail as your own outline behind it and your own head over `z.at`. For animals lying or hanging, trace the outline yourself, 24 to 34 points, like the fox.
+
+**`a.sit({...})`** an animal sitting on its haunches, side view: dog, cat, fox, hare, panda, monkey, beaver, otter; `upright:1` for a meerkat, marmot or squirrel standing up. `x` = front paws, `base`, `h` = shoulder height in px, `wide` .6 slim, 1 dog, 1.3 stout, `arms` 'down', 'belly', 'mouth' (holding food) or 'none', `tail:[[x,y,width],...]` with `tailFluff:1` (drawn behind; or add your own in front), `chest` = colour of a pale chest, and `leg`, `neck`, `neckW`, `head`, `type`, `muzzle`, `shag`, `col`, `legCol`, `headCol`, `marks`, `behindHead` as in quad (marks also gets part 'thigh'). Returns the same points plus `paw`. Start with: dog `{type:'dog',head:[12,.46]}`, cat `{type:'cat',head:[8,.46],muzzle:.8}`, hare `{type:'deer',leg:.09,head:[24,.48]}`, panda or beaver `{type:'bear',wide:1.25,leg:.2,shag:1,head:[10,.52],muzzle:.85}`, meerkat `{upright:1,wide:.6,arms:'belly',leg:.1,head:[8,.28]}`. Total height is about 1.45 h, so h = box height / 1.5; with tall ears less.
+
+Heads: a short-faced animal (cat, seal, monkey, panda, owl) needs a small `muzzle` and a shorter head; look at the profile before adding fur.
 
 **`a.bird({...})`** standing, perched or swimming. `x,y` middle of the body, `L` length breast to tail root in px, `tilt` 0 swimming, 35 perched, 70 upright (owl, parrot, puffin), `fat` .42 slim to .65 round, `neck:[angle, length, width]` length 0 to .12 for small birds, .3 duck, .75 heron, `head` size, `bill:[length, depth, hook]` hook 0 straight, .7 parrot or eagle, `billCol`, `billDown`, `tail`, `tailW`, `legs` (0 = none), `legW`, `legCol`, `perch` = y of the branch the feet stand on, `feet` 'web', `toe`, `wingL`, `wing:null` for none, `fluff:1`, and colours `col`, `belly`, `wing`, `headCol`, `tailCol`, each [light,own,dark]. `marks(part, shape, {T,C,hr,N})` with part 'body' or 'wing': `T(u,v)` a point on the body (u -.5 breast to .5 tail, v up), `C` head centre, `hr` head radius, `N(t,w,side)` across the neck. Returns `{body, wing, head:[x,y,r], eye, bill, T, feet, tailTip}`; add the eye with `a.eye`. Paint a branch first, then the bird. Owls seen from the front and birds in flight: trace them yourself, wings with separate finger feathers.
 
@@ -65,6 +69,7 @@ Made things: straight and true. Wheels are circles with tyre, rim, hub and spoke
 - Six stickers together at most 44 KB: about 7 KB each. If over, use fewer fur strokes, not fewer parts.
 
 ## Check at every look
+0. Hold the picture beside the zebra and the fox: is it as finished, as solid? A smooth oval with an eye is not a sticker yet: it needs a shoulder, a neck, folds, markings, a second tone.
 1. Would a child's nature or machine book print it? Name what it would be mistaken for; if anything, fix the silhouette.
 2. Count: legs, wings, wheels, fingers, petals. Do the legs reach the same ground and bend the right way?
 3. Is anything floating, poking through, or stuck on? Do the parts meet?
