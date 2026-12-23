@@ -53,11 +53,11 @@ a.p(body,a.lg(90,60,220,134,[L,0],[O,.45],[K,1]));
 a.clip(body,()=>{a.soft(120,72,50,14,'#dfe6cc',.55,-6).soft(160,126,60,12,Bel,.7,-4).soft(226,96,10,24,K,.5,0);scl(a,body,80,60,236,134,8,K,.35);a.line('M120 70Q170 66 226 84',K,2,.35)});
 const nearFore=a.limb([[112,116,30],[108,140,24],[110,160,22]]);
 a.p(nearFore,a.lg(96,112,126,164,[L,0],[O,.45],[K,1]));
-a.clip(nearFore,()=>{a.soft(106,124,10,20,'#dfe6cc',.5,0);scl(a,nearFore,92,112,130,164,7,K,.3)});
+a.clip(nearFore,()=>{a.soft(106,124,10,20,'#dfe6cc',.5,0)});
 a.p(S([[94,164],[100,156],[124,154],[130,164],[124,170],[96,170]]),K);
 const nearHind=a.limb([[210,106,40],[206,136,26],[214,160,22]]);
 a.p(nearHind,a.lg(196,104,226,164,[L,0],[O,.45],[K,1]));
-a.clip(nearHind,()=>{a.soft(200,112,12,20,'#dfe6cc',.5,0);scl(a,nearHind,190,100,232,164,7,K,.3)});
+a.clip(nearHind,()=>{a.soft(200,112,12,20,'#dfe6cc',.5,0)});
 a.p(S([[204,160],[214,156],[232,160],[234,168],[212,170],[200,168]]),K);
 const head=S([[8,78,1],[18,60],[40,52],[64,50],[84,58],[96,72],[98,92],[90,108],[72,116],[48,116],[24,108],[10,96]]);
 a.p(head,a.lg(20,50,90,116,[L,0],[O,.55],[K,1]));
@@ -81,12 +81,12 @@ a.p(neck,a.lg(60,30,120,130,[L,0],[O,.45],[K,1]));
 const body=S([[84,112],[120,96],[160,104],[200,120],[222,134],[226,156],[210,172],[180,180],[140,184],[108,176],[90,160],[84,134]]);
 a.p(body,a.lg(90,96,220,184,[L,0],[O,.45],[K,1]));
 a.clip(body,()=>{a.soft(120,110,50,14,'#d7e0e6',.6,-10).soft(150,176,70,12,Bel,.75,-4).soft(206,140,18,26,K,.35,0);scl(a,body,84,96,226,184,10,K,.3)});
-a.clip(neck,()=>{a.soft(84,96,14,30,'#d7e0e6',.5,-30).soft(104,130,18,20,K,.3,0);scl(a,neck,60,30,124,130,10,K,.3)});
+a.clip(neck,()=>{a.soft(84,96,14,30,'#d7e0e6',.5,-30).soft(104,130,18,20,K,.3,0)});
 const nearFore=a.limb([[104,150,30],[102,220,22],[102,276,22]]);a.p(nearFore,a.lg(90,150,116,290,[L,0],[O,.45],[K,1]));
-a.clip(nearFore,()=>{a.soft(96,170,8,40,'#dfe8ee',.5,0);scl(a,nearFore,88,150,118,290,9,K,.3)});
+a.clip(nearFore,()=>{a.soft(96,170,8,40,'#dfe8ee',.5,0)});
 a.p(S([[88,292],[88,282],[100,276],[120,276],[124,292],[110,294]]),K);
 const nearHind=a.limb([[168,160,32],[170,224,22],[172,284,22]]);a.p(nearHind,a.lg(156,160,186,290,[L,0],[O,.45],[K,1]));
-a.clip(nearHind,()=>{a.soft(160,176,8,30,'#dfe8ee',.5,0);scl(a,nearHind,152,160,186,290,9,K,.3)});
+a.clip(nearHind,()=>{a.soft(160,176,8,30,'#dfe8ee',.5,0)});
 a.p(S([[160,292],[160,282],[172,276],[190,276],[194,292],[178,294]]),K);
 const head=S([[22,34,1],[30,20],[46,10],[66,12],[74,22],[70,36],[52,42],[30,44]]);
 a.p(head,a.lg(22,10,74,44,[L,0],[O,.5],[K,1]));
@@ -118,8 +118,10 @@ const head=S([[10,100,1],[16,90],[34,84],[52,86],[60,98],[56,110],[38,114],[18,1
 a.p(head,a.lg(10,84,60,114,[L,0],[O,.5],[K,1]));
 a.eye(30,96,2.8,'#c9a24a');
 // plates: alternating heights, staggered on the midline of the back
+const pg=a.lg(80,14,220,70,[PL,0],[P,.5],[PD,1]);let veins='';
 for(let i=0;i<17;i++){const x=84+i*8.2,base=yb(x)+4,h=i%2?25:34,sh=i%2?-3:2,pl=S([[x-9,base],[x-7,base-h*.5],[x-1,base-h+sh],[x+6,base-h*.6],[x+9,base]]);
- a.p(pl,a.lg(x-9,base-h,x+9,base,[PL,0],[P,.5],[PD,1])).line(S([[x-1,base-h+sh+2],[x-2,base-2]],false),PD,1.2,.7)}
+ a.p(pl,pg);veins+=`M${n(x-1)} ${n(base-h+sh+2)}L${n(x-2)} ${n(base-2)}`}
+a.line(veins,PD,1.2,.7);
 list.push({id:'stegosaurus',label:'Stegosaurus',finish:'vinyl',w:270,h:174,svg:a.out()});
 }
 { // ---- Pteranodon, gliding, seen from below and to the side. Toothless pointed beak, a long swept-back crest, a small body with tucked feet, and one very long wing finger from a wrist holding a wide membrane. Warm brown body, pale membrane with darker veins.
@@ -157,7 +159,7 @@ list.push({id:'pteranodon',label:'Pteranodon',finish:'foil',w:298,h:144,svg:a.ou
 const a=A(124,154),C=['#f7edd3','#e6d4ad','#b89a6a'],SK='#8f7a52',HG=['#b6d68a','#7fa85a','#3e5e30'];
 const egg=S([[62,6],[98,14],[116,48],[120,96],[108,134],[84,150],[40,150],[16,134],[6,96],[10,48],[28,14]]);
 a.p(egg,a.lg(10,6,116,150,[C[0],0],[C[1],.55],[C[2],1]));
-a.clip(egg,()=>{a.soft(50,70,22,30,'#fffaf0',.7,0).soft(100,120,14,24,C[2],.5,0);for(let i=0;i<60;i++){const x=R(14,112),y=R(16,148);a.e(x,y,R(1,2),R(1,1.6),SK,0,R(.35,.7))}});
+a.clip(egg,()=>{a.soft(50,70,22,30,'#fffaf0',.7,0).soft(100,120,14,24,C[2],.5,0);for(let i=0;i<40;i++){const x=R(14,112),y=R(16,148);a.e(x,y,R(1,2),R(1,1.6),SK,0,R(.35,.7))}});
 // broken shell cap at the top right, lifted away
 const cap=S([[92,12],[112,40],[104,30],[98,20]]);a.p(cap,C[1]).line('M96 16L108 34',C[2],1,.8);
 // hatchling head in the opening, snout to the left

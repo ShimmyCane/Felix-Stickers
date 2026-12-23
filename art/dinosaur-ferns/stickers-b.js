@@ -23,7 +23,7 @@ const hind=S([[150,80],[176,80],[178,98],[182,110],[166,112],[160,104],[152,96]]
 a.p(near,a.lg(60,78,90,112,[G,0],[Gd,.7],[Dk,1])).p(hind,a.lg(150,80,182,112,[G,0],[Gd,.7],[Dk,1]));
 a.line('M78 108L76 112M86 110L84 113M170 110L168 113M178 110L176 113','#1d1f12',1.4,.9);
 // side spikes, hanging down from the flank
-for(let x=70;x<=170;x+=18){a.p(S([[x-4,84],[x+1,97,1],[x+4,84]]),Gd)}
+for(let x=74;x<=170;x+=24){a.p(S([[x-4,84],[x+1,97,1],[x+4,84]]),Gd)}
 const head=S([[6,66],[10,56],[22,46],[36,40],[52,42],[60,50],[60,64],[50,76],[30,78],[14,74]]);
 a.p(head,a.lg(6,40,60,78,[Gl,0],[G,.5],[Gd,1]));
 a.clip(head,()=>{a.soft(30,50,14,7,'#eef0cc',.6,-10);for(let i=0;i<5;i++)a.e(14+i*9,60+(i%2)*6,2.6,2,Gd,0,.6)});
@@ -35,15 +35,13 @@ list.push({id:'ankylosaurus',label:'Ankylosaurus',finish:'vinyl',w:260,h:124,svg
 { // ---- parasaurolophus: walking on all four, sandy with rust stripes, long tube crest swept back from the skull, broad duck-like beak. Checked: head held above the shoulders, crest a hollow tube, tail as long as the body
 const a=A(260,192),Sd='#e7c893',Sm='#d1a96a',Sh='#9c7444',Rs='#a4502a';
 const z=a.quad({x:100,base:182,h:84,len:1.2,depth:.5,leg:.08,rump:.95,neck:[50,.7],neckW:[.45,.26],head:[30,.44],type:'horse',foot:'pad',col:[Sd,Sm,Sh],legCol:[Sm,Sh,'#6f5030'],headCol:[Sd,Sm,Sh],
- marks(part,s,at,pts){ if(part==='body'){for(let i=0;i<4;i++){const x=118+i*20;a.limb([[x+4,60,1],[x,96,4],[x-4,130,4],[x-6,150,1]],Rs)}} } });
+ marks(part,s,at,pts){ if(part==='body'){for(let i=0;i<3;i++){const x=122+i*22;a.limb([[x+4,60,1],[x,96,4],[x-4,130,4],[x-6,150,1]],Rs)}} } });
 const[px,py]=z.poll;
 // tube crest, swept back and up
 a.limb([[px+2,py,10],[px+18,py-10,10],[px+36,py-18,9],[px+52,py-18,8],[px+60,py-14,4]],'#c48c52');
 a.limb([[px+2,py-1,4],[px+18,py-11,4],[px+36,py-19,3.5],[px+52,py-19,3]],'#f1d7a4');
-a.line(S([[px+6,py+2],[px+30,py-12],[px+54,py-19]],false),Sh,1,.5);
 const[tx,ty]=z.tail||[200,104];
 a.limb([[tx-6,ty,14],[tx+18,ty+6,9],[tx+36,ty+16,6],[tx+50,ty+30,3.5]],Sm);
-a.line(S([[tx-2,ty+4],[tx+20,ty+10],[tx+40,ty+26]],false),Rs,2.5,.7);
 a.p(S([z.at(.92,.02),z.at(1.08,-.04),z.at(1.14,-.16,1),z.at(1.02,-.26),z.at(.9,-.18)]),'#c79a58').line(S([z.at(.92,-.1),z.at(1.1,-.12)],false),'#6f4a24',1.2,.9);
 a.eye(...z.eye,2.6,'#2a1a0e');
 list.push({id:'parasaurolophus',label:'Parasaurolophus',finish:'vinyl',w:260,h:192,svg:a.out()});
@@ -52,7 +50,6 @@ list.push({id:'parasaurolophus',label:'Parasaurolophus',finish:'vinyl',w:260,h:1
 const a=A(212,134),tan='#b98a4e',dk='#5b3a22',cr='#efe2c4',sp='#7a4a24';
 const tail=S([[134,76],[160,82],[180,90],[192,98,1],[188,104],[176,102],[158,96],[136,92]]);
 a.p(tail,a.lg(134,76,192,98,[tan,0],[sp,.6],[dk,1]));
-a.fur(tail,8,(x,y)=>-6,6,dk,.9,.6,{where:(x,y)=>x>150});
 const fan=S([[178,90],[190,76],[200,80],[204,96],[198,112],[184,106]]);
 a.p(fan,a.lg(178,76,204,112,[tan,0],[sp,.7],[dk,1]));
 a.line(S([[182,98],[196,84]],false),cr,1,.7).line(S([[182,102],[196,98]],false),cr,1,.6);
@@ -66,10 +63,10 @@ const body=S([[70,52],[84,46],[104,50],[120,62],[136,74],[146,82],[142,94],[126,
 a.p(body,a.lg(70,46,146,96,[cr,0],[tan,.4],[sp,.8],[dk,1]));
 a.clip(body,()=>{a.soft(94,58,24,8,cr,.7,-20);a.soft(128,90,24,6,dk,.6,20);
   for(let i=0;i<6;i++){a.line(S([[100+i*6,60+i*2],[106+i*6,76+i*2]],false),dk,2,.5)}});
-a.fur(body,22,(x,y)=>-30+(x-70)*.3,8,dk,.8,.6,{where:(x,y)=>y<70});
+a.fur(body,12,(x,y)=>-30+(x-70)*.3,8,dk,.8,.6,{where:(x,y)=>y<70});
 const arm=S([[84,60],[92,66],[80,80],[72,84],[70,78],[78,70]]);
 a.p(arm,a.lg(70,60,92,84,[tan,0],[sp,1]));
-for(let i=0;i<4;i++){a.p(S([[80-i*2,78],[72-i*2,88,1],[76-i*2,76]]),cr,'opacity=".8"')}
+for(let i=0;i<2;i++){a.p(S([[80-i*4,78],[72-i*4,88,1],[76-i*4,76]]),cr,'opacity=".8"')}
 const neck=S([[44,40],[56,38],[70,46],[76,62],[66,72],[54,64],[46,52]]);
 a.p(neck,a.lg(44,38,76,72,[tan,0],[sp,1]));
 const head=S([[18,36],[30,26],[46,22],[60,26],[66,36],[58,46],[44,50],[28,50],[16,44]]);
@@ -98,13 +95,12 @@ list.push({id:'ammonite',label:'Ammonite fossil',finish:'foil',w:124,h:124,svg:a
 }
 { // ---- cycad: short scaly barrel trunk, crown of stiff feather leaves, one big orange-brown cone upright in the middle. Checked: trunk squat and widest at its middle, leaves arching out from the top, cone rising from the crown
 const a=A(164,174),Tr='#8a7a5a',Td='#4e4330',Fr='#3f7d35',Fd='#2b5a26',Fl='#6fa84a',Cn='#b8612a',Cd='#6a2c10';
-for(const ang of [-135,-45]){a.frond(82,100,86,ang,Fd,{bend:22})}
+a.frond(82,100,86,-135,Fd,{bend:22});
 const trunk=S([[50,164],[53,132],[59,106],[72,100],[92,100],[105,106],[111,132],[114,164],[82,169]]);
 a.p(trunk,a.lg(48,0,116,0,[Tr,0],['#a8987a',.35],[Tr,.7],[Td,1]));
 a.clip(trunk,()=>{for(let r=0;r<3;r++)for(let i=0;i<3;i++){const x=62+i*16+(r%2)*8,y=124+r*16;a.p(S([[x,y-5],[x+5,y],[x,y+5],[x-5,y]]),'#6a5a40',"opacity='.55'").line(S([[x-2,y-2],[x+1,y-3]],false),'#f2e6c8',.8,.6)}
   a.soft(56,140,8,40,'#f0e4c8',.5,0).soft(104,150,10,40,Td,.6,0)});
 for(const ang of [-100,-70]){a.frond(82,98,86,ang,Fr,{bend:26})}
-a.frond(82,98,62,-18,Fr,{bend:16});
 const cone=S([[66,104],[68,84],[74,64],[82,50,1],[90,64],[96,84],[98,104]]);
 a.p(cone,a.lg(66,50,98,104,[Cn,0],['#9a4418',.6],[Cd,1]));
 a.clip(cone,()=>{for(let r=0;r<4;r++)for(let i=0;i<3;i++){const x=72+i*8+(r%2)*4,y=62+r*10;a.p(S([[x,y-3],[x+3.5,y],[x,y+3],[x-3.5,y]]),'#e0873a',"opacity='.8'")}
@@ -119,7 +115,7 @@ const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
 function wing(lead0,lead1,trail0,trail1,tip){
   const s=S([lead0,...tip?[[tip[0],tip[1],1]]:[lead1],trail1,trail0]);
   a.p(s,a.lg(lead0[0],lead0[1],lead1[0],lead1[1],['#eefbf7',0],['#b8e4d8',.55],['#6aa898',1]),'opacity=".8"');
-  a.clip(s,()=>{for(let k=1;k<5;k++){const L=lerp(lead0,lead1,k/6),T=lerp(trail0,trail1,k/6);a.line(S([L,lerp(L,T,.5),T],false),Vn,.7,.75)}});
+  for(let k=1;k<5;k++){const L=lerp(lead0,lead1,k/6),T=lerp(trail0,trail1,k/6);a.line(S([L,T],false),Vn,.7,.75)}
   a.line(S([lead0,lead1],false),'#5a4a2a',2.2,.85);
 }
 for(const s of [false,true]){
@@ -138,7 +134,6 @@ for(const cy of [54,90]){
   const e=S([[24,cy-14],[38,cy-16],[46,cy-4],[46,cy+6],[38,cy+14],[24,cy+14],[16,cy]]);
   a.p(e,a.rg(30,cy-4,16,['#9fdcaa',0],[Gr,.6],[Gd,1]));
   a.clip(e,()=>{for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x=22+i*7+(j%2)*3.5,y=cy-8+j*8;a.e(x,y,1.8,1.8,'#d8f5d8',0,.55)}});
-  a.line(S([[24,cy-14],[38,cy-16],[46,cy-4],[46,cy+6],[38,cy+14],[24,cy+14],[16,cy]]),Gd,1.2,.8);
 }
 a.line('M24 46Q40 42 46 52M38 64Q48 66 52 74',Gd,1,.6);
 a.line('M48 60Q40 48 30 44M48 66Q40 78 30 84',Vn,.9,.6);

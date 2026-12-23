@@ -9,7 +9,7 @@ const tower=(cx,top,rx,base,roofH,roofCol=['#6d8db5','#3f5f8f','#263f66'])=>{con
   // body: lit left, shaded right
   const body=`M${(cx-rx).toFixed(1)} ${top}V${base}A${rx} ${ry.toFixed(2)} 0 0 0 ${(cx+rx).toFixed(1)} ${base}V${top}A${rx} ${ry.toFixed(2)} 0 0 0 ${(cx-rx).toFixed(1)} ${top}Z`;
   a.p(body,a.lg(cx-rx,0,cx+rx,0,['#efe6d4',0],['#d0c3aa',.55],['#8f8270',1]));
-  a.clip(body,()=>{a.courses(S([[cx-rx,top,1],[cx+rx,top,1],[cx+rx,base,1],[cx-rx,base,1]]),rx*.9,rx*.36,['#f7f0e2','#6e6150'],{kind:'stone'})});
+  a.clip(body,()=>{a.courses(S([[cx-rx,top,1],[cx+rx,top,1],[cx+rx,base,1],[cx-rx,base,1]]),rx*1.5,rx*.62,['#f7f0e2','#6e6150'],{kind:'stone'})});
   // top face and battlements following its front edge
   a.e(cx,top,rx,ry,'#e2d8c4');
   for(let x=cx-rx+5;x<=cx+rx-5;x+=12){const u=(x-cx)/rx,y=top+ry*Math.sqrt(Math.max(0,1-u*u));a.p(`M${(x-4.5).toFixed(1)} ${(y+2).toFixed(1)}V${(y-14).toFixed(1)}H${(x+4.5).toFixed(1)}V${(y+2).toFixed(1)}Z`,'#ece3d0')}
@@ -42,7 +42,9 @@ a.p('M-20 560H1220V1220H-20Z',a.lg(0,560,0,1220,['#bcd58a',0],['#a2c46f',.3],['#
 // ---- 3 (hill). Grassy rise from (120,760) up to the rocky top at y 560 between x 420 and 1010, down to the right edge at y 740
 {const hill=S([[-20,760,1],[120,758],[250,700],[340,628],[420,574],[470,558],[620,554],[800,556],[960,562],[1040,598],[1110,668],[1200,742],[1220,760,1],[1220,800,1],[-20,800,1]]);
  a.p(hill,a.lg(0,554,0,800,['#d4e29a',0],['#b5cc7a',.5],['#94b35d',1]));
- a.soft(700,600,380,28,'#3f5a2e',.35);}
+ a.soft(700,600,380,28,'#3f5a2e',.35);
+ // slopes in shade on the far side, sunlit crest under the castle, so the rise reads as a hill
+ a.soft(1120,640,150,110,'#5f8a3d',.55).soft(210,700,220,70,'#5f8a3d',.5).soft(700,566,300,16,'#eef6bc',.7);}
 
 // grey outcrops on the slope and bushes on the hill
 a.rock(392,640,66,46,{col:['#d9d4c6','#a8a291','#6f6b62'],moss:'#7d9048'});
@@ -54,7 +56,7 @@ bush(330,626,44,26,'#8fb05a');bush(1010,630,38,24,'#9dbb66');bush(1160,712,36,22
 // ---- 3. Castle. Keep first (behind the wall): x 610-800, y 230-470
 a.soft(705,470,120,20,'#3f5a2e',.4);
 a.p('M610 230H800V470H610Z',a.lg(610,0,800,0,['#ece2cf',0],['#cdbfa6',.6],['#9d9080',1]));
-a.clip('M610 230H800V470H610Z',()=>{a.courses(S([[610,230,1],[800,230,1],[800,470,1],[610,470,1]]),44,18,['#f7f0e2','#6e6150'],{kind:'stone'})});
+a.clip('M610 230H800V470H610Z',()=>{a.courses(S([[610,230,1],[800,230,1],[800,470,1],[610,470,1]]),66,27,['#f7f0e2','#6e6150'],{kind:'stone'})});
 // keep battlements along its top
 for(let x=612;x<790;x+=32)a.p(`M${x} 230V212H${x+18}V230Z`,'#e3d8c4');
 // four arched windows
@@ -70,7 +72,7 @@ a.p(S([[707,98,1],[752,90],[806,100],[866,116,1],[812,124],[772,120],[738,130],[
 
 // curtain wall x 430-1000, y 460-590, merlons 22 wide, gaps 16, 20 high
 a.p('M430 460H1000V590H430Z',a.lg(430,0,1000,0,['#ece2cf',0],['#d2c4aa',.5],['#a59a84',1]));
-a.clip('M430 460H1000V590H430Z',()=>{a.courses(S([[430,460,1],[1000,460,1],[1000,590,1],[430,590,1]]),40,16,['#f7f0e2','#6e6150'],{kind:'stone'})});
+a.clip('M430 460H1000V590H430Z',()=>{a.courses(S([[430,460,1],[1000,460,1],[1000,590,1],[430,590,1]]),64,26,['#f7f0e2','#6e6150'],{kind:'stone'})});
 for(let x=430;x+22<=1000;x+=38)a.p(`M${x} 460V440H${x+22}V460Z`,'#e6dcc8');
 // ivy on the right part of the wall, hanging from the top
 a.def('iv',leaves(30,16,24,7));
@@ -87,7 +89,7 @@ a.p('M980 396h5v28h-5Z','#2e2820');a.p('M997 452h5v26h-5Z','#2e2820');
 
 // gatehouse in front of the wall: x 640-770, y 412-610, two slim round turrets and an arched gateway 60 wide
 a.p('M655 412H755V610H655Z',a.lg(655,0,755,0,['#efe6d4',0],['#d0c3aa',.55],['#8f8270',1]));
-a.clip('M655 412H755V610H655Z',()=>{a.courses(S([[655,412,1],[755,412,1],[755,610,1],[655,610,1]]),34,14,['#f7f0e2','#6e6150'],{kind:'stone'})});
+a.clip('M655 412H755V610H655Z',()=>{a.courses(S([[655,412,1],[755,412,1],[755,610,1],[655,610,1]]),52,22,['#f7f0e2','#6e6150'],{kind:'stone'})});
 for(let x=657;x<750;x+=20)a.p(`M${x} 412V396H${x+11}V412Z`,'#e6dcc8');
 tower(648,404,12,610,40);
 tower(762,404,12,610,40);
@@ -102,7 +104,7 @@ a.pool([[250,704],[400,694],[560,690],[700,692],[860,690],[1010,686],[1150,692],
 // ---- 5. Road: from the gate across the bridge to (600,1210), pale earth with wheel ruts
 const road=[[700,700],[690,775],[640,860],[720,980],[600,1210]];
 a.way([[705,606],[700,700]],560,330,'#e6d4a6',{verge:'#b39c6c'});
-const rd=a.way(road,560,330,'#e6d4a6',{verge:'#b39c6c',grit:['#b59d6e','#f6eacb'],count:150});
+const rd=a.way(road,560,330,'#e6d4a6',{verge:'#b39c6c',grit:['#b59d6e','#f6eacb'],count:40});
 {const cx=y=>{for(let i=0;i<road.length-1;i++){const p=road[i],q=road[i+1];if(y>=p[1]&&y<=q[1])return p[0]+(q[0]-p[0])*(y-p[1])/(q[1]-p[1])}return road[road.length-1][0]};
  const wid=y=>330*Math.pow((y-560)/640,.9);
  const L=[],Rr=[];for(let y=800;y<=1210;y+=25){L.push([cx(y)-.22*wid(y),y]);Rr.push([cx(y)+.22*wid(y),y])}
@@ -110,8 +112,8 @@ const rd=a.way(road,560,330,'#e6d4a6',{verge:'#b39c6c',grit:['#b59d6e','#f6eacb'
 
 // wooden drawbridge across the moat x 640-730, planks and two chains
 a.boards([[642,612],[728,612],[746,776],[626,776]],9,['#b08a58','#9a7448','#5e4426'],{dir:'across'});
-a.line('M668 470L646 612','#5a5a58',2.5,.9,'stroke-dasharray="3 2"');
-a.line('M742 470L726 612','#5a5a58',2.5,.9,'stroke-dasharray="3 2"');
+// two iron chains, drawn as links, from the gatehouse down to the bridge ends
+for(const[[x0,y0],[x1,y1]]of[[[668,470],[646,612]],[[742,470],[726,612]]])for(let i=0;i<14;i++){const t=i/13,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;a.raw(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.6" ry="4" fill="none" stroke="#6b6a68" stroke-width="1.4" transform="rotate(${Math.round((x1-x0)*4)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`)}
 
 // ---- 6. Meadow: long shadows to the right; an oak; a mossy ruined wall; a signpost
 a.soft(860,790,300,36,'#3d6330',.35).soft(760,920,300,50,'#3d6330',.3);
@@ -119,7 +121,7 @@ a.tree(1090,900,360,['#4f7d35','#78a24a','#a8c96a','#d7e48f'],{bark:['#a58d6a','
 
 // mossy ruined wall, lower left x 0-300, y 960-1090, flat top
 a.p('M-20 968H80L92 950H150L160 962H300V1090H-20Z',a.lg(0,950,0,1090,['#e6dcc6',0],['#b7ab90',.6],['#7d725f',1]));
-a.clip('M-20 968H80L92 950H150L160 962H300V1090H-20Z',()=>{a.courses(S([[-20,968,1],[300,968,1],[300,1090,1],[-20,1090,1]]),46,22,['#f2ead8','#5e5443'],{kind:'stone'})});
+a.clip('M-20 968H80L92 950H150L160 962H300V1090H-20Z',()=>{a.courses(S([[-20,968,1],[300,968,1],[300,1090,1],[-20,1090,1]]),72,30,['#f2ead8','#5e5443'],{kind:'stone'})});
 {const moss=S([[-24,962],[80,956],[92,946],[150,944],[162,956],[300,958],[306,972],[160,970],[80,966],[-24,974]]);a.p(furry(moss,8,5,.25),'#7fa04c');a.fur(moss,40,-90,8,'#cfe49a',2,.8,{jit:40,gap:8})}
 
 // wooden signpost at (850,1000) with two blank arms
@@ -131,9 +133,9 @@ a.line('M848 912H914M848 940H790','#6a5234',1.2,.5);
 
 // ---- 7. Flowers: poppies and cornflowers in clusters, kept off the keep-open grass and the lower right
 const avoidFlowers=[[240,820,530,960],[700,1000,1200,1200],[776,890,930,1010],[960,540,1200,910],[-20,940,310,1100],[250,680,1160,790],[400,200,1040,620],rd];
-a.scatter(46,560,avoidFlowers,(x,y,k,i)=>flower(x,y,(0.9+k*0.9),i%3?'#d2452f':'#4d78c6'));
+a.scatter(30,560,avoidFlowers,(x,y,k,i)=>flower(x,y,(0.9+k*0.9),i%3?'#d2452f':'#4d78c6'));
 
 // ---- grass tufts on the ground, same avoidance
 a.def('tf',tuft(13,60));
-a.scatter(70,560,avoidFlowers,(x,y,k,i)=>a.use('tf',x,y,k*1.1,['#7f9f4e','#97b75e','#6c8f42'][i%3],{flip:i%2}));
+a.scatter(40,560,avoidFlowers,(x,y,k,i)=>a.use('tf',x,y,k*1.1,['#7f9f4e','#97b75e','#6c8f42'][i%3],{flip:i%2}));
 module.exports=a;
