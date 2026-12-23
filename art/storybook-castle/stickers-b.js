@@ -1,6 +1,6 @@
 // Storybook castle, part b: six siege, treasure and light objects. Made things: straight, true, joined at both ends, pegged or riveted.
 // Look: node tools/build_set.js storybook-castle look b <folder>
-const {S,A,R,furry,flow,mix,n}=require('../../tools/draw.js');
+const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
 { // ---- wooden trebuchet. Checked: long arm pivots on an axle set in an A-frame, short end carries a box weight, sling at the long end, wheels level on a beam, pegs at every joint
 const a=A(260,222),dk='#3f2614',iron=a.lg(0,0,0,20,['#9b9aa3',0],['#4a4850',.6],['#24222a',1]);
@@ -155,23 +155,23 @@ a.p(S([[72,90,1],[92,90,1],[90,98],[74,98]]),iron);
 a.line('M74 90H90','#8c909a',1);
 list.push({id:'candelabra',label:'Iron candle holder',finish:'vinyl',w:164,h:212,svg:a.out()});
 }
-{ // ---- peregrine falcon on a turned perch: slate back, barred pale breast, dark moustache, jesses with small bells. Checked: upright posture, hooked bill, tail reaches the perch, talons grip the top of the perch
+{ // ---- peregrine: checked: black hood with a broad moustache on a white cheek, yellow eye ring and base of the hooked bill, cream breast finely barred, long pointed wing reaching the tail tip, short yellow feet close to the body. Not a crow: pale barred front, short legs
 const a=A(144,232);
-const perch=S([[4,204,1],[12,198],[134,198],[141,204,1],[141,210],[134,215],[12,215],[4,210]]);
-a.p(perch,a.lg(0,196,0,216,['#e5c08a',0],['#a86a34',.6],['#6e3c18',1]));
-a.line('M30 199V214M112 199V214','#6e3c18',1.600,.7);
-a.line('M8 203H136','#fff0d0',1,.5);
-const b=a.bird({x:72,y:112,L:124,tilt:68,fat:.5,head:.16,bill:[.14,.075,.7],billCol:['#3a3d44','#1a1c21'],tail:.34,tailW:.3,perch:200,
- col:['#6e7785','#4d5664','#2c323c'],belly:['#f4f1ea','#dcd6c9','#9f988b'],wing:['#5a6370','#3f4854','#232a33'],headCol:['#3c4450','#262c35','#14181e'],tailCol:['#56606d','#3a434f','#222831'],
- marks(part,s,{T,C,hr,N}){
-   if(part==='body'){for(let i=0;i<7;i++){const v=-.1+i*.11;const[x1,y1]=T(-.42,v),[x2,y2]=T(-.14,v+.02);a.line(`M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}`,'#3c3f44',1.600,.6)}}
-   if(part==='head'){a.line(`M${n(C[0]-hr*.1)} ${n(C[1]+hr*.5)}q${n(hr*.6)} ${n(hr*.35)} ${n(hr*1.1)} ${n(-hr*.05)}`,'#1e2228',2.600)}
- }});
-for(const[fx,fy]of b.feet){a.line(`M${n(fx-4)} ${n(fy-8)}H${n(fx+4)}`,'#6b3e1c',2.400);a.line(`M${n(fx+4)} ${n(fy-8)}V${n(fy-2)}`,'#6b3e1c',1.400);a.e(fx+5,fy-1,3,3,'#e9b93a');a.e(fx+4.200,fy-1.600,1,1,'#fff6c8',0,.9)}
-a.eye(...b.eye,3,'#5a3a18');
-a.e(b.eye[0]+1,b.eye[1]-1,1,1,'#fff',0,.8);
-// wing barring and pale tips to the primaries
-a.line('M104 150L120 176M100 164L116 190','#1e2228',1.200,.6);
+const tl=S([[88,150],[108,150],[112,184],[110,206,1],[92,208,1],[86,182]]);a.form(tl,['#8d99a6','#5a6673','#2c343d'],{k:.25});a.line('M88 172h22M88 184h23M89 196h21','#2c343d',3,.6);
+const pr=S([[10,192],[134,192],[139,198],[139,218],[132,225],[12,225],[5,218],[5,198]]);
+const b=S([[50,10],[68,5],[86,12],[95,30],[102,50],[114,76],[119,106],[112,140],[98,166],[80,182],[58,180],[42,164],[30,138],[27,108],[32,82],[42,62],[42,46],[38,28]]);
+a.form(b,['#fffaf0','#efe2c8','#a58f70'],{k:.34,marks(){let d='';for(let r=0;r<11;r++){const y=88+r*8.4;for(let i=0;i<7;i++){const x=30+i*10+(r%2)*5;d+=`M${x} ${y}q3 3 6.500 0`}}a.line(d,'#4a4038',2.100,.8);let q='';for(let i=0;i<9;i++)q+=`M${46+i%3*9} ${62+(i/3|0)*8}v4`;a.line(q,'#4a4038',1.800,.7)}});
+// back, wing
+a.clip(b,()=>a.p([[78,40],[100,40],[130,90],[120,150],[96,130],[90,90]],'#55616e'));
+const w=S([[80,56],[98,58],[114,80],[122,112],[120,146],[112,176],[104,200,1],[96,180],[84,158],[74,130],[70,98],[72,72]]);a.form(w,['#9aa8b6','#5b6876','#262e37'],{k:.24,marks(){let d='';for(let r=0;r<5;r++)for(let i=0;i<5;i++)d+=`M${74+i*9+(r%2)*4} ${74+r*11}q4.500 7 9 0`;a.line(d,'#262e37',1.400,.6);a.line('M86 128q10 34 18 68M94 126q10 30 12 62M104 124q6 26 4 52','#1b2128',2,.7).line('M89 128q10 34 17 62M97 126q9 28 11 54','#b9c5d0',1.100,.6)}});
+// thighs and feet
+for(const x of[48,72]){a.form(furry(S([[x-13,150],[x+12,150],[x+12,172],[x+5,186],[x-6,186],[x-13,172]]),4,2,.4),['#fff8ea','#ecdcc0','#a58f70'],{k:.3,marks(){a.line(`M${x-9} 160q4 3 8 0M${x+1} 161q4 3 8 0M${x-7} 170q4 3 8 0M${x+2} 172q3 3 6 0`,'#4a4038',1.700,.7)}})}
+a.form(pr,['#d9a36a','#9c6334','#4c2a12'],{k:.3,marks(){a.line('M8 202q60 4 130 0M8 210q60 -3 130 1M8 218q70 3 130 0','#5f3718',1.400,.5);a.p('M18 190h7v38h-7zM119 190h7v38h-7z','#c9b06a')}});
+for(const x of[48,72]){a.p([[x-5,182],[x+4,182],[x+4,192],[x-5,192]],'#e9b52e').line(`M${x} 190q-9 0-14 9M${x} 190q-3 4-4 11M${x+1} 190q5 3 7 11`,'#b5801a',7).line(`M${x} 190q-9 0-14 8M${x} 190q-3 4-4 10M${x+1} 190q5 3 7 10`,'#f4c842',4.600);for(const q of[-15,-4,8])a.line(`M${x+q} 200q-2 3-1 6`,'#1d1a18',3);a.line(`M${x-6} 184h11`,'#7a4a24',4);a.e(x+8,190,4,4,'#d9a63e').e(x+7,189,1.200,1.200,'#fff5cf')}
+// hood
+const h=S([[36,36],[38,22],[50,9],[68,4],[86,11],[95,28],[98,46],[90,54],[80,44],[74,36],[66,40],[64,54],[58,66],[52,58],[50,44],[42,42]]);a.form(h,['#6a7480','#2c333c','#0e1216'],{k:.3});
+a.form([[42,34],[32,32],[22,38],[18,50],[21,58,1],[28,50],[38,48],[45,44]],['#a6b2bd','#59646f','#1c2228'],{k:.3});a.form([[38,31],[46,31],[48,40],[44,47],[37,46]],['#ffe27a','#f0bb2c','#a8740f'],{k:.3});a.e(36,38,1.500,1.200,'#3a2f1c');a.line(S([[24,49],[36,47],[46,45]],false),'#14181c',1.300,.8);
+a.e(58,28,7,6.600,'#f0bb2c');a.eye(58,28,4.700,'#2a1a10');
 list.push({id:'falcon',label:'Falcon on a perch',finish:'vinyl',w:144,h:232,svg:a.out()});
 }
 module.exports=list;

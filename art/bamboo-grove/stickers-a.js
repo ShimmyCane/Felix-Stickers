@@ -5,20 +5,25 @@ const list=[];
 // Fits each drawing inside its box with a 12 px margin. The boxes are the measured extents of the drawing (getBBox).
 const FIT={"giant-panda":[76.5,16.5,158.7,199.8],"red-panda":[3.3,28,252.8,139],"red-crowned-crane":[-8.5,25.2,201.3,233.5],"golden-pheasant":[1.3,6.3,292.7,162.4],"snow-monkey":[50.8,50,132.6,151.8],"sika-deer":[-10.8,22.8,220,227.2]};
 const place=(svg,id,w,h,m=12)=>{const [x,y,bw,bh]=FIT[id],s=Math.min((w-2*m)/bw,(h-2*m)/bh),tx=(w-bw*s)/2-x*s,ty=(h-bh*s)/2-y*s;return `<g transform="translate(${n(tx)} ${n(ty)}) scale(${n(s)})">${svg}</g>`};
-{ // ---- giant panda, sitting, eating bamboo. Checked: black ears, eye patches, arms, shoulder band and legs on cream-white fur; the stalk held upright in one paw.
-const a=A(230,222),K='#1c1917',W='#f6f1e4';
-const z=a.sit({x:112,base:208,h:118,wide:1.25,leg:.2,type:'bear',head:[10,.52],muzzle:.85,arms:'mouth',col:[W,'#ebe5d6','#b2aa98'],legCol:[K,'#2a2623','#0b0909'],headCol:[W,'#ece6d6','#a9a18e']});
-const ph=z.poll,ex=z.eye;
-a.e(ph[0]-12,ph[1]+6,13,12,K).e(ph[0]+10,ph[1]+4,13,12,K);
-a.e(ex[0]-4,ex[1]-1,10,8,K,-30,.95).e(ex[0]+12,ex[1]-3,9,7,K,-20,.95);
-const wt=[112+.1*118,208-118];
-a.clip(z.body,()=>{a.e(wt[0]+6,wt[1]+24,15,40,K,20,.96)});
-// bamboo: one stalk held upright in the front paw, with two leaves at the top, clear of the face
-const pw=z.paw;
-a.line(`M${n(pw[0])} ${n(pw[1]-2)}L${n(pw[0]+8)} ${n(pw[1]-84)}`,'#7fae3f',5);
-a.p(S([[pw[0]+8,pw[1]-84],[pw[0]-12,pw[1]-96],[pw[0]+4,pw[1]-104],[pw[0]+14,pw[1]-92]]),'#7fae3f');
-a.p(S([[pw[0]+6,pw[1]-60],[pw[0]+22,pw[1]-70],[pw[0]+24,pw[1]-58],[pw[0]+10,pw[1]-52]]),'#5f9030');
-list.push({id:'giant-panda',label:'Giant panda',finish:'puffy',w:230,h:222,svg:place(a.out(),'giant-panda',230,222)});
+{ // ---- giant panda sitting to eat: checked: huge round cheeks, small round black ears, eye patches sloping down and out, black arms joined by a shoulder band, black legs with pale soles forward, cream-white coat. One paw grips a leafy bamboo stalk
+const a=A(230,222),W=['#ffffff','#f1ebdc','#a89f8c'],K=['#6b6764','#2c2a2a','#0e0d0e'];
+const fur=(s,c,k,st)=>{a.form(furry(S(s),st||8,3,.6),c,{k})};
+fur([[72,92],[110,82],[150,90],[180,116],[196,152],[192,190],[168,210],[110,214],[54,210],[32,188],[32,150],[46,116]],W,.34);
+fur([[54,104],[84,90],[114,96],[146,90],[172,106],[178,124],[150,120],[114,126],[78,120],[50,126]],K,.3);
+// legs with soles
+for(const g of[-1,1]){const X=v=>113+g*v;fur([[X(30),172],[X(56),158],[X(84),166],[X(96),188],[X(90),208],[X(66),216],[X(38),212],[X(24),196]],K,.28);a.form([[X(52),184],[X(68),176],[X(82),184],[X(84),200],[X(72),210],[X(56),208],[X(48),197]],['#8d8580','#5a5350','#2c2827'],{k:.3});for(const[u,v]of[[54,184],[63,178],[73,178],[81,184]])a.e(X(u),v,4,4.500,'#cbb5a6');a.e(X(67),197,9,7,'#cbb5a6')}
+// far arm resting
+fur([[158,112],[182,122],[194,146],[188,168],[172,178],[154,172],[156,152],[148,132]],K,.3);
+// head
+for(const g of[-1,1])fur([[112+g*32,30],[112+g*36,12],[112+g*50,8],[112+g*62,18],[112+g*62,34],[112+g*50,44]],K,.3,6);
+const H=S([[112,12],[142,16],[164,34],[174,60],[172,86],[154,104],[130,113],[112,115],[94,113],[70,104],[52,86],[50,60],[60,34],[82,16]]);a.form(furry(H,8,3,.4),W,{k:.24,marks(){a.fur(H,26,(x,y)=>Math.atan2(y-64,x-112)*57.3,10,'#b9b09c',1.200,.6,{gap:12})}});
+for(const g of[-1,1]){const X=v=>112+g*v;a.form(furry(S([[X(12),52],[X(24),46],[X(36),54],[X(42),68],[X(38),80],[X(26),80],[X(15),68]]),5,1.500,.4),K,{k:.2});a.eye(X(23),62,4.600,'#6b4322')}
+a.form([[112,70],[126,74],[134,86],[128,100],[112,106],[96,100],[90,86],[98,74]],['#ffffff','#f3ecdc','#b3a892'],{k:.3});a.form([[102,75],[112,72],[122,75],[119,83],[112,87],[105,83]],['#6a605c','#2a2422','#0c0a09'],{k:.3});a.line('M112 86v6M104 94q8-3 16 0','#5a5048',1.700,.8);
+// bamboo across, near arm and paw in front
+a.form(a.limb([[20,196,9],[44,136,9],[66,82,8],[82,40,6]]),['#d3e88a','#7fae3c','#3c6a1c'],{k:.4});for(const[x,y]of[[33,164],[51,120],[68,77]])a.line(`M${x-5} ${y-2}l10 4`,'#3c6a1c',2.200);
+for(const[x,y,g,l]of[[80,44,-115,34],[80,44,-60,30],[70,72,-160,38],[68,78,-200,34],[52,118,-170,38],[46,130,-215,30],[30,168,-165,24]]){const r=g/57.3,c=Math.cos(r),s=Math.sin(r);a.form([[x,y,1],[x+c*l*.4-s*6,y+s*l*.4+c*6],[x+c*l,y+s*l,1],[x+c*l*.4+s*6,y+s*l*.4-c*6]],['#c2e07a','#6d9f35','#335f1c'],{k:.3})}
+fur([[68,108],[84,118],[86,142],[74,160],[56,162],[36,154],[30,140],[40,128],[52,122]],K,.3);for(const i of[0,1,2,3])a.form([[34+i*7,134+i*1.500],[40+i*7,131+i*1.500],[44+i*7,142+i*2],[41+i*7,156+i],[34+i*7,154+i]],K,{k:.3});
+list.push({id:'giant-panda',label:'Giant panda',finish:'puffy',w:230,h:222,svg:a.out()});
 }
 { // ---- red panda, lying along a branch, long ringed tail hanging. Checked: rust back, black belly and legs, white face marks, pointed ears, bushy tail.
 const a=A(260,164),Rb='#b5511f',Rd='#8c3514',K='#2a201b',W='#f6efe2';
@@ -87,13 +92,23 @@ a.p(tailS,a.lg(t0[0],t0[1],tp[0],tp[1],['#c9a979',0],['#8c6f4e',.5],['#4a3a28',1
 a.clip(tailS,()=>{for(let k=1;k<8;k++){const f=k/8,c=[t0[0]+dx*f,t0[1]+dy*f];a.line(`M${n(c[0]+px*-9)} ${n(c[1]+py*-9)}L${n(c[0]+px*9)} ${n(c[1]+py*9)}`,k%2?'#1b1614':'#e4c895',2.4,.8)}});
 list.push({id:'golden-pheasant',label:'Golden pheasant',finish:'foil',w:298,h:144,svg:place(a.out(),'golden-pheasant',298,144)});
 }
-{ // ---- snow monkey, sitting. Checked: grey-buff fur, pale face with a small red patch, hands resting on the knees, short tail.
-const a=A(182,202),K='#1d1714';
-const z=a.sit({x:86,base:194,h:112,wide:1,leg:.13,type:'dog',head:[10,.5],muzzle:.55,arms:'down',col:['#b9ad99','#a79b8a','#6e6357'],legCol:['#a79b8a','#8a7e6e','#5a5045'],headCol:['#f1ece2','#e2d9c8','#a39a8a'],chest:'#d6cbb8'});
-const eo=z.ear;a.e(eo[0],eo[1],9,10,'#8d8170');
-a.e(...z.eye,2.6,2.9,K).e(z.eye[0]+.7,z.eye[1]-1,1,1,'#fff');
-const rp=z.at(.7,.12);a.e(rp[0],rp[1],6,5,'#c8485c',0,.85);
-list.push({id:'snow-monkey',label:'Snow monkey',finish:'vinyl',w:182,h:202,svg:place(a.out(),'snow-monkey',182,202)});
+{ // ---- Japanese macaque sitting: checked: thick straw-grey fur with a hood round a bare pink-red face, close-set amber eyes under a brow ridge, short muzzle, hands resting on raised knees, hand-like feet. Not a rat or teddy: flat bare face, long fingers
+const a=A(182,202),F=['#ece2cf','#b3a48d','#5f5444'],Sk=['#f7b6a2','#dd806c','#8e3f34'];
+const ff=(s,c,k,cn)=>{const sh=S(s);a.form(furry(sh,7,4,.7),c,{k,marks(){a.fur(sh,cn,92,11,'#6e6250',1.300,.55,{gap:8});a.fur(sh,cn*.6|0,92,10,'#fff8e8',1.300,.6,{gap:9})}})};
+ff([[60,78],[91,70],[122,78],[146,102],[160,136],[162,168],[148,190],[91,194],[34,190],[20,168],[22,136],[36,102]],F,.34,40);
+a.clip(S([[91,96],[116,116],[118,160],[91,184],[64,160],[66,116]]),()=>a.soft(91,138,28,44,'#f4ead8',.9));
+for(const g of[-1,1]){const X=v=>91+g*v;
+ ff([[X(24),134],[X(44),118],[X(64),126],[X(74),150],[X(70),178],[X(52),192],[X(34),188],[X(28),166]],F,.3,14);
+ a.form([[X(30),182],[X(46),180],[X(60),184],[X(66),191],[X(54),197],[X(30),198],[X(18),194],[X(20),187]],Sk,{k:.3});a.line(`M${X(24)} 197v-6M${X(33)} 198v-7M${X(42)} 198v-7`,'#8e3f34',1.600,.7);
+ ff([[X(38),84],[X(56),94],[X(68),116],[X(66),134],[X(52),140],[X(44),124],[X(36),108]],F,.3,12);
+ a.form([[X(40),128],[X(58),124],[X(66),132],[X(64),146],[X(58),158],[X(50),150],[X(44),158],[X(40),146]],Sk,{k:.26});a.line(`M${X(59)} 140l${g*1} 14M${X(52)} 140l${-g*1} 12M${X(46)} 140l${-g*2} 13`,'#8e3f34',1.500,.7)}
+for(const g of[-1,1])a.form([[91+g*42,52],[91+g*52,46],[91+g*57,56],[91+g*52,68],[91+g*43,68]],Sk,{k:.3});
+const H=S([[91,6],[116,10],[135,28],[142,52],[138,76],[124,94],[104,104],[91,106],[78,104],[58,94],[44,76],[40,52],[47,28],[66,10]]);a.form(furry(H,7,5,.4),F,{k:.22,marks(){const f=(x,y)=>Math.atan2(y-56,x-91)*57.3;a.fur(H,40,f,12,'#6e6250',1.300,.55,{gap:8});a.fur(H,26,f,11,'#fff8e8',1.400,.7,{gap:9})}});
+const f=S([[91,38],[102,32],[115,38],[119,52],[114,66],[109,82],[101,93],[91,97],[81,93],[73,82],[68,66],[63,52],[67,38],[80,32]]);a.form(f,Sk,{k:.24,marks(){a.soft(91,48,8,14,'#ffd2c2',.7)}});
+a.line(S([[69,45],[80,40],[91,45],[102,40],[113,45]],false),'#8e3f34',3,.55);
+for(const g of[-1,1]){const x=91+g*11.500;a.soft(x,53,9,7,'#8e3f34',.55);a.eye(x,53,4.400,'#c78a30');a.line(`M${x-6} 49q6-4 12 0`,'#5c221a',1.600,.8)}
+a.form([[91,64],[104,68],[107,80],[101,90],[91,94],[81,90],[75,80],[78,68]],['#ffcbb8','#e8937e','#a04c3e'],{k:.3});a.line('M85 70q3-3 5 1M97 70q-3-3-5 1','#5c221a',2.400,.85);a.line(S([[80,83],[91,81],[102,83]],false),'#7a2f25',1.700,.8);
+list.push({id:'snow-monkey',label:'Snow monkey',finish:'vinyl',w:182,h:202,svg:a.out()});
 }
 { // ---- sika deer stag, standing. Checked: chestnut coat with white spots, white rump, small four-point antlers, dark line along the back, hooves.
 const a=A(222,260),Ch='#b06a33',Dk='#5a3218',Wt='#f7efe0',Hf='#1f1612';

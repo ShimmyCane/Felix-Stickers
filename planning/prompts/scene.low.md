@@ -27,13 +27,15 @@ STEP 5. Look. Run:
   node tools/build_set.js KEY look scene /tmp/fs-scratch/KEY-scene
 Open the PNG it prints. For a close-up, add ' 600,700,500,400' at the end of the command.
 
-STEP 6. Do three rounds. Each round:
+STEP 6. First check the build order. In your file, things must be painted from far to near: sky, far hills, middle ground, big things, near things, frame. Trace each big object's box before drawing it, and check that near objects are larger than far ones of the same kind.
+Then do three rounds. Each round:
   a. Copy the current file to /tmp/fs-scratch/KEY-scene/vN.js.
   b. Go through the checklist at the end of planning/scene_tools.md. Go through the plan item by item: is it there, at the right place and size, and would a stranger name it?
-  c. Fix the three worst things by rewriting their code.
+  c. Take a close-up of the landmark and of the two busiest corners.
+  d. Fix the three worst things by rewriting their code.
 
 STEP 7. Size limit 105 KB. If over: fewer leaves, fewer tufts, fewer gravel stones. Never remove an object.
 
 STEP 8. Finish when the build prints "ok".
 
-STEP 9. Reply in under 50 words: the weakest thing left, and anything in these instructions that was wrong.
+STEP 9. Reply in under 60 words: what you rewrote in each round, the weakest thing left, and anything in these instructions that was wrong.

@@ -2,12 +2,14 @@ Draw six stickers for the sticker set KEY, part PART (a or b). You are the artis
 
 Work in the repo root (the folder that holds index.html). Do not run git, do not start other agents, and do not edit any file except art/KEY/stickers-PART.js.
 
-The standard: real things, true to life. Real proportions, anatomy, markings, colours and machines. Soft poses for a three-year-old: nothing frightening, no smiles, no human faces or clothes on animals. Light from the upper left. Each sticker is one connected silhouette that a child could peel.
+The standard: real things, true to life. Real proportions, anatomy, markings, colours and machines. Soft poses for a three-year-old: nothing frightening, no smiles, no human faces or clothes on animals. Light from the upper left. Each sticker is one connected silhouette that a child could peel, and that silhouette alone names the thing.
 
-Read first: planning/sticker_tools.md, the first table of planning/scene_tools.md, and art/_example/stickers-a.js and stickers-b.js (worked examples). In art/KEY/plan.md, use the table "Stickers, part PART" exactly: its ids, labels, finishes, w and h.
+Read first: planning/sticker_tools.md (its Traps section is why past stickers failed), the first table of planning/scene_tools.md, and art/_example/stickers-a.js and stickers-b.js (worked examples). In art/KEY/plan.md, use the table "Stickers, part PART" exactly: its ids, labels, finishes, w and h. Read the Scene part too, and do not repeat an object that is already in the scene.
 
-Write art/KEY/stickers-PART.js with six stickers. Use the frames in tools/draw_life.js for animals, birds, fish and wheeled things; draw the rest with the brushes in tools/draw.js. Keep it to what the sticker needs: the size limit is 48 KB for the six together.
+Before drawing each one, decide its silhouette: the pose or angle that shows what is unique, and what it might be mistaken for. Trace that outline yourself wherever a frame in tools/draw_life.js would flatten it; use a frame only when the animal truly stands, sits or perches the way the frame does, and then build the species over it.
 
-Check it with `node tools/build_set.js KEY look PART /tmp/fs-scratch/KEY-PART` and open the PNG it names. Use an id as the last argument to see one sticker large. Aim for at least three rounds: judge all six, redraw the two weakest from scratch, keep a copy of each round in /tmp/fs-scratch/KEY-PART. Finish with the build printing "ok".
+Write art/KEY/stickers-PART.js with six stickers. Spend the 48 KB (all six together) where the eye goes: head, hands, working parts.
+
+Check with `node tools/build_set.js KEY look PART /tmp/fs-scratch/KEY-PART` and open the PNG it names; the black shapes are the silhouettes. Put an id last to see one large, and look at every sticker large at least once. Redraw from the outline whatever is weakest until no sticker is clearly worse than the others. Keep a copy of each round in /tmp/fs-scratch/KEY-PART. Finish with the build printing "ok".
 
 Reply in under 50 words: the weakest sticker left and why, and anything in these instructions that was wrong.

@@ -2,13 +2,16 @@ Draw six stickers for the sticker set KEY, part PART (a or b).
 
 Work from the repo root (the folder that holds index.html). Edit only art/KEY/stickers-PART.js. Do not run git. Do not start agents.
 
-Standard: real things, true to life. Real proportions, anatomy, markings, colours and machines. Soft poses for a three-year-old. No smiles, no human faces, no clothes on animals. Light from the upper left. One connected silhouette per sticker.
+Standard: real things, true to life. Real proportions, anatomy, markings, colours and machines. Soft poses for a three-year-old. No smiles, no human faces, no clothes on animals. Light from the upper left. One connected silhouette per sticker, and the silhouette alone must name the thing.
 
-1. Read planning/sticker_tools.md, the first table in planning/scene_tools.md, and both files in art/_example/ (worked examples).
-2. In art/KEY/plan.md, read the table "Stickers, part PART". Use its ids, labels, finishes, w and h exactly.
-3. Write art/KEY/stickers-PART.js: six stickers, each drawn with the care of the fox in the example. Animals: use the frames in tools/draw_life.js. Other things: the brushes in tools/draw.js. Size limit 48 KB for the six together.
-4. Look: `node tools/build_set.js KEY look PART /tmp/fs-scratch/KEY-PART`. Open the PNG it names. Add an id as a last argument to see one large.
-5. Make at least three look-and-fix rounds. Each round: judge all six against the checklist in sticker_tools.md. Redraw the two weakest from their outlines, with more points, rather than nudging. Keep a copy of each version in /tmp/fs-scratch/KEY-PART. If a redraw is worse, go back to the older copy.
-6. Finish with the build printing "ok".
+1. Read planning/sticker_tools.md (all of it, and the Traps section twice), the first table in planning/scene_tools.md, and both files in art/_example/ (worked examples).
+2. In art/KEY/plan.md, read the table "Stickers, part PART". Use its ids, labels, finishes, w and h exactly. Read the Scene part too: do not repeat an object that is already in the scene.
+3. Above each sticker's code, write one comment with: (a) five facts a naturalist or engineer would check, (b) what it could be mistaken for, (c) the mark that prevents that.
+4. Choose the method for each. Standing, sitting or perching animal: a frame from tools/draw_life.js, with its numbers changed until the outline is the species, then at least three species parts built over it. Lying, hanging, flying or two-legged animal, and every made thing: trace your own outline, 20 to 34 points for the main shape.
+5. Write art/KEY/stickers-PART.js. Size limit 48 KB for the six together, about 8 KB each.
+6. Look: `node tools/build_set.js KEY look PART /tmp/fs-scratch/KEY-PART`. Open the PNG it names. The small black shape beside each sticker is its silhouette.
+7. Then look at every sticker large, one at a time, by adding its id as a last argument. For each, say in one sentence what a stranger would call it and what looks wrong, then fix that.
+8. Do three rounds of steps 6 and 7. In each round, redraw the two weakest from their outlines rather than nudging them. Copy the file to /tmp/fs-scratch/KEY-PART/vN.js before each round, and go back to the copy if a redraw is worse.
+9. Finish with the build printing "ok".
 
-Reply in under 50 words: the weakest sticker left and why, and anything in these instructions that was wrong.
+Reply in under 60 words: which stickers you redrew in each round, the weakest one left and why, and anything in these instructions that was wrong.

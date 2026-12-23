@@ -10,6 +10,6 @@ Write art/KEY/scene.js. Its first line requires tools/draw.js, its second create
 
 Check it with `node tools/build_set.js KEY look scene /tmp/fs-scratch/KEY-scene` and open the PNG it names. Add x,y,w,h as a last argument for a close-up.
 
-Aim for at least three rounds: go through the checklist and the plan item by item, then fix the three worst things by rewriting their code. Copy each round to /tmp/fs-scratch/KEY-scene. Finish with the build printing "ok".
+Look at the whole picture small as well as in close-ups: it must read as one place with one light before the details count. Aim for at least three rounds: go through the checklist and the plan item by item, then fix the three worst things by rewriting their code. Copy each round to /tmp/fs-scratch/KEY-scene. Finish with the build printing "ok".
 
 Reply in under 50 words: the weakest thing left, and anything in these instructions that was wrong.

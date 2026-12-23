@@ -1,32 +1,19 @@
 // Part b of the Little Airfield stickers: a wooden propeller, flying goggles, a little fuel truck, a paper aeroplane, a barn swallow and a silver airship.
 // Look: node tools/build_set.js grass-airfield look b <folder>
-const {S,A,R,furry,flow,n}=require('../../tools/draw.js');
+const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
 // a closed ring of points round a centre, for padding, rims and tyres
 const ring=(cx,cy,rx,ry,k=16)=>{const p=[];for(let i=0;i<k;i++){const t=i/k*6.2832;p.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}return p};
-{ // ---- foil: a wooden propeller lying level, seen from above. Two laminated blades tapering to pointed tips, brass leading edges, a bolted hub. Checked: blades equal and opposite about the hub, grain runs the length of each blade
-const a=A(288,95);
-const Lb=S([[134,40],[112,34],[88,30],[60,30],[34,33],[16,39],[6,46,1],[12,52],[30,58],[60,63],[90,64],[116,58],[132,54]]);
-const Rb=S([[154,40],[176,34],[200,30],[228,30],[254,33],[272,39],[282,46,1],[276,52],[258,58],[228,63],[198,64],[172,58],[156,54]]);
-const wood=a.lg(0,28,0,68,['#f3d7a0',0],['#d6a866',.4],['#a8723a',.75],['#6e4220',1]);
-a.p(Lb,wood).p(Rb,wood);
-a.clip(Lb,()=>{a.soft(70,38,50,5,'#fff3d6',.75,-2).soft(60,62,60,5,'#5a3418',.6,0)});
-a.clip(Rb,()=>{a.soft(226,38,50,5,'#fff3d6',.75,2).soft(230,62,60,5,'#5a3418',.6,0)});
-// laminated grain along each blade, dark then light
-a.line('M126 38Q80 36 26 42M124 47Q80 47 14 47M122 56Q80 55 30 54','#7a4a22',1,.55);
-a.line('M162 38Q208 36 262 42M164 47Q208 47 274 47M166 56Q208 55 258 54','#7a4a22',1,.55);
-a.line('M118 42Q80 40 40 44M158 42Q196 40 248 44','#fbe8c0',.9,.5);
-// brass leading edges and dark trailing edges
-a.line('M132 40Q112 34 88 30Q60 30 34 33Q16 39 6 46','#e2b35a',3.2,.95);
-a.line('M156 40Q176 34 200 30Q228 30 254 33Q272 39 282 46','#e2b35a',3.2,.95);
-a.line('M6 46Q12 52 30 58Q60 63 90 64Q116 58 132 54','#6b4120',1.4,.7);
-a.line('M282 46Q276 52 258 58Q228 63 198 64Q172 58 156 54','#6b4120',1.4,.7);
-a.line('M60 30Q56 27 52 30M230 30Q234 27 238 30','#fff6d8',1,.7);
-// hub: brass cap, bolts round it, a domed spinner
-a.e(144,47,17,15,a.rg(138,42,18,'#fbe6a0','#8a6020'));
-[[154,47],[149,38],[139,38],[134,47],[139,56],[149,56]].forEach(([x,y])=>a.e(x,y,2.6,2.6,'#5b3d18').e(x-.6,y-.6,1,1,'#ffeab0',0,.8));
-a.e(144,47,6,5,a.rg(142,44,6,'#fff3c4','#b98a34'));
-a.e(142,45,2,1.4,'#fff7d8',0,.9);
+{ // ---- wooden propeller: checked: two blades that are half-turn copies (not mirror images), each twisting from a thick root to a broad flat tip, laminated wood showing as curved contour lines, brass sheath on the leading edge and tip, round hub with eight bolts. Not a bow tie: the twist and the brass
+const a=A(288,95),Wd=['#f0bd78','#b8702f','#5a2c10'],Br=['#fff0b0','#dda93a','#80540f'];
+for(const g of[1,-1]){const T=q=>q.map(([x,y,k])=>g>0?[x,y,k]:[288-x,95-y,k]);
+ const s=S(T([[144,36],[164,38],[184,34],[206,22],[232,10],[258,7],[276,16],[283,34],[280,52],[266,64],[244,68],[218,64],[194,59],[166,59],[144,59]]));
+ a.form(s,Wd,{k:.3,marks(){for(const[i,c]of[[0,'#8d4d1d'],[1,'#e9ac63'],[2,'#7c4218'],[3,'#dda05a'],[4,'#8d4d1d']]){const o=i*7;a.line(S(T([[150,41+o*.6],[186,40+o*.75],[212,30+o*1.15],[240,20+o*1.35],[270,22+o*1.3],[284,32+o]]),false),c,3,.6)}
+  a.p(S(T([[172,60],[196,55],[220,58],[246,60],[262,54],[290,44],[290,80],[180,76]])),g>0?'#4a230c':'#ffd9a0','opacity=".28"')}});
+ const b=S(T([[204,23],[232,9],[258,6],[277,15],[285,34],[281,53],[268,64],[262,54],[268,42],[266,28],[252,18],[232,19],[210,28]]));a.clip(s,()=>{a.form(b,Br,{k:.24});let d='';for(const[x,y]of[[218,20],[232,14],[246,12],[260,15],[270,24],[275,36],[272,49]]){const[u,v]=T([[x,y]])[0];d+=`M${u} ${v}h.1`}a.line(d,'#80540f',3).line(d,'#fff3c4',1.300)})}
+a.form(S([[120,34],[144,30],[168,34],[172,47],[168,61],[144,65],[120,61],[116,47]]),Wd,{k:.3});
+const e=(r,c)=>a.e(144,47.500,r,r,c);e(24,'#80540f');e(22.500,a.lg(126,30,162,66,...Br));e(17,a.lg(130,34,158,62,'#b8892c','#f6d67a'));let d='';for(let i=0;i<8;i++){const t=i/8*6.283+.4;const x=144+Math.cos(t)*17,y=47.500+Math.sin(t)*17;a.e(x,y,3.300,3.300,'#6a4610').e(x-.4,y-.5,2.300,2.300,'#ffe9a8')}
+e(9,'#6a4610');e(7,a.lg(138,42,150,54,'#1c1410','#5a4630'));a.line('M128 37q6-8 15-9','#fff8dc',2,.9);
 list.push({id:'propeller',label:'Wooden propeller',finish:'foil',w:288,h:95,svg:a.out()});
 }
 { // ---- paper: flying goggles seen from the front. Two amber glass lenses in brass rims, padded leather eye surrounds, a bridge, a padded strap with a brass buckle. Checked: the lenses are level, the strap runs behind both, the rims are equal

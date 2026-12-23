@@ -79,32 +79,18 @@ const list=[];
   a.line('M20 66Q14 60 16 56',grey,1,.5);
   list.push({id:'airliner',label:'Passenger jet',finish:'vinyl',w:328,h:148,svg:a.out()});
 }
-{ // Glider, side view facing left. Very long thin white wings with a slight dihedral, a slim body, clear bubble canopy,
-  // a T tail with the tailplane on top of the fin, and a small nose wheel.
-  const a=A(318,108);
-  const white='#fbfcfd',cream='#eee6d6',shadow='#9aa6b2',glass='#9cc7d6';
-  // T tail: fin with the tailplane on top
-  const fin=S([[266,64],[272,34],[280,8,1],[288,10],[294,34],[300,62]]);
-  a.p(fin,a.lg(270,8,300,62,[white,0],['#e6ecf1',.5],[shadow,1]));
-  a.clip(fin,()=>{a.line('M276 30L284 60',shadow,1.2,.5);});
-  a.p(S([[252,24],[262,18],[304,14],[308,22],[290,30],[256,32]]),a.lg(252,14,308,32,[white,0],[shadow,1]));
-  // slim fuselage with a long tail boom and a rounded nose
-  const body=S([[12,70],[20,60],[46,56],[100,56],[170,58],[230,57],[268,55],[300,53,1],[304,60],[270,67],[230,72],[170,78],[110,82],[56,82],[26,82],[14,78]]);
-  a.p(body,a.lg(0,56,0,82,[white,0],['#f0ede6',.5],[shadow,1]));
-  a.clip(body,()=>{a.soft(60,66,40,5,'#ffffff',.9,0).soft(200,78,90,4,shadow,.5,0)});
-  // the long wing: a thick root fairing that tapers to a thin tip, with a dihedral lift
-  const wing=S([[16,26,1],[60,34],[120,42],[180,48],[244,50],[262,54],[250,60],[190,62],[124,62],[64,58],[24,40]]);
-  a.p(wing,a.lg(0,26,0,62,[white,0],[cream,.5],[shadow,1]));
-  a.clip(wing,()=>{a.line('M20 34L256 56',shadow,1.2,.45);a.line('M18 40L250 58',white,1.6,.9);let d='';for(let x=40;x<250;x+=16)d+=`M${x} 34L${x+5} 60`;a.line(d,shadow,.8,.35);a.soft(120,40,60,4,'#ffffff',.9,0)});
-  // clear canopy with glints
-  const can=S([[84,62],[92,46],[110,40],[126,44],[134,58],[132,64]]);
-  a.p(can,a.lg(90,40,130,64,[glass,0,.8],['#5f97aa',.7,.85],['#2f5f70',1,.9]));
-  a.line('M96 52Q102 44 112 42',white,1.6,.9);
-  a.line('M121 49L126 56',white,1,.7);
-  // nose wheel and its strut
-  a.line('M54 82L56 92',shadow,2.4);
-  a.wheel(56,94,10,{spokes:6,rim:[white,'#a7a39b'],tyre:'#2b2a2c',tyreW:.3});
-  list.push({id:'glider',label:'Glider',finish:'vinyl',w:318,h:108,svg:a.out()});
+{ // ---- glider: checked: wings many times longer than the body and very narrow, slim tadpole body, one-piece clear canopy near the nose, T-shaped tail, no engine. Seen from above and in front, so both wings show
+const a=A(318,108),W=['#ffffff','#e6ebef','#8c9aa8'],Rd=['#ff7a66','#d4352a','#7c130f'];
+const far=S([[152,50],[120,38],[70,24],[24,13],[6,8],[7,14],[26,24],[70,40],[116,56],[146,66]]);a.form(far,['#f4f7f9','#cfd8df','#7f8e9c'],{k:.3,marks(){a.p([[0,0],[36,0],[30,40],[0,40]],Rd[1]);a.line('M20 20L140 62','#8c9aa8',1,.7).line('M84 42l-3 5M112 52l-3 5','#8c9aa8',1.200,.7)}});
+// tail: fin, then the cross plane on top
+const fn=S([[232,34],[244,22],[252,8],[264,6],[262,22],[254,34]]);a.form(fn,W,{k:.3});a.line('M253 10l-6 22','#8c9aa8',1,.7);
+const bd=S([[92,92],[84,86],[88,77],[102,66],[122,56],[142,50],[164,46],[200,38],[236,27],[252,24],[256,31],[238,38],[204,52],[176,64],[150,76],[124,87],[106,93]]);
+a.form(bd,W,{k:.36,marks(){a.line(S([[84,92],[112,86],[150,68],[200,48],[256,29]],false),Rd[1],4.500,.95);a.line(S([[88,96],[116,90],[154,73],[204,52]],false),Rd[1],1.500,.8)}});
+const cp=S([[96,76],[106,62],[124,52],[142,50],[150,54],[140,63],[124,72],[108,79]]);a.p(cp,a.lg(100,54,140,78,'#e4f5fa','#6fa9bd','#2f6478')).line(cp,'#48545f',1.800);a.clip(cp,()=>{a.e(127,66,8,7,'#33434e',-25,.6);a.line('M104 70q14-14 34-17','#fff',4,.85);a.line('M118 52l10 22','#48545f',1.600,.8)});
+const nr=S([[146,58],[176,52],[214,66],[262,82],[304,95],[312,100],[308,103],[290,101],[244,92],[196,80],[156,72]]);a.clip(bd,()=>a.soft(164,74,30,8,'#46525e',.5));a.form(nr,W,{k:.3,marks(){a.p([[284,80],[318,86],[318,108],[280,106]],Rd[1]);a.line('M158 70L300 102','#8c9aa8',1.100,.8).line('M206 78l3-6M246 89l3-6','#8c9aa8',1.300,.8);a.line('M176 56L280 90','#fff',2.500,.9)}});
+const tp=S([[226,5],[244,4],[270,10],[296,20],[300,26],[290,27],[264,19],[238,13],[226,10]]);a.form(tp,W,{k:.34,marks(){a.p([[284,10],[304,16],[304,32],[282,28]],Rd[1]);a.line('M232 11L294 26','#8c9aa8',1,.7)}});
+a.e(126,90,7,5.500,'#26282c',-20).e(125,89,2.600,2,'#c9cfd4');
+list.push({id:'glider',label:'Glider',finish:'vinyl',w:318,h:108,svg:a.out()});
 }
 { // Rescue helicopter, side view facing left: a big glass nose, yellow cabin with a red belly and boom, a four-blade
   // rotor seen edge-on, a tail rotor, landing skids and a winch arm on the side.
