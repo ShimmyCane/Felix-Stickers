@@ -34,6 +34,11 @@ STEP 5. Do not do these. Each one failed a review:
   - light beams or shadows with hard edges at the far end
   - the same rock or tree in a row at one size
   - a path that gets wider and then narrower
+  - a path with ruler-straight edges and one flat colour: bend it, add stripes, wear and shadows across it
+  - a row of trees or posts whose tops are all at one height: the near ones must rise far above the horizon, so the tops slope down to the far end
+  - a landmark hidden behind something nearer. If two plan positions clash, move the smaller thing to the nearest gap
+  - grass clumps that are all one green, or that stand in pairs like a hedge
+  - bottom corners with only three or four plants: they need a mixed clump of grass, leaves and flowers
 
 STEP 6. Look. Run:
   node tools/build_set.js KEY look scene /tmp/fs-scratch/KEY-scene
@@ -45,6 +50,7 @@ STEP 7. Do three rounds. Each round:
   c. Go through STEP 5 and the checklist at the end of planning/scene_tools.md, one line at a time. Then the plan, item by item: is it there, at the right place and size?
   d. Take a close-up of the landmark and of the two busiest corners.
   e. Delete the code of the three worst things and draw them again. Changing a colour or moving a thing does not count.
+  You must redraw three things in all three rounds. "Good enough" is not an answer in round 3.
   If a round made it worse, go back to the copy.
 
 STEP 8. Size limit 160 KB. If over: use a.sym for the biggest repeated thing, then use fewer leaves and strokes. Never remove an object.

@@ -13,9 +13,11 @@ Standard: a real place in true perspective, filling the whole 1200 x 1200 pictur
    - Anything that appears three times or more: draw it once, well, with a.sym, then a.place it at different sizes, flips and spacings.
    - Landmark: trace it yourself in planes, with a lit side, a shaded side and a top or base in perspective. Give it a quarter of your effort.
    - A pond, sand patch or clearing must run off an edge or be broken by rocks, plants or a nearer roll. A smooth closed blob looks like a rug.
+   - Moving water: each fall has a lip, a curtain of streaks and uneven froth, and fills the stream from bank to bank.
+   - Sun glow: two or three times wider than you first think, and weak at its edge, so no rim shows in the sky.
 5. Look: `node tools/build_set.js KEY look scene /tmp/fs-scratch/KEY-scene`. Open the PNG it names. Add ` 600,700,500,400` as a last argument for a close-up.
 6. Do three rounds. Each round: (a) look at the whole picture and write one sentence on what a stranger would call it and the first thing that looks wrong; (b) go through the checklist in scene_tools.md, and the plan item by item; (c) take a close-up of the landmark and of the busiest corner; (d) redraw the three worst things from their outlines. Moving or recolouring does not count. Copy each version to /tmp/fs-scratch/KEY-scene first.
-7. Size limit 160 KB. If over: use a.sym for the biggest repeated thing, then fewer strokes. Never fewer objects.
+7. Size limit 160 KB. If over: use a.sym for the biggest repeated thing, then fewer strokes. Never fewer objects. Check the size after round 1, not at the end: speckles on rocks and grass fringes are the first to thin.
 8. Finish with the build printing "ok".
 
 Reply in under 60 words: what you redrew in each round, the weakest thing left, and anything in these instructions that was wrong.

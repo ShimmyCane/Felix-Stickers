@@ -83,6 +83,6 @@ a.sym('pp',()=>{a.line('M0 0Q-3-16 1-34','#5c8238',2.500);a.p('M1-34C-12-32-14-4
 a.sym('cf',()=>{a.line('M0 0Q3-14 0-28','#6f9444',2.200);let d='';for(let i=0;i<9;i++){const q=(i*40)/57.3;d+=`M0-30L${n(Math.cos(q)*9)} ${n(-30+Math.sin(q)*6)}`}a.line(d,'#4f78cc',4).e(0,-30,2.500,2,'#30457f')});
 a.sym('dy',()=>{a.line('M0 0v-20','#7fa04c',2);let d='';for(let i=0;i<8;i++){const q=(i*45)/57.3;d+=`M0-22L${n(Math.cos(q)*7)} ${n(-22+Math.sin(q)*4.500)}`}a.line(d,'#fffdf2',3.400).e(0,-22,2.800,2,'#f0bc34')});
 a.def('tf',tuft(13,60));const av=[rd,[-20,960,350,1140],[770,930,930,1070],[1040,900,1200,1030],[250,930,520,1010]];
-a.scatter(20,700,av,(x,y,k,i)=>y>905&&a.use('tf',x,y,k*1.150,['#4c7a34','#8fb04c','#c3d06a'][i%3],{flip:i%2}));
+a.scatter(20,560,av,(x,y,k,i)=>y>905&&a.use('tf',x,y,k*1.150,['#4c7a34','#8fb04c','#c3d06a'][i%3],{flip:i%2}));
 for(const[cx,cy,m,s]of[[180,1180,9,'pp'],[330,1190,6,'cf'],[780,1130,9,'pp'],[950,1160,8,'cf'],[1120,1120,8,'dy'],[1060,1190,7,'pp'],[420,1040,6,'dy'],[960,950,6,'dy'],[90,955,5,'dy'],[800,1195,5,'dy']])for(let i=0;i<m;i++){const y=cy+R(-26,20),x=cx+R(-72,72);if(inPoly(rd.poly,x,y))continue;a.place(s,x,y,(.35+(y-860)/330)*R(.9,1.15),{flip:i%2,rot:R(-8,8)})}
 module.exports=a;

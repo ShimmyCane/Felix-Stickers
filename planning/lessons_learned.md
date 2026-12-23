@@ -4,7 +4,7 @@ What the batch of 20 new sets (December 23) taught us. Written for the next pers
 
 ## Where things stand
 - **Backgrounds come first.** The scene is what makes a set; stickers follow it.
-- **Scenes:** 18 of 20 drawn. Left: alpine-meadow and blossom-orchard. Plainest now: grass-airfield, fire-station and baking-kitchen.
+- **Scenes:** all 20 drawn. Plainest now: grass-airfield, fire-station and baking-kitchen.
 - **Stickers:** 12 sets have both halves. The rest have none: baking-kitchen, cactus-desert, kelp-forest, rockpool-shore, moon-walk, rainforest-canopy, alpine-meadow, blossom-orchard.
 - **Before these can go in the book:** four halves are over the size limit (bamboo-grove a 95 KB, dinosaur-ferns a 88, savanna-sunset a 111, storybook-castle a 87). Three stickers touch the edge of their box (arctic fox, lion, meerkat).
 - **Weak stickers to redraw:** market stall (peppers look like teeth, radishes, cauliflower), sandy beach (beach ball, deckchair).
@@ -17,7 +17,10 @@ What the batch of 20 new sets (December 23) taught us. Written for the next pers
 4. **Point to a finished scene of the same kind.** The one woods example did not help with water, buildings or ice. The guide now has a table of which scene to read.
 5. **The limit of 105 KB was starving the scenes.** It is now 160 KB, 290 KB for the whole set file.
 6. **A tool bug hid paint.** A name such as `b1` given to a part could clash with an automatic name, and a whole sand floor vanished. Automatic names now end in `_`.
-7. The new prompts have not been run by another model yet.
+7. **The new prompts were tested once each.** Same prompts, one run per tier:
+   - Medium tier, alpine-meadow: the best first result of any run. Fixed afterwards: foam that looked like shells, the edge of the sun's glow, size.
+   - Low tier, blossom-orchard: nearly every plan item, right light, clean build. Redrawn afterwards: the lane (a straight flat wedge), the rows (tops at one height), the ladder, the front corners, and the farmhouse, hidden behind a tree because the plan put them in the same place. It skipped its third round. All of this is now in the low-tier prompt.
+8. **Large soft glows showed a rim** because they faded in a straight line. `a.soft` now fades large ovals in a curve.
 
 ## What worked
 1. **Frames and brushes beat free drawing.** A sticker drawn from a frame (`a.quad`, `a.sit`, `a.bird`, `a.fish`, `a.wheel`) comes out with a real body. Without one, the same model gave blobs and stick legs. The trial in `planning/haiku-drawing-trial/` said the same.

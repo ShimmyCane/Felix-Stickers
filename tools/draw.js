@@ -35,7 +35,7 @@ class Art{constructor(w,h){this.w=w;this.h=h;this.defs='';this.b='';this.k=0;thi
  p(sh,fill,extra=''){this.b+=`<path d="${sh.d||sh}" fill="${fill}"${extra?' '+extra:''}/>`;return this}
  line(sh,col,sw,op=1,extra=''){this.b+=`<path d="${sh.d||sh}" stroke="${col}" stroke-width="${sw}"${op<1?` opacity="${op}"`:''}${extra?' '+extra:''}/>`;return this}
  e(cx,cy,rx,ry,fill,rot=0,op=1){this.b+=`<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}"${rot?` transform="rotate(${Math.round(rot)} ${n(cx)} ${n(cy)})"`:''}${op<1?` opacity="${op}"`:''}/>`;return this}
- soft(cx,cy,rx,ry,col,op=.5,rot=0){let i=this.sg[col];if(!i){i=this.sg[col]=this.id();this.defs+=`<radialGradient id="${i}"><stop stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`}return this.e(cx,cy,rx,ry,`url(#${i})`,rot,op)}
+ soft(cx,cy,rx,ry,col,op=.5,rot=0){const big=rx>=200&&ry>=120,k=big?col+'*':col;let i=this.sg[k];if(!i){i=this.sg[k]=this.id();const f=(o,q)=>`<stop offset="${o}" stop-color="${col}" stop-opacity="${q}"/>`;this.defs+=`<radialGradient id="${i}"><stop stop-color="${col}"/>${big?f('.4','.6')+f('.75','.13'):''}<stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`}return this.e(cx,cy,rx,ry,`url(#${i})`,rot,op)}
  clip(sh,fn){const i=this.id();this.defs+=`<clipPath id="${i}"><path d="${sh.d||sh}"/></clipPath>`;this.b+=`<g clip-path="url(#${i})">`;fn();this.b+='</g>';return this}
  // strokes following a flow. ang in degrees
  fur(sh,N,ang,len,col,sw,op=1,o={}){N=Math.round(N*(o.keep||1));const[x0,y0,x1,y1]=bbox(sh.poly);let L=[],t=0;while(L.length<N&&t++<N*60){const x=R(x0,x1),y=R(y0,y1);if(!inPoly(sh.poly,x,y)||(o.where&&!o.where(x,y)))continue;

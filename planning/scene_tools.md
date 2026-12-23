@@ -4,6 +4,7 @@ Read this, then `planning/scene_example_woods.js`, the complete script behind th
 | Your scene has | Read |
 |---|---|
 | still water, dusk, a fire | `art/lake-camp/scene.js` |
+| mountains, a house in the country, a stream, flowers up close | `art/alpine-meadow/scene.js` |
 | a street, building or railway running away from us | `art/station-platform/scene.js` |
 | stone walls, towers, a landmark on a hill | `art/storybook-castle/scene.js` |
 | forest, mist, many upright stems, a path | `art/bamboo-grove/scene.js` |
@@ -95,3 +96,5 @@ Shapes may be given as plain point lists anywhere. Everything the brushes do not
 16. Hard edges only where the thing is hard. Light beams, haze and water depth fade out; foam and leaves are uneven, never saw-toothed.
 17. The landmark shows at least two sides: a lit face and a shaded face, with a top or a base seen in perspective. A flat front view looks like cardboard.
 18. No white gaps. Look along all four edges and where two rolls of ground meet.
+19. Falling water is a lip, a white curtain of streaks and uneven froth at the foot, as wide as the stream (`FALL` in `art/alpine-meadow/scene.js`). Loose white puffs look like shells.
+20. Rows run down to the far end. Near trees and posts rise far above the horizon; tops all at one height look like a hedge.
