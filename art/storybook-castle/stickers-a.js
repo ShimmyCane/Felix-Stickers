@@ -8,11 +8,11 @@ const list=[];
 const a=A(164,280);
 const steel='#9aa3ad',steelD='#4b535d',steelL='#eef3f7',blue='#2a4f9a',blueD='#152c5c',gold='#d9a836',goldL='#fff0a8',red='#b3202a',redL='#e8524a';
 // plume, behind the helm
-const plume=S([[84,12],[92,4,1],[104,6],[112,14],[104,12],[96,18],[90,26],[84,24]]);
+const plume=S([[84,14],[92,9,1],[104,11],[112,18],[104,16],[96,21],[90,28],[84,26]]);
 a.p(plume,a.lg(84,4,112,26,[redL,0],[red,.5],['#6e0f16',1]));
 // far arm and far leg (darker, behind the surcoat)
 a.p(S([[104,114],[118,122],[126,150],[128,176],[124,190],[114,186],[108,160],[100,136]]),a.lg(100,114,128,190,['#6b7480',0],[steelD,1]));
-a.p(S([[92,206],[104,208],[110,248],[108,266],[124,274],[124,280],[100,282],[94,270],[92,246]]),a.lg(92,206,110,280,[steel,0],[steelD,1]));
+a.p(S([[92,206],[104,208],[110,248],[108,262],[120,268],[120,274],[100,275],[94,264],[92,246]]),a.lg(92,206,110,280,[steel,0],[steelD,1]));
 // skirt of the surcoat and the cloth
 const surcoat=S([[58,90],[82,84],[106,90],[112,104],[110,148],[118,196],[124,220],[98,226],[82,222],[64,228],[40,220],[46,196],[54,150],[54,104]]);
 a.p(surcoat,a.lg(44,90,120,228,[blueD,0],[blue,.4],['#3a68b8',.75],['#1c3a78',1]));
@@ -22,7 +22,7 @@ const hem=S([[40,220],[64,228],[82,222],[98,226],[124,220],[124,228],[108,226],[
 a.p(hem,gold);
 // plain gold star on the surcoat
 const star=[];for(let i=0;i<10;i++){const r=i%2?5:13,t=-Math.PI/2+i*Math.PI/5;star.push([82+r*Math.cos(t),146+r*Math.sin(t)])}
-a.p(S(star,false).p?S(star):S(star),gold);
+a.p(S(star),gold);
 a.line('M82 136L82 140','#fff0a8',1,.6);
 // belt with a steel buckle
 a.p(S([[54,178],[110,176],[112,190],[52,192]]),a.lg(54,176,54,192,[steelL,0],[steel,.5],[steelD,1]));
@@ -30,14 +30,14 @@ a.p(S([[78,174],[88,174],[90,194],[78,194]]),a.lg(78,174,90,194,[goldL,0],[gold,
 // far arm (the one holding the sword is near)
 // near arm, left side, hanging, gauntlet
 a.p(S([[48,96],[34,104],[26,130],[24,156],[26,172],[36,176],[44,170],[46,148],[52,126],[58,108]]),a.lg(24,96,48,176,[steelL,0],[steel,.35],[steelD,1]));
-a.p(S([[24,168],[34,166],[44,170],[42,186],[32,190],[22,184]]),a.lg(22,166,44,190,[steel,0],[steelD,1]));
+a.p(S([[24,168],[34,166],[44,170],[42,184],[32,187],[22,182]]),a.lg(22,166,44,190,[steel,0],[steelD,1]));
 // near leg with greave, sabaton
-const legL=S([[58,214],[78,216],[80,246],[78,268],[84,274],[84,280],[56,282],[52,270],[58,260],[60,236]]);
+const legL=S([[58,214],[78,216],[80,246],[78,262],[84,268],[84,272],[56,273],[52,264],[58,256],[60,236]]);
 a.p(legL,a.lg(52,214,84,282,[steelL,0],[steel,.3],[steelD,.8],['#2c333b',1]));
 a.clip(legL,()=>{a.soft(62,236,5,26,'#fff',.7,0)});
 a.line('M56 230L60 252M70 228L72 262','#2c333b',1.2,.6);
 // near leg right, behind sword
-const legR=S([[84,214],[100,216],[102,246],[100,266],[108,274],[106,280],[82,282],[80,270],[86,260],[86,236]]);
+const legR=S([[84,214],[100,216],[102,246],[100,262],[108,268],[106,273],[82,274],[80,264],[86,256],[86,236]]);
 a.p(legR,a.lg(84,214,104,282,[steelL,0],[steel,.35],[steelD,.85],['#2c333b',1]));
 a.line('M92 230L94 256','#2c333b',1.2,.55);
 // chest and helm
@@ -65,52 +65,45 @@ a.p(S([[122,162],[136,160],[138,172],[124,176]]),a.lg(122,160,138,176,[steelL,0]
 a.p(S([[116,150],[132,146],[138,156],[126,166],[114,162]]),a.lg(114,146,138,166,[steelL,0],[steel,.5],[steelD,1]));
 a.line('M120 152L130 150M118 158L128 156','#2c333b',1,.7);
 // steel sparkle
-a.line('M34 114L36 110M38 110L38 114M34 112L38 112','#ffffff',1.4,.95);
 a.line('M108 62L110 58M106 58L108 62M104 60L110 60','#ffffff',1.2,.9);
-a.line('M146 134L148 130M146 130L148 134','#ffffff',1.2,.9);
 list.push({id:'knight',label:'Knight in armour',finish:'vinyl',w:164,h:280,svg:a.out()});
 }
 { // ---- a war-horse, trotting left: dapple grey, red and gold caparison with a zigzag hem, saddle, plaited mane, no rider
 // Checked: neck about half the shoulder height and held high, hooves on the ground in a trot, dappling on the barrel and quarters.
 const a=A(290,240);
 const z=a.quad({x:112,base:222,h:112,len:1.15,depth:.46,leg:.08,rump:.98,neck:[50,.5],neckW:[.46,.27],head:[42,.42],type:'horse',foot:'hoof',walk:.7,
- col:['#ebeff2','#c9d0d7','#8a939e'],legCol:['#d9dee4','#b9c1ca','#6e7782'],headCol:['#e2e7ec','#c2cad3','#7b8590'],footCol:['#2b2521','#1f1a17','#15110f']});
-const bd=z.body;
+ col:['#ebeff2','#c9d0d7','#8a939e'],legCol:['#d9dee4','#b9c1ca','#6e7782'],headCol:['#e2e7ec','#c2cad3','#7b8590'],footCol:'#2b2521'});
+const bd=z.body.d;
 // caparison: red cloth with gold edge over the back and barrel, zigzag hem
-const cap=S([[118,86],[160,80],[212,84],[236,96],[250,128],[244,160],[226,176],[196,168],[170,180],[146,168],[120,172],[104,150],[104,112]]);
-a.p(cap,a.lg(104,80,250,180,['#e8534a',0],[red='#a81d26',.45],['#6e0f16',1]));
-a.clip(cap,()=>{a.soft(160,104,40,14,'#ffb0a0',.45,-4).soft(220,150,28,12,'#4a0a10',.5,0)});
-const zig=[];for(let i=0;i<=8;i++){zig.push([104+i*17.5,i%2?172:184])}
+const cap=S([[112,98],[124,90],[160,92],[196,96],[204,126],[198,160],[180,170],[160,160],[138,176],[118,166],[106,150],[104,118]]);
+a.p(cap,a.lg(104,90,204,176,['#e8534a',0],['#a81d26',.45],['#6e0f16',1]));
+a.clip(cap,()=>{a.soft(152,108,30,12,'#ffb0a0',.45,-4).soft(190,150,16,10,'#4a0a10',.5,0)});
+const zig=[];for(let i=0;i<=6;i++){zig.push([106+i*15.5,i%2?158:170])}
 a.line('M'+zig.map(p=>p.join(' ')).join('L'),'#e7b44a',4,.95);
-a.line('M104 116Q180 110 250 124','#e7b44a',3,.9);
+a.line('M108 110Q150 104 200 112','#e7b44a',2.4,.9);
 // the gold pattern on the cloth
-for(let i=0;i<6;i++)a.e(124+i*21,128+(i%2)*6,3,4,'#f2c95a',0,.9);
+for(let i=0;i<3;i++)a.e(124+i*22,126+(i%2)*6,2.6,3.4,'#f2c95a',0,.9);
 // saddle: seat and skirt, dark leather with a light edge
-const saddle=S([[134,86],[176,80],[196,94],[190,112],[168,114],[144,110],[130,98]]);
+const saddle=S([[124,88],[160,84],[176,96],[170,112],[148,114],[128,106]]);
 a.p(saddle,a.lg(130,80,198,116,['#7a4a26',0],['#4d2c15',1]));
-a.line('M136 94Q164 88 194 98','#b7834f',1.4,.8);
-a.p(S([[138,110],[172,114],[168,132],[142,128]]),'#3d2412');
+a.line('M130 96Q152 90 172 98','#b7834f',1.4,.8);
 // girth strap and stirrup
-a.line('M154 130Q156 148 160 160','#5a3418',2.2,.9);
-a.p(S([[168,130],[172,150],[178,170],[184,166],[180,146],[176,128]]),'#5a3418').line('M178 170Q176 178 186 180','#c7a24d',2,.9);
-// plaited mane along the crest of the neck
-const z0=z.neck||null;
-a.line('M92 76Q76 60 62 46','#3c3a3a',8,.85);
-for(let i=0;i<9;i++){const x=92-i*3.4,y=76-i*3.3;a.e(x,y,4.4,3,i%2?'#f7f1e6':'#c9c0b5',-40,.9)}
-a.line('M92 76Q76 60 62 46','#f0ebe2',1.3,.75);
+a.p(S([[150,114],[160,116],[166,140],[160,146],[152,132]]),'#5a3418');
+a.line('M166 140Q170 152 176 158','#c7a24d',2,.9);
+// plaited mane along the crest of the neck, from the withers (123,110) to the poll (69,73)
+a.line('M123 106Q96 84 69 70','#3c3a3a',7,.85);
+for(let i=0;i<8;i++){const t=i/7,x=121-t*50,y=104-t*32;a.e(x,y,3.8,3,i%2?'#f7f1e6':'#c9c0b5',-35,.9)}
 // hooves: dark, with a light sheen on the near legs
 a.line('M176 222L176 232','#2b2521',2,.9);
 // dapple spots over the barrel and quarters, clipped to the body
-a.clip(bd,()=>{for(const [x,y,r] of [[140,100,6],[162,116,8],[184,96,5],[196,130,7],[210,108,6],[228,140,5],[126,132,5],[152,146,7],[178,150,6],[204,160,6]]){a.e(x,y,r,r*.8,'#6f7985',0,.5)}});
+a.clip(bd,()=>{for(const [x,y,r] of [[168,130,6],[190,118,7],[214,134,5],[226,116,6],[196,150,6],[210,160,5],[232,150,5],[150,150,5]]){a.e(x,y,r,r*.8,'#6f7985',0,.5)}});
 // the far legs are darker, the near are grey: the frame draws them. Dapple lighter on the chest
-a.clip(bd,()=>{a.soft(118,150,26,22,'#ffffff',.55,0)});
-a.line('M106 214Q92 216 88 220','#5a6370',1,.5);
+a.clip(bd,()=>{a.soft(140,156,24,18,'#ffffff',.5,0)});
 // bridle and bit at the head: dark leather lines
-a.line('M50 110Q70 92 96 84','#3a2a1f',1.6,.9).line('M54 116Q66 100 92 92','#8a6240',1,.85);
-a.e(54,96,3,3,'#c7a24d',0,.9);
-// a rosette on the bridle, a plume between the ears
-a.e(78,100,4.5,4,'#d9a836',0,.95);
-a.line('M48 70Q56 60 70 62','#e8534a',3,.85);
+a.line('M44 104Q62 90 84 84','#3a2a1f',1.6,.9);
+a.e(76,86,3.5,3.2,'#d9a836',0,.95);
+// a red plume between the ears
+a.line('M70 66Q66 56 76 50','#e8534a',3,.85);
 list.push({id:'war-horse',label:"Knight's horse",finish:'vinyl',w:290,h:240,svg:a.out()});
 }
 { // ---- a green dragon asleep, curled like a cat: scales in rows, folded bat wings, small horns, tail round its nose, one curl of smoke (foil)
@@ -118,8 +111,7 @@ list.push({id:'war-horse',label:"Knight's horse",finish:'vinyl',w:290,h:240,svg:
 const a=A(298,174);
 const g1='#5fae55',g2='#2f7a3e',g3='#1b4a28',g4='#b9e27a',cr='#e9d88c';
 // smoke curl above the nose
-a.line('M64 30Q48 20 58 10Q74 2 66 -8','#d9d4c8',3,.6);
-a.line('M74 42Q60 34 66 22','#ece8dd',2,.5);
+a.line('M66 40Q48 32 56 22Q64 14 60 10','#d9d4c8',3,.6);
 // folded wing (behind the body)
 const wing=S([[120,52],[146,36],[160,42,1],[156,54],[172,50],[176,64],[168,70,1],[184,80],[170,92,1],[168,104],[150,110],[150,126],[128,124],[132,100]]);
 a.p(wing,a.lg(120,36,184,124,[g2,0],[g3,.6],['#0f2a18',1]));
@@ -129,7 +121,7 @@ const body=S([[60,96],[78,74],[106,62],[140,60],[176,66],[212,72],[240,86],[256,
 a.p(furry(body,4.5,(x,y)=>1.2,1),a.lg(60,60,256,156,[g4,0],[g1,.4],[g2,.8],[g3,1]));
 a.clip(body,()=>{a.soft(110,84,36,12,'#d8f2a0',.7,-6).soft(190,144,50,12,'#0f2a18',.7,0).soft(240,110,14,24,g3,.6,0)});
 // scales in rows along the back and flank
-for(let r=0;r<4;r++){for(let c=0;c<9;c++){const x=96+c*18+(r%2)*9,y=76+r*16+c%2*2;if(x>250||y>146)continue;a.line(`M${x-7} ${y}Q${x} ${y-8} ${x+7} ${y}`,'#143820',1.3,.55)}}
+for(let r=0;r<3;r++){for(let c=0;c<6;c++){const x=100+c*22+(r%2)*11,y=80+r*20;a.line(`M${x-7} ${y}Q${x} ${y-8} ${x+7} ${y}`,'#143820',1.3,.55)}}
 // the tail curls round in front of the nose
 const tail=S([[248,118],[258,134],[240,150],[214,158,1],[190,162],[172,164],[160,158],[168,150],[192,152],[214,146],[232,140],[240,130]]);
 a.p(tail,a.lg(160,120,258,166,[g1,0],[g2,.5],[g3,1]));
@@ -194,9 +186,9 @@ list.push({id:'crown',label:"King's crown",finish:'foil',w:182,h:144,svg:a.out()
 // Checked: the outline is a heater (flat top, straight sides, point at the bottom), rim even all round, studs spaced evenly.
 const a=A(144,174);
 const blue='#2a4f9a',blueD='#152c5c',gold='#dcaa3a',goldD='#8a6418',iron='#4b535d',ironL='#a9b2bb',stone='#c9bda9',stoneD='#8c7f6a';
-const outer=S([[10,10],[72,4],[134,10],[136,92],[124,124],[98,152],[72,168],[46,152],[20,124],[8,92]]);
+const outer=S([[10,14],[72,8],[134,14],[136,92],[124,122],[98,148],[72,162],[46,148],[20,122],[8,92]]);
 a.p(outer,a.lg(8,4,136,168,[ironL,0],[iron,.6],['#2b313a',1]));
-const face=S([[16,16],[72,11],[128,16],[129,90],[118,118],[96,144],[72,158],[48,144],[26,118],[15,90]]);
+const face=S([[16,20],[72,15],[128,20],[129,90],[118,116],[96,140],[72,154],[48,140],[26,116],[15,90]]);
 const q=(x,y,w,h,c)=>a.p(S([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]),c);
 a.p(face,blue);
 a.clip(face,()=>{
@@ -205,16 +197,14 @@ a.clip(face,()=>{
   a.p(S([[15,90],[72,90],[72,158],[48,144],[26,118]]),a.lg(15,90,72,158,[gold,0],[goldD,1]));
   a.soft(44,40,30,20,'#7aa2e8',.45,0).soft(104,68,22,30,'#fff2b8',.45,0);
 });
-// the plain tower in the centre: a grey stone keep with a dark door and merlons
-const tower=S([[56,44],[88,44],[88,50],[92,50],[92,94],[82,108],[62,108],[52,94],[52,50],[56,50]]);
-a.p(tower,a.lg(52,44,92,108,['#e8dfcb',0],[stone,.5],[stoneD,1]));
-for(let i=0;i<3;i++){a.p(S([[54+i*13,34],[64+i*13,34],[64+i*13,44],[54+i*13,44]]),stone)}
-a.p(S([[66,88],[78,88],[78,108],[66,108]].map(p=>p)),'#2a1d14');
-a.p(S([[66,88],[72,80,1],[78,88]]),'#2a1d14');
-a.line('M58 60L58 92M86 60L86 92','#5b5244',1,.6);
+// the plain tower in the centre: a grey keep with three merlons, a dark arched door and two slit windows
+a.p(S([[58,62],[86,62],[86,112],[58,112]]),a.lg(58,62,86,112,['#e8dfcb',0],[stone,.5],[stoneD,1]));
+for(const x of [58,68,78]) a.p(S([[x,50],[x+8,50],[x+8,62],[x,62]]),stone);
+a.p(S([[66,112],[66,98,1],[72,90],[78,98],[78,112]]),'#2a1d14');
+a.p(S([[68,72],[70,72],[70,80],[68,80]]),'#2a1d14').p(S([[76,72],[78,72],[78,80],[76,80]]),'#2a1d14');
 // the rim: a band of iron round the edge with studs
 a.line('M14 16Q72 10 130 16','#2b313a',1,.5);
-for(const [x,y] of [[24,30],[44,22],[72,18],[100,22],[120,30],[26,62],[120,62],[22,96],[124,96],[32,122],[112,122],[48,146],[96,146],[72,158]]){a.e(x,y,3,3,a.rg(x-1,y-1,2,ironL,iron))}
+for(const [x,y] of [[24,34],[44,26],[72,22],[100,26],[120,34],[26,62],[120,62],[22,96],[124,96],[34,122],[110,122],[50,142],[94,142],[72,152]]){a.e(x,y,3,3,a.rg(x-1,y-1,2,ironL,iron))}
 // dents, a scrape of light on the rim
 a.line('M96 26Q104 34 102 44','#2b313a',2,.6).line('M30 84Q36 92 34 102','#2b313a',1.8,.55);
 a.line('M18 40Q22 28 36 20','#ffffff',1.6,.7);
@@ -237,15 +227,15 @@ a.p(wingR,a.lg(94,70,130,176,[gold,0],[goldD,.7],['#5e4824',1]));
 a.clip(wingL,()=>{a.soft(36,116,12,40,'#f2d89a',.5,0)});
 a.clip(wingR,()=>{a.soft(118,116,12,40,'#7a5a2a',.5,0)});
 // speckles on the wings: grey and dark dots
-for(let i=0;i<26;i++){const x=34+(i*7)%22,y=100+(i*13)%70;a.e(x,y,1.3,1.8,i%3?'#5e4824':'#e9dfc9',0,.85)}
-for(let i=0;i<26;i++){const x=104+(i*5)%22,y=100+(i*11)%70;a.e(x,y,1.3,1.8,i%3?'#4b3a1c':'#e9dfc9',0,.85)}
+for(let i=0;i<12;i++){const x=34+(i*7)%22,y=100+(i*13)%70;a.e(x,y,1.3,1.8,i%3?'#5e4824':'#e9dfc9',0,.85)}
+for(let i=0;i<12;i++){const x=104+(i*5)%22,y=100+(i*11)%70;a.e(x,y,1.3,1.8,i%3?'#4b3a1c':'#e9dfc9',0,.85)}
 // the body: a pear shape, gold above, cream breast below
 const body=S([[62,74],[92,74],[110,96],[118,126],[116,160],[104,180],[80,186],[52,178],[40,158],[38,126],[46,98]]);
 a.p(body,a.lg(38,74,118,186,[cream,0],[creamD,.45],[gold,.7],[goldD,1]));
 a.clip(body,()=>{
   a.p(S([[44,112],[62,128],[80,132],[98,126],[114,134],[116,160],[104,180],[80,186],[52,178],[40,158]]),a.lg(40,112,116,186,['#fffdf6',0],[cream,.6],[creamD,1]));
   a.soft(78,140,20,12,'#ffffff',.55,0).soft(60,96,12,20,gold,.4,0);
-  for(let i=0;i<22;i++){const x=48+(i*7)%56,y=120+(i*11)%56;a.e(x,y,1.2,1.7,goldD,0,.55)}
+  for(let i=0;i<10;i++){const x=48+(i*7)%56,y=120+(i*11)%56;a.e(x,y,1.2,1.7,goldD,0,.55)}
 });
 // the heart-shaped face: two lobes at the top, a point at the bottom
 const face=S([[77,38],[96,30],[114,36],[120,56],[114,76],[96,94,1],[77,102,1],[58,94,1],[40,76],[34,56],[40,36],[58,30]]);
@@ -260,7 +250,7 @@ a.p(S([[72,70],[82,68],[88,74],[80,86,1],[76,80]]),a.lg(72,68,88,86,[beak,0],[go
 // feather flecks round the face
 a.line('M52 88Q60 92 68 88M90 88Q98 92 106 88','#c8a36a',1.2,.7);
 // the chest: a dark speckle line
-for(let i=0;i<12;i++){a.e(64+i*3,160+(i%3)*4,1.1,1.5,goldD,0,.6)}
+for(let i=0;i<6;i++){a.e(64+i*6,160+(i%3)*4,1.1,1.5,goldD,0,.6)}
 // feet: feathered legs and talons gripping the ledge
 a.p(S([[62,176],[72,176],[74,188],[68,192],[58,190]]),a.lg(60,176,74,192,[cream,0],[creamD,1]));
 a.p(S([[84,176],[94,176],[96,188],[90,192],[80,190]]),a.lg(80,176,96,192,[cream,0],[creamD,1]));

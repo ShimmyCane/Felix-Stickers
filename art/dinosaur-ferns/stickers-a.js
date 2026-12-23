@@ -3,7 +3,7 @@
 const {S,A,R,furry,flow,mix,n}=require('../../tools/draw.js');
 const list=[];
 // scale or plate texture: small arcs on a staggered grid, clipped to a shape
-const scl=(a,shape,x0,y0,x1,y1,st,col,op)=>{let d='';for(let y=y0,r=0;y<y1;y+=st,r++)for(let x=x0+(r%2)*st/2;x<x1;x+=st)d+=`M${n(x-st*.4)} ${n(y)}q${n(st*.4)} ${n(st*.55)} ${n(st*.8)} 0`;a.clip(shape,()=>a.line(d,col,1,op));};
+const scl=(a,shape,x0,y0,x1,y1,st0,col,op)=>{const st=st0*1.7;let d='';for(let y=y0,r=0;y<y1;y+=st,r++)for(let x=x0+(r%2)*st/2;x<x1;x+=st)d+=`M${n(x-st*.4)} ${n(y)}q${n(st*.4)} ${n(st*.55)} ${n(st*.8)} 0`;a.clip(shape,()=>a.line(d,col,1,op));};
 { // ---- Tyrannosaurus rex, side view facing left. Two big hind legs, head about a third of the body length, tiny two-fingered arms held at the chest, closed mouth with teeth tips showing, tail straight out as a balance.
 const a=A(290,202),O='#6b5a33',L='#a8905a',K='#2e2619',K2='#4b4128',Bel='#cfbf93';
 const tail=a.limb([[186,104,46],[220,114,34],[252,126,22],[276,138,12],[290,146,4]]);
@@ -11,7 +11,7 @@ a.p(tail,a.lg(180,96,290,150,[L,0],[O,.5],[K2,1]));
 a.clip(tail,()=>{for(const x of[206,230,254,276])a.line(`M${x} 88Q${x+7} 118 ${x+3} 160`,K,6,.45)});
 const farLeg=a.limb([[178,112,40],[160,146,26],[164,170,20],[176,186,14],[170,194,12]]);
 a.p(farLeg,a.lg(150,110,190,196,[O,0],[K2,.7],[K,1]));
-a.p(S([[186,184,1],[196,192],[190,199],[152,199],[146,194,1],[160,192],[172,190]]),K);
+a.p(S([[186,182,1],[196,190],[190,196],[152,196],[146,192,1],[160,190],[172,188]]),K);
 const body=S([[6,74,1],[14,58],[34,42],[60,30],[84,22],[104,24],[118,38],[126,56],[146,66],[176,68],[200,78],[212,98],[210,124],[196,144],[170,154],[140,156],[118,150],[106,136],[102,118],[94,104],[70,92],[44,89],[22,86],[10,82]]);
 a.p(body,a.lg(40,20,170,156,[L,0],[O,.45],[K2,1]));
 a.clip(body,()=>{
@@ -23,8 +23,8 @@ a.clip(body,()=>{
 const nearLeg=a.limb([[196,104,40],[178,140,28],[172,164,18],[186,182,14],[180,192,12]]);
 a.p(nearLeg,a.lg(160,100,200,196,[L,0],[O,.45],[K2,1]));
 a.clip(nearLeg,()=>{a.soft(186,116,14,22,'#d8c48c',.5,8);scl(a,nearLeg,150,100,210,196,8,K,.3)});
-a.p(S([[190,186,1],[200,190],[198,199],[154,200,1],[148,195,1],[162,192],[178,190]]),K);
-for(const x of[150,158,166])a.line(`M${x} 200l-3 4`,'#e9e0c8',1.4,.9);
+a.p(S([[190,184,1],[200,188],[198,196],[154,197,1],[148,192,1],[162,190],[178,188]]),K);
+for(const x of[150,158,166])a.line(`M${x} 197l-3 3`,'#e9e0c8',1.4,.9);
 const arm=a.limb([[104,124,7],[96,130,6],[90,134,4]]);a.p(arm,a.lg(88,120,108,136,[L,0],[K2,1]));
 a.line('M90 134l-5 4M90 134l-2 5',K,2,.9);
 const jaw=S([[12,84],[40,90],[70,98],[96,108],[102,118],[92,118],[68,106],[40,100],[18,94]]);
@@ -100,8 +100,8 @@ const a=A(270,174),O='#6f8a6a',L='#a9bf9c',K='#2d3a2c',P='#c0703a',PL='#e6a466',
 // backline height at x, by interpolation over the top of the back
 const bx=[[66,84],[90,70],[120,52],[156,48],[186,56],[212,78]];
 const yb=x=>{for(let i=0;i<bx.length-1;i++){const[x0,y0]=bx[i],[x1,y1]=bx[i+1];if(x>=x0&&x<=x1)return y0+(y1-y0)*(x-x0)/(x1-x0)}return x<bx[0][0]?bx[0][1]:bx[5][1]};
-const tail=a.limb([[210,112,30],[240,122,18],[262,128,8]]);a.p(tail,a.lg(206,108,264,130,[L,0],[O,.6],[K,1]));
-for(const x of[226,238,250,260]){const y=122+(x-226)*.12;a.p(S([[x,y-12,1],[x+12,y-6,1],[x+2,y+4]]),SP).line(`M${x+1} ${y-8}L${x+8} ${y-5}`,PD,.8,.6)}
+const tail=a.limb([[210,112,30],[236,122,18],[256,128,8]]);a.p(tail,a.lg(206,108,260,130,[L,0],[O,.6],[K,1]));
+for(const x of[222,232,242,250]){const y=122+(x-226)*.12;a.p(S([[x,y-12,1],[x+12,y-6,1],[x+2,y+4]]),SP).line(`M${x+1} ${y-8}L${x+8} ${y-5}`,PD,.8,.6)}
 const fFore=a.limb([[92,124,22],[90,146,16],[88,162,14]]);a.p(fFore,a.lg(84,122,100,164,[O,0],[K,1]));
 const fHind=a.limb([[186,120,28],[184,144,18],[188,162,14]]);a.p(fHind,a.lg(180,118,194,164,[O,0],[K,1]));
 a.e(90,166,10,5,K).e(188,164,10,5,K);

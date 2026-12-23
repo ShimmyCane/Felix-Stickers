@@ -35,7 +35,7 @@ list.push({id:'ankylosaurus',label:'Ankylosaurus',finish:'vinyl',w:260,h:124,svg
 { // ---- parasaurolophus: walking on all four, sandy with rust stripes, long tube crest swept back from the skull, broad duck-like beak. Checked: head held above the shoulders, crest a hollow tube, tail as long as the body
 const a=A(260,192),Sd='#e7c893',Sm='#d1a96a',Sh='#9c7444',Rs='#a4502a';
 const z=a.quad({x:100,base:182,h:84,len:1.2,depth:.5,leg:.08,rump:.95,neck:[50,.7],neckW:[.45,.26],head:[30,.44],type:'horse',foot:'pad',col:[Sd,Sm,Sh],legCol:[Sm,Sh,'#6f5030'],headCol:[Sd,Sm,Sh],
- marks(part,s,at,pts){ if(part==='body'){for(let i=0;i<7;i++){const x=112+i*14;a.limb([[x+4,60,1],[x,96,4],[x-4,130,4],[x-6,150,1]],Rs)}}
+ marks(part,s,at,pts){ if(part==='body'){for(let i=0;i<5;i++){const x=116+i*18;a.limb([[x+4,60,1],[x,96,4],[x-4,130,4],[x-6,150,1]],Rs)}}
   if(part==='head'){const p1=at(.1,.1),p2=at(.7,.1);a.limb([[...p1,3],[...p2,2]],Rs)} }});
 const[px,py]=z.poll;
 // tube crest, swept back and up
@@ -51,16 +51,16 @@ list.push({id:'parasaurolophus',label:'Parasaurolophus',finish:'vinyl',w:260,h:1
 }
 { // ---- velociraptor: turkey-sized, feathered, bird-like hips, a long stiff tail with a fan, one foot lifted with its sickle claw held up. Checked: head a fifth of the body length, arms short with quill feathers, tail straight out behind
 const a=A(212,134),tan='#b98a4e',dk='#5b3a22',cr='#efe2c4',sp='#7a4a24';
-const tail=S([[136,78],[160,84],[184,92],[200,100,1],[196,106],[182,104],[160,96],[138,90]]);
-a.p(tail,a.lg(136,78,204,100,[tan,0],[sp,.6],[dk,1]));
-a.fur(tail,10,(x,y)=>-6,6,dk,.9,.6,{where:(x,y)=>x>150});
-const fan=S([[186,92],[200,78],[210,86],[212,104],[204,118],[190,108]]);
-a.p(fan,a.lg(186,78,212,118,[tan,0],[sp,.7],[dk,1]));
-a.line(S([[190,100],[200,86]],false),cr,1,.6);
+const tail=S([[134,76],[160,82],[180,90],[192,98,1],[188,104],[176,102],[158,96],[136,92]]);
+a.p(tail,a.lg(134,76,192,98,[tan,0],[sp,.6],[dk,1]));
+a.fur(tail,8,(x,y)=>-6,6,dk,.9,.6,{where:(x,y)=>x>150});
+const fan=S([[178,90],[190,76],[200,80],[204,96],[198,112],[184,106]]);
+a.p(fan,a.lg(178,76,204,112,[tan,0],[sp,.7],[dk,1]));
+a.line(S([[182,98],[196,84]],false),cr,1,.7).line(S([[182,102],[196,98]],false),cr,1,.6);
 const far=S([[98,86],[114,84],[110,98],[104,114],[96,120],[84,122],[88,116],[96,108]]);
 a.p(far,a.lg(84,84,114,122,[sp,0],[dk,1]));
 a.limb([[108,88,6],[104,104,4],[98,112,3],[92,104,2]],sp);
-a.p(S([[92,104],[90,94,1],[93,93],[97,104]]),'#e8e0cc');
+a.p(S([[92,104],[88,96],[90,88,1],[96,92],[96,100]]),'#e8e0cc').line(S([[90,96],[90,90]],false),dk,1,.8);
 a.limb([[124,88,7],[134,106,4.5],[120,120,3],[118,124,2.5]],tan);
 a.p(S([[114,124],[126,122],[138,128],[136,132],[116,131]]),dk);
 const body=S([[70,52],[84,46],[104,50],[120,62],[136,74],[146,82],[142,94],[126,96],[110,90],[94,84],[80,80],[68,70]]);
@@ -104,7 +104,7 @@ const trunk=S([[48,172],[52,134],[58,106],[72,100],[92,100],[106,106],[112,134],
 a.p(trunk,a.lg(48,0,116,0,[Tr,0],['#a8987a',.35],[Tr,.7],[Td,1]));
 a.clip(trunk,()=>{for(let r=0;r<4;r++)for(let i=0;i<3;i++){const x=60+i*16+(r%2)*8,y=118+r*14;a.p(S([[x,y-5],[x+5,y],[x,y+5],[x-5,y]]),'#6a5a40',"opacity='.55'").line(S([[x-2,y-2],[x+1,y-3]],false),'#f2e6c8',.8,.6)}
   a.soft(56,140,8,40,'#f0e4c8',.5,0).soft(104,150,10,40,Td,.6,0)});
-for(const ang of [-170,-100,-70,-20]){a.frond(82,98,ang===-100||ang===-70?92:76,ang,Fr,{bend:26})}
+for(const ang of [-165,-100,-70,-15]){a.frond(82,98,ang===-100||ang===-70?86:70,ang,Fr,{bend:26})}
 const cone=S([[66,104],[68,84],[74,64],[82,50,1],[90,64],[96,84],[98,104]]);
 a.p(cone,a.lg(66,50,98,104,[Cn,0],['#9a4418',.6],[Cd,1]));
 a.clip(cone,()=>{for(let r=0;r<6;r++)for(let i=0;i<4;i++){const x=70+i*7+(r%2)*3.5,y=60+r*8;a.p(S([[x,y-3],[x+3.5,y],[x,y+3],[x-3.5,y]]),'#e0873a',"opacity='.8'")}
@@ -122,26 +122,22 @@ function wing(lead0,lead1,trail0,trail1,tip){
   a.clip(s,()=>{for(let k=1;k<6;k++){const L=lerp(lead0,lead1,k/6),T=lerp(trail0,trail1,k/6);a.line(S([L,lerp(L,T,.5),T],false),Vn,.7,.75)}});
   a.line(S([lead0,lead1],false),'#5a4a2a',2.2,.85);
 }
-const wFront=[[84,64],[100,34],[112,14],[124,8]], wFrontT=[[94,68],[108,40],[122,18],[130,14]];
-const wHind=[[78,70],[86,40],[94,16],[100,8]], wHindT=[[88,74],[98,44],[106,22],[108,14]];
 for(const s of [false,true]){
   const f=s?M:(p=>p);
-  const L0=f([[84,64]])[0],L1=f([[112,14]])[0],T0=f([[94,68]])[0],T1=f([[122,18]])[0];
-  wing(L0,L1,T0,T1,f([[124,8]])[0]);
+  wing(f([[84,64]])[0],f([[112,14]])[0],f([[94,68]])[0],f([[122,18]])[0],f([[124,8]])[0]);
   wing(f([[78,70]])[0],f([[100,8]])[0],f([[88,74]])[0],f([[108,14]])[0],null);
 }
 const abd=S([[92,66],[120,64],[150,66],[176,70],[190,72,1],[176,76],[150,78],[120,80],[92,78]]);
 a.p(abd,a.lg(92,66,190,72,[Gr,0],[Gd,1]));
-a.clip(abd,()=>{for(let i=0;i<8;i++){const x0=94+i*12;a.p(S([[x0,60],[x0+12,60],[x0+12,86],[x0,86]]),i%2?Gr:Rs,'opacity=".9"')}
+a.clip(abd,()=>{for(let i=0;i<6;i++){const x0=94+i*16;a.p(S([[x0,60],[x0+12,60],[x0+12,86],[x0,86]]),i%2?Gr:Rs,'opacity=".9"')}
   a.soft(120,68,20,4,'#f0d8a8',.5,0)});
 const thx=S([[60,62],[76,58],[94,62],[98,72],[94,82],[76,86],[60,82],[54,72]]);
 a.p(thx,a.lg(54,58,98,86,[Gr,0],[Gd,1]));
 a.clip(thx,()=>{a.line('M66 60L70 84M78 60L82 84',Rs,3,.7).soft(76,66,10,6,'#c8e8a0',.6,0)});
-const eyeF=S([[40,44],[50,40],[56,52],[52,66],[42,70],[34,60]]);
 for(const cy of [54,90]){
   const e=S([[24,cy-14],[38,cy-16],[46,cy-4],[46,cy+6],[38,cy+14],[24,cy+14],[16,cy]]);
   a.p(e,a.rg(30,cy-4,16,['#9fdcaa',0],[Gr,.6],[Gd,1]));
-  a.clip(e,()=>{for(let i=0;i<7;i++)for(let j=0;j<5;j++){const x=18+i*5+(j%2)*2.5,y=cy-12+j*6;a.e(x,y,1.5,1.5,'#d8f5d8',0,.55)}});
+  a.clip(e,()=>{for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x=22+i*7+(j%2)*3.5,y=cy-8+j*8;a.e(x,y,1.8,1.8,'#d8f5d8',0,.55)}});
   a.line(S([[24,cy-14],[38,cy-16],[46,cy-4],[46,cy+6],[38,cy+14],[24,cy+14],[16,cy]]),Gd,1.2,.8);
 }
 a.line('M24 46Q40 42 46 52M38 64Q48 66 52 74',Gd,1,.6);
