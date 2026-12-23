@@ -3,7 +3,7 @@
 const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
 // Fits each drawing inside its box with a 12 px margin. The boxes are the measured extents of the drawing (getBBox).
-const FIT={"giant-panda":[12.5,57.4,222.7,158.9],"red-panda":[3.3,28,252.8,139],"red-crowned-crane":[-8.5,25.2,201.3,233.5],"golden-pheasant":[1.3,6.3,292.7,163.1],"snow-monkey":[50.6,50,132.7,151.8],"sika-deer":[-10.8,22.8,220,227.2]};
+const FIT={"giant-panda":[12.5,57.4,222.7,158.9],"red-panda":[3.3,28,252.8,139],"red-crowned-crane":[-8.5,25.2,201.3,233.5],"golden-pheasant":[1.3,6.3,292.7,162.4],"snow-monkey":[50.6,32.6,132.7,169.2],"sika-deer":[-10.8,22.8,220,227.2]};
 const place=(svg,id,w,h,m=12)=>{const [x,y,bw,bh]=FIT[id],s=Math.min((w-2*m)/bw,(h-2*m)/bh),tx=(w-bw*s)/2-x*s,ty=(h-bh*s)/2-y*s;return `<g transform="translate(${n(tx)} ${n(ty)}) scale(${n(s)})">${svg}</g>`};
 { // ---- giant panda, sitting, eating bamboo. Checked: black ears, eye patches, arms, shoulder band and legs on cream-white fur; the stalk held in one paw.
 const a=A(230,222),K='#1c1917',W='#f6f1e4',G='#d9d3c3';
@@ -90,17 +90,19 @@ a.eye(ar[0],ar[1],hd[2]*.28,'#1c1412');
 a.p(S([[hd[0]-hd[2]*.2,hd[1]+hd[2]*.4],[hd[0]+hd[2]*.5,hd[1]+hd[2]*.3],[hd[0]+hd[2]*.6,hd[1]+hd[2]*.7],[hd[0]+hd[2]*.2,hd[1]+hd[2]*.9]]),'#2b2623');
 a.line('M'+n(hd[0]-hd[2]*.4)+' '+n(hd[1]+hd[2]*.2)+'Q'+n(hd[0]+hd[2]*.1)+' '+n(hd[1]+hd[2]*.1),'#f8f0d8',1.2,.85);
 // the long tail: mottled bars of buff and black, with a dark tip
-const tl=b.tailTip;
-const tailPts=[[tl[0]-70,tl[1]+4],[tl[0]-30,tl[1]-2],[tl[0],tl[1]],[tl[0]+6,tl[1]+3]];
-a.line(S(tailPts,false),'#4a3a28',3.2,.5);
-for(let i=0;i<9;i++){const x=tl[0]-62+i*8;a.line(`M${n(x)} ${n(tl[1]-4+i*.4)}L${n(x+3)} ${n(tl[1]+7)}`,i%2?'#1b1614':'#d7b77c',2.2,.75)}
+// a long feathered tail from the rump to the tip: a tapering blade, then the mottled bars across it
+const t0=b.T(.5,.09),tp=b.tailTip,dx=tp[0]-t0[0],dy=tp[1]-t0[1],ln=Math.hypot(dx,dy),px=-dy/ln,py=dx/ln,mid=[(t0[0]+tp[0])/2,(t0[1]+tp[1])/2];
+const tailS=S([[t0[0]+px*7,t0[1]+py*7],[mid[0]+px*8,mid[1]+py*8],[tp[0]+px*2.5,tp[1]+py*2.5],[tp[0],tp[1],1],[tp[0]-px*2.5,tp[1]-py*2.5],[mid[0]-px*8,mid[1]-py*8],[t0[0]-px*7,t0[1]-py*7]]);
+a.p(tailS,a.lg(t0[0],t0[1],tp[0],tp[1],['#c9a979',0],['#8c6f4e',.5],['#4a3a28',1]));
+a.clip(tailS,()=>{for(let k=1;k<10;k++){const f=k/10,c=[t0[0]+dx*f,t0[1]+dy*f];a.line(`M${n(c[0]+px*-9)} ${n(c[1]+py*-9)}L${n(c[0]+px*9)} ${n(c[1]+py*9)}`,k%2?'#1b1614':'#e4c895',2.4,.8)}});
+a.line(`M${n(mid[0]+px*-8)} ${n(mid[1]+py*-8)}L${n(mid[0]+px*8)} ${n(mid[1]+py*8)}`,'#f2b050',.8,.5);
 list.push({id:'golden-pheasant',label:'Golden pheasant',finish:'foil',w:298,h:144,svg:place(a.out(),'golden-pheasant',298,144)});
 }
 { // ---- snow monkey, sitting. Checked: thick grey-buff fur, bare pink-red face, hands resting on knees, short tail.
 const a=A(182,202),Fg='#a79b8a',Fl='#d9cfbe',Fd='#5f554b',Pk='#d8586a';
 const z=a.sit({x:86,base:194,h:112,wide:1,leg:.13,shag:1,type:'dog',head:[10,.5],muzzle:.55,arms:'down',col:['#b9ad99','#a79b8a','#6e6357'],legCol:['#a79b8a','#8a7e6e','#5a5045'],headCol:['#b9ad99','#a79b8a','#6e6357'],chest:'#d6cbb8',
  marks(part,s,at){
-  if(part==='head'){const p=[at(.9,-.02),at(.62,.5),at(.4,.2),at(.42,-.4),at(.74,-.52)];a.p(S(p),Pk);a.soft(...at(.6,.1),10,8,'#ffb0b8',.6);}
+  if(part==='head'){const p=[at(.5,.8),at(.85,.45),at(1,.05),at(.9,-.35),at(.6,-.5),at(.35,-.2),at(.3,.4)];a.p(S(p),a.rg(...at(.6,.2),18,Pk,'#b8364c'));a.soft(...at(.6,.25),10,8,'#ffb0b8',.6);}
  }});
 const eo=z.ear;a.e(eo[0],eo[1],9,10,'#8d8170').e(eo[0]+1,eo[1]+1,5,6,Pk,0,.85);
 const hd=z.head;
