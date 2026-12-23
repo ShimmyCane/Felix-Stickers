@@ -52,6 +52,20 @@ Heads: a short-faced animal (cat, seal, monkey, panda, owl) needs a small `muzzl
 **`a.mirror(axisX,()=>{ left half })`** exact symmetry: butterflies, beetles, helmets, faces from the front.
 `a.boards`, `a.courses`, `a.rock`, `a.frond` from the scene tools work here too.
 
+## Study a finished one first
+Before you draw, open the finished sticker nearest to yours, read its code, and copy how it is built (not its subject).
+| Yours is | Read |
+|---|---|
+| a person or suit, padded limbs | `art/moon-walk/stickers-a.js`: astronaut (its `tube` helper) |
+| a round tower, tin or rocket with bands | `art/moon-walk/stickers-a.js`: rocket (`cyl`, `band`) |
+| a vehicle or machine with wheels and arms | `art/moon-walk/stickers-b.js`: Mars rover; `stickers-a.js`: moon buggy |
+| a rod, tube or tool lying at a slant | `art/moon-walk/stickers-b.js`: telescope; `art/baking-kitchen/stickers-a.js`: rolling pin (draw it level, then turn it) |
+| a kitchen machine, shiny metal, enamel | `art/baking-kitchen/stickers-a.js`: stand mixer |
+| a bowl, jug or cup | `art/baking-kitchen/stickers-a.js`: mixing bowl; `stickers-b.js`: measuring jug |
+| cake, bread, food cut open | `art/baking-kitchen/stickers-a.js`: layer cake, crusty loaf |
+| a building or box seen from a corner | `art/baking-kitchen/stickers-a.js`: gingerbread house |
+| an animal, bird or plant | `art/_example/`; `art/lake-camp/stickers-a.js` and `-b.js` |
+
 ## How each one is made
 1. **Know it.** Write one comment line with what a naturalist or engineer would check: proportions in head-lengths or wheel-sizes, number of legs, how the joints bend, the marks that name the species or type.
 2. **Silhouette first.** Big parts as traced outlines, `S([...])` with 12 to 30 points each: every bump, joint and hollow gets a point. An animal is never an oval with parts stuck on: neck, shoulder, belly and rump are one flowing outline. Parts overlap generously so nothing floats.
@@ -79,6 +93,9 @@ Made things: straight and true. Wheels are circles with tyre, rim, hub and spoke
 14. **Fans.** Several of a thing spread out evenly from one point (radishes, brushes, flowers) look like a badge. Let them overlap, at three sizes and different angles, with one clearly in front.
 15. **Round tops with no opening.** A bowl, jug, pot or cup shows its rim as an ellipse: far edge, inside wall, contents, near edge, in that order.
 16. **Folding and jointed things.** Legs, seat and back meet at real joints, and the weight rests on the ground. Trace one side frame, then the far one shifted and darker, then what lies between.
+
+17. **The wrong mass.** A mixer became a bottle because its head did not reach out over the bowl. First place the two or three biggest masses and the gap between them; look at the black shape; only then draw detail.
+18. **Straight things drawn wavy.** A pin, tube, tower or wall made with bare `S` points bulges. Give corners the third value 1, or write a plain `M L Z` path.
 
 ## Rules
 - True to life, gentle, no smiles, no human faces on animals, no clothes on them, no letters, numbers or logos.

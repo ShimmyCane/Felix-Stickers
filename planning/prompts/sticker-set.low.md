@@ -8,6 +8,9 @@ STEP 2. Read these files, in this order:
   c. art/_example/stickers-b.js (the zebra, mallard, van)
   d. art/KEY/plan.md. In the table titled "Stickers, part PART", copy the ids, labels, finishes, w and h exactly.
 
+  e. The table "Study a finished one first" in planning/sticker_tools.md. For each of your six, open the finished sticker it names and read its code.
+  f. The first two tables in planning/scene_tools.md (the brushes).
+
 STEP 3. Rules you must keep:
   - Real things only: real proportions, real markings, real colours.
   - No smiles: a mouth is a short level line under the nose, never a curve up the cheek. No human faces. No clothes on animals.
@@ -29,7 +32,7 @@ STEP 4. Draw ONE sticker at a time. For each sticker:
      - fruit, bread, stone, helmet: your outline with a.form
      - other symmetric thing: a.mirror
      - everything else: S([...]) with 20 to 30 points round the real outline
-  c. Draw the big shapes first. Every big shape gets a gradient from light (upper left) to dark (lower right).
+  c. Draw only the two or three biggest shapes, then build and look at the black shape. If you cannot name the thing from it, change the shapes now, before any detail. Then go on: every big shape gets a gradient from light (upper left) to dark (lower right).
   d. Inside each big shape use a.clip to add: one soft light (a.soft), one soft shade (a.soft), and one surface texture (fur, grain, panel lines, ribs, seeds).
   e. Draw the five things from your comment. Each must be visible.
   f. Build and look at this one sticker large:
@@ -49,7 +52,7 @@ STEP 5. When all six exist, look at them together:
   node tools/build_set.js KEY look PART /tmp/fs-scratch/KEY-PART
   Copy the file to /tmp/fs-scratch/KEY-PART/v1.js.
 
-STEP 6. Name the two weakest. Delete their drawing code and write it again with a better outline (more points, a different angle if that shows it better). Look at them large. If the new one is worse, put the old one back. Copy to v2.js.
+STEP 6. Name the two weakest. Delete their drawing code and write it again with a better outline (more points, a different angle if that shows it better). Look at them large. If the new one is worse, do not just put the old one back: say why it is worse, change that, and look again. Put the old one back only after two tries. Copy to v2.js.
 
 STEP 7. Do STEP 6 once more, with the two that are weakest now. Copy to v3.js. You must do this step even if you are happy with all six.
 

@@ -5,7 +5,7 @@ What the batch of 20 new sets (December 23) taught us. Written for the next pers
 ## Where things stand
 - **Backgrounds come first.** The scene is what makes a set; stickers follow it.
 - **Scenes:** all 20 drawn. Plainest now: grass-airfield, fire-station and baking-kitchen.
-- **Stickers:** 12 sets have both halves. The rest have none: baking-kitchen, cactus-desert, kelp-forest, rockpool-shore, moon-walk, rainforest-canopy, alpine-meadow, blossom-orchard.
+- **Stickers:** 14 sets have both halves. Six have none: cactus-desert, kelp-forest, rockpool-shore, rainforest-canopy, alpine-meadow, blossom-orchard.
 - **Before these can go in the book:** four halves are over the size limit (bamboo-grove a 95 KB, dinosaur-ferns a 88, savanna-sunset a 111, storybook-castle a 87). Three stickers touch the edge of their box (arctic fox, lion, meerkat).
 - **Weak stickers to redraw:** market stall (peppers look like teeth, radishes, cauliflower), sandy beach (beach ball, deckchair).
 - **Not in the book.** None of the 20 sets is in `index.html` yet, so the book plays as it did before.
@@ -21,6 +21,12 @@ What the batch of 20 new sets (December 23) taught us. Written for the next pers
    - Medium tier, alpine-meadow: the best first result of any run. Fixed afterwards: foam that looked like shells, the edge of the sun's glow, size.
    - Low tier, blossom-orchard: nearly every plan item, right light, clean build. Redrawn afterwards: the lane (a straight flat wedge), the rows (tops at one height), the ladder, the front corners, and the farmhouse, hidden behind a tree because the plan put them in the same place. It skipped its third round. All of this is now in the low-tier prompt.
 8. **Large soft glows showed a rim** because they faded in a straight line. `a.soft` now fades large ovals in a curve.
+
+## What the low tier did with two sticker sheets (moon-walk, baking-kitchen)
+1. **6 of its 24 stickers were kept as drawn:** moon lander, satellite, moon rock, egg box, oven glove, cupcake. The high tier redrew the other 18; the butter dish only in part.
+2. **It is good at** flat-sided things, patterns and things with one main shape. **It is weak at** things with an overhang or a gap (mixer, buggy), true ellipses (bowl, jug), cutaways (cake) and thin structures (comet tails, whisk).
+3. **It cannot rescue a weak drawing.** Two redraws came out worse and it put the old ones back. A better start helps more than more rounds: big shapes first, and a finished sticker of the same kind to study.
+4. **Its sheets are thin:** 40 to 58 KB of 80 at first; the finished ones are 52 to 74.
 
 ## What worked
 1. **Frames and brushes beat free drawing.** A sticker drawn from a frame (`a.quad`, `a.sit`, `a.bird`, `a.fish`, `a.wheel`) comes out with a real body. Without one, the same model gave blobs and stick legs. The trial in `planning/haiku-drawing-trial/` said the same.
