@@ -46,6 +46,7 @@ Do not count elements; few, well-made shapes beat many simple ones. Up to 105 KB
 | `a.spruce(x,base,h,tones,{far,snow:1,width:.2})` | pointed fir or spruce. tones dark to bright |
 | `a.umbrella(x,base,h,w,tones)` | acacia with flat layered crown (8 KB: one or two; far ones are small simple shapes reused with `a.def` and `a.use`) |
 | `a.frond(x,y,length,angle,colour,{bend:55})` | one arching fern or palm frond; angle -90 is up. A fern is 7 to 11 of them fanned from one point, back ones darker; a tree fern the same on a trunk |
+| `a.strand(x,y,length,colour)` | one hanging branch of narrow leaves (weeping willow, trailing plants). Hang 40 to 60 from an uneven crown line, dark ones first, bright ones last |
 | `a.boards([tl,tr,br,bl],count,[lit,own,dark],{dir:'down'})` | planks inside four corners, in perspective: table, dock, floor, door, fence, wall. `dir:'across'` lays them side to side, wider when nearer |
 | `a.courses(wall,w,h,[light,dark],{kind:'brick'})` | brick or `stone` courses over a wall you have already painted, clipped to it |
 

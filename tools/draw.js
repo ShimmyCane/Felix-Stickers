@@ -169,5 +169,9 @@ Art.prototype.boards=function(quad,count,cols,o={}){const[a,b,c,d]=quad,L=(p,q,t
 // courses of brick or stone over a wall already painted, clipped to it. w,h = size of one block; kind 'brick' (even) or 'stone' (uneven, some blocks toned)
 Art.prototype.courses=function(shape,w,h,cols,o={}){const s=shp(shape),[x0,y0,x1,y1]=bbox(s.poly),st=o.kind==='stone';this.clip(s,()=>{let j='',hi='',A='',B='',r=0;for(let y=y0;y<y1;y+=h,r++){j+=`M${n(x0)} ${n(y)}H${n(x1)}`;for(let x=x0-(r%2)*w/2;x<x1;){const l=w*(st?R(.7,1.35):1);if(!st||R()<.9)j+=`M${n(x+l)} ${n(y)}v${n(h)}`;const z=R();const q=`M${n(x+1)} ${n(y+1)}h${n(l-2)}v${n(h-2)}h${n(2-l)}Z`;if(z<(o.tone||.13))A+=q;else if(z>1-(o.tone||.13))B+=q;x+=l}}
  if(A)this.p(A,cols[0],'opacity=".4"');if(B)this.p(B,cols[1],'opacity=".35"');this.line(j,cols[1],Math.max(.7,h/14),o.op||.32)});return this};
+// hanging strands of narrow leaves: weeping willow, trailing plants. Falls from (x,y) for len px; sway bends it sideways. The three drawings are reused, so fifty strands stay light
+Art.prototype.strand=function(x,y,len,col,o={}){if(!this.snd){this.snd=1;for(let v=0;v<3;v++){let d='',k=[-10,8,14][v];for(let i=0;i<30;i++){const t=i/30,X=k*Math.sin(t*2.2),Y=t*200,sd=i%2?1:-1,l=R(13,20)*(1-.35*t);d+=`M${n(X)} ${n(Y)}q${n(sd*l*.42)} ${n(l*.22)} ${n(sd*l*.45+R(-2,2))} ${n(l)}q${n(-sd*l*.38)} ${n(-l*.35)} ${n(-sd*l*.45)} ${n(-l)}Z`}d+=`M-1 0Q${n(k*.6-1)} 60 ${n(k*Math.sin(1.1))} 100T${n(k*Math.sin(2.2))} 204Q${n(k*Math.sin(1.1)+2)} 110 1 0Z`;this.def('sd'+v,d)}}
+ const k=len/200;this.b+=`<use href="#sd${Math.floor(R()*3)}" fill="${col}" transform="translate(${n(x)} ${n(y)})rotate(${n(o.rot??R(-3,3))})scale(${n((R()<.5?-1:1)*(o.wide||Math.min(1.25,Math.max(.7,k*.6))))} ${k.toFixed(2)})"${o.op?` opacity="${o.op}"`:''}/>`;return this};
+
 require('./draw_life.js')(Art,{S,R,mix,n,furry:furry2,inPoly});
 module.exports={S,A,R,reseed,n,inPoly,bbox,walk,furry:furry2,flow,leaves,tuft,mix};
