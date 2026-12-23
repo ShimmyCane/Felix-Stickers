@@ -24,7 +24,10 @@ STEP 4. Draw ONE sticker at a time. For each sticker:
      - bird standing, perched or swimming: a.bird
      - fish, whale or dolphin: a.fish
      - vehicle: your own outline for the body, plus a.wheel
-     - round or symmetric thing: a.mirror
+     - ball, wheel, dial, plate, ring: a true ellipse with a.e or an arc path, never S
+     - bowl, jug, cup, pot: draw in this order: far rim, inside wall, contents, outside wall, near rim, handle
+     - fruit, bread, stone, helmet: your outline with a.form
+     - other symmetric thing: a.mirror
      - everything else: S([...]) with 20 to 30 points round the real outline
   c. Draw the big shapes first. Every big shape gets a gradient from light (upper left) to dark (lower right).
   d. Inside each big shape use a.clip to add: one soft light (a.soft), one soft shade (a.soft), and one surface texture (fur, grain, panel lines, ribs, seeds).
@@ -38,7 +41,9 @@ STEP 4. Draw ONE sticker at a time. For each sticker:
      3. Do all parts touch? No gaps, nothing floating, nothing poking through?
      4. Does it fill its box to within 8 px on all four sides?
      5. Is there a light side and a dark side?
-     6. Does it look as finished as the fox in the example?
+     6. Is every large area broken into its real parts, with no blank patch bigger than a third of the sticker?
+     7. Did you check it against all the numbered Traps in planning/sticker_tools.md?
+     8. Does it look as finished as the kettle and the fox in the example?
 
 STEP 5. When all six exist, look at them together:
   node tools/build_set.js KEY look PART /tmp/fs-scratch/KEY-PART
@@ -46,9 +51,9 @@ STEP 5. When all six exist, look at them together:
 
 STEP 6. Name the two weakest. Delete their drawing code and write it again with a better outline (more points, a different angle if that shows it better). Look at them large. If the new one is worse, put the old one back. Copy to v2.js.
 
-STEP 7. Do STEP 6 once more, with the two that are weakest now. Copy to v3.js.
+STEP 7. Do STEP 6 once more, with the two that are weakest now. Copy to v3.js. You must do this step even if you are happy with all six.
 
-STEP 8. The six together must stay under the limit the build prints (64 to 80 KB). Simple things take 4 to 8 KB, furry animals 12 to 18. If over, use fewer fur strokes, never fewer parts.
+STEP 8. The six together must stay under the limit the build prints (64 to 80 KB). Simple things take 4 to 8 KB, furry animals 12 to 18. If over, use fewer fur strokes, never fewer parts. If the six are under 40 KB they are too plain: add real parts, edges, wear and reflections to the plainest ones.
 
 STEP 9. Finish when the last line of the build says "ok".
 

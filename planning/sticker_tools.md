@@ -73,6 +73,13 @@ Made things: straight and true. Wheels are circles with tyre, rim, hub and spoke
 9. **Made things floating apart or missing the working part.** An axe is its blade; a propeller is its twisted blades; a truck is its wheels under it. Draw the working part first and largest.
 10. **Loose hairlines and gaps.** Whiskers, smoke, strings and rays outside the outline print as white blobs. Keep them inside the shape or make them 3 px thick and joined.
 
+11. **Lobes drawn as fangs.** The foot of a pepper, a tooth or a paw is two or three shallow, wide bumps, no deeper than a tenth of the height. Long points between deep gaps look like teeth.
+12. **Lumpy circles.** A ball, wheel, dial, plate or ring is a true ellipse: `a.e(...)`, or an arc path `M x-r y a r r 0 1 0 2r 0 a r r 0 1 0 -2r 0`. Points joined by `S` wobble. Panels on a ball are curves that all meet at one pole.
+13. **A blank middle.** A cauliflower, cake or helmet with one smooth pale area looks unfinished. Break it into the parts it is really made of (florets, crumb, plates), each with its own light and shade.
+14. **Fans.** Several of a thing spread out evenly from one point (radishes, brushes, flowers) look like a badge. Let them overlap, at three sizes and different angles, with one clearly in front.
+15. **Round tops with no opening.** A bowl, jug, pot or cup shows its rim as an ellipse: far edge, inside wall, contents, near edge, in that order.
+16. **Folding and jointed things.** Legs, seat and back meet at real joints, and the weight rests on the ground. Trace one side frame, then the far one shifted and darker, then what lies between.
+
 ## Rules
 - True to life, gentle, no smiles, no human faces on animals, no clothes on them, no letters, numbers or logos.
 - Fill the box: the art comes within 5 to 8 px of its four sides, never closer than 4 (the builder tells you if it is cut off). One connected shape, no hair-thin loose parts.
