@@ -3,12 +3,12 @@
 const {S,A,R,furry,flow,mix,n}=require('../../tools/draw.js');
 const list=[];
 // scale or plate texture: small arcs on a staggered grid, clipped to a shape
-const scl=(a,shape,x0,y0,x1,y1,st0,col,op)=>{const st=st0*1.7;let d='';for(let y=y0,r=0;y<y1;y+=st,r++)for(let x=x0+(r%2)*st/2;x<x1;x+=st)d+=`M${n(x-st*.4)} ${n(y)}q${n(st*.4)} ${n(st*.55)} ${n(st*.8)} 0`;a.clip(shape,()=>a.line(d,col,1,op));};
+const scl=(a,shape,x0,y0,x1,y1,st0,col,op)=>{const st=st0*2.6;let d='';for(let y=y0,r=0;y<y1;y+=st,r++)for(let x=x0+(r%2)*st/2;x<x1;x+=st)d+=`M${n(x-st*.4)} ${n(y)}q${n(st*.4)} ${n(st*.55)} ${n(st*.8)} 0`;a.clip(shape,()=>a.line(d,col,1,op));};
 { // ---- Tyrannosaurus rex, side view facing left. Two big hind legs, head about a third of the body length, tiny two-fingered arms held at the chest, closed mouth with teeth tips showing, tail straight out as a balance.
 const a=A(290,202),O='#6b5a33',L='#a8905a',K='#2e2619',K2='#4b4128',Bel='#cfbf93';
-const tail=a.limb([[186,104,46],[220,114,34],[252,126,22],[276,138,12],[290,146,4]]);
+const tail=a.limb([[186,104,46],[220,114,34],[250,126,22],[270,137,12],[282,142,6]]);
 a.p(tail,a.lg(180,96,290,150,[L,0],[O,.5],[K2,1]));
-a.clip(tail,()=>{for(const x of[206,230,254,276])a.line(`M${x} 88Q${x+7} 118 ${x+3} 160`,K,6,.45)});
+a.clip(tail,()=>{for(const x of[206,230,252,270])a.line(`M${x} 88Q${x+7} 118 ${x+3} 160`,K,6,.45)});
 const farLeg=a.limb([[178,112,40],[160,146,26],[164,170,20],[176,186,14],[170,194,12]]);
 a.p(farLeg,a.lg(150,110,190,196,[O,0],[K2,.7],[K,1]));
 a.p(S([[186,182,1],[196,190],[190,196],[152,196],[146,192,1],[160,190],[172,188]]),K);
@@ -122,48 +122,58 @@ for(let i=0;i<17;i++){const x=84+i*8.2,base=yb(x)+4,h=i%2?25:34,sh=i%2?-3:2,pl=S
  a.p(pl,a.lg(x-9,base-h,x+9,base,[PL,0],[P,.5],[PD,1])).line(S([[x-1,base-h+sh+2],[x-2,base-2]],false),PD,1.2,.7)}
 list.push({id:'stegosaurus',label:'Stegosaurus',finish:'vinyl',w:270,h:174,svg:a.out()});
 }
-{ // ---- Pteranodon, gliding, seen from below and to the side. Long toothless pointed beak, long backward crest, small body, one very long finger holding a wide wing skin. Warm brown body, pale membrane with darker veins.
+{ // ---- Pteranodon, gliding, seen from below and to the side. Toothless pointed beak, a long swept-back crest, a small body with tucked feet, and one very long wing finger from a wrist holding a wide membrane. Warm brown body, pale membrane with darker veins.
 const a=A(298,144),O='#9a7a5a',L='#c9ad84',K='#4a3626',M='#d9c7a4',MD='#b49d74',CR='#c49a4a',SP='#efe2bc';
-const far=S([[100,88],[130,96],[190,110],[240,120],[280,130],[290,134,1],[262,128],[224,112],[180,100],[140,96]]);
-a.p(far,a.lg(100,88,290,134,[MD,0],[K,.6],['#8c7458',1]),'opacity=".85"');
-const wing=S([[112,78],[128,62],[152,54],[190,40],[236,24],[292,12,1],[270,56],[250,80],[222,96],[186,100],[150,96],[120,92]]);
-a.p(wing,a.lg(120,40,290,100,[M,0],[MD,.6],['#a8906a',1]));
-a.clip(wing,()=>{for(let i=0;i<7;i++){const t=i/7;a.line(`M${n(150+t*110)} ${n(54-t*30)}Q${n(200+t*40)} ${n(78+t*4)} ${n(240+t*20)} ${n(94-t*12)}`,MD,1,.6)}a.soft(170,80,40,10,'#f6eedb',.5,-10)});
-a.line('M152 54L292 12',K,2.4,.9);
-a.line('M152 54L292 12',L,1,.7);
-const body=S([[62,74],[76,64],[100,62],[120,70],[132,80],[124,92],[104,96],[80,90],[64,84]]);
-a.p(body,a.lg(60,62,132,96,[L,0],[O,.5],[K,1]));
-a.clip(body,()=>{a.soft(90,70,22,8,'#e6d5b5',.5,0)});
-const head=S([[42,68],[56,58],[74,56],[86,62],[90,74],[78,80],[58,80]]);
-a.p(head,a.lg(42,56,90,80,[L,0],[O,.6],[K,1]));
-const crest=S([[92,58],[112,48],[136,38],[152,32,1],[138,42],[116,54],[96,66]]);
-a.p(crest,a.lg(92,32,152,66,[CR,0],['#8c6a2a',1]));
-const beak=S([[84,64],[40,66],[10,76,1],[44,78],[84,76]]);
-a.p(beak,a.lg(10,66,84,78,[SP,0],['#b89452',1]));
-a.line('M16 75Q40 72 80 74',K,1,.8);
-a.eye(66,66,3,'#c99a3a');
+// far wing, lower and darker, only its trailing strip shows
+const far=S([[120,92],[160,100],[206,110],[248,120],[276,128],[284,132,1],[260,130],[222,118],[186,108],[150,100],[128,96]]);
+a.p(far,a.lg(120,92,284,132,[MD,0],[K,.6],['#8c7458',1]),'opacity=".85"');
+a.line('M150 100L276 128',K,1,.5);
+// tucked feet
+const leg=a.limb([[100,96,5],[94,108,4],[90,116,3]]);a.p(leg,a.lg(88,96,102,118,[L,0],[K,1]));
+a.p(S([[92,118,1],[84,118],[86,113],[94,114]]),K);
+// near wing: leading edge to the wrist, one long finger out to the tip, trailing edge scalloped back to the body
+const wing=S([[108,70],[128,58],[150,46,1],[190,30],[236,16],[288,6,1],[270,30],[258,46,1],[246,62],[226,76],[200,86],[170,92],[146,92],[126,88],[114,82]]);
+a.p(wing,a.lg(110,20,290,100,[M,0],[MD,.55],['#a8906a',1]));
+a.clip(wing,()=>{for(let i=0;i<9;i++){const t=i/9;a.line(`M${n(130+t*60)} ${n(66-t*6)}Q${n(170+t*60)} ${n(74+t*10)} ${n(220+t*70)} ${n(46-t*36)}`,MD,.9,.55)}a.soft(180,72,50,9,'#f6eedb',.55,-14);a.soft(120,70,20,10,K,.25,0)});
+a.line('M150 46Q200 32 288 6',K,2.2,.9);
+a.line('M150 46Q200 32 288 6',L,.9,.7);
+// body
+const body=S([[74,70],[92,62],[112,64],[126,74],[132,88],[122,98],[100,100],[82,96],[72,84]]);
+a.p(body,a.lg(70,60,134,100,[L,0],[O,.5],[K,1]));
+a.clip(body,()=>{a.soft(94,68,22,8,'#e6d5b5',.5,0).soft(110,94,18,6,K,.35,0)});
+// head with long toothless beak
+const head=S([[48,70],[58,60],[76,56],[88,62],[90,72],[80,80],[60,80]]);
+a.p(head,a.lg(48,56,90,80,[L,0],[O,.6],[K,1]));
+const beak=S([[64,68],[30,68],[8,76,1],[30,80],[64,78]]);
+a.p(beak,a.lg(8,68,64,78,[SP,0],['#b89452',1]));
+a.line('M14 75Q36 72 62 74',K,1,.8);
+// swept-back crest
+const crest=S([[82,58],[104,46],[132,34],[158,28,1],[136,38],[110,50],[88,64]]);
+a.p(crest,a.lg(82,28,158,64,[CR,0],['#8c6a2a',1]));
+a.eye(68,66,2.8,'#c99a3a');
 list.push({id:'pteranodon',label:'Pteranodon',finish:'foil',w:298,h:144,svg:a.out()});
 }
-{ // ---- Hatching dinosaur egg. Speckled cream shell, the top broken open, a small green hatchling's head looking out, one clawed hand resting on the rim.
+{ // ---- Hatching dinosaur egg. Speckled cream shell, the top broken open, a small green hatchling's head looking out with a snout, two little head bumps and big eyes, one clawed hand resting on the rim.
 const a=A(124,154),C=['#f7edd3','#e6d4ad','#b89a6a'],SK='#8f7a52',HG=['#b6d68a','#7fa85a','#3e5e30'];
 const egg=S([[62,6],[98,14],[116,48],[120,96],[108,134],[84,150],[40,150],[16,134],[6,96],[10,48],[28,14]]);
 a.p(egg,a.lg(10,6,116,150,[C[0],0],[C[1],.55],[C[2],1]));
-a.clip(egg,()=>{a.soft(50,70,22,30,'#fffaf0',.7,0).soft(100,120,14,24,C[2],.5,0);for(let i=0;i<70;i++){const x=R(12,116),y=R(10,150);a.e(x,y,R(1,2.2),R(1,1.8),SK,0,R(.35,.7))}});
-// shell cap, broken off at the top right
-const cap=S([[98,14],[116,48],[104,36],[96,26]]);a.p(cap,C[1]);
-// hatchling head in the opening
-const hd=S([[30,40],[36,22],[54,10],[76,12],[90,26],[92,44],[82,54],[56,58],[38,54]]);
-a.p(hd,a.lg(40,10,90,56,[HG[0],0],[HG[1],.6],[HG[2],1]));
-a.clip(hd,()=>{a.soft(56,22,12,6,'#e4f3c4',.6,-10);scl(a,hd,30,8,94,58,6,HG[2],.35)});
-a.line('M34 26L30 14M46 16L44 4M70 12L72 2',HG[2],2.4,.9);
-a.eye(60,34,6,'#3a2a1a');a.e(57,31,2,2,'#fff');
-a.line('M74 48Q80 52 86 48',HG[2],1.6,.9);
-// hand on the rim
-const hand=S([[28,58],[34,50],[42,50],[44,58],[40,66],[30,68]]);
-a.p(hand,a.lg(28,50,44,68,[HG[0],0],[HG[1],1]));
-a.line('M30 66L22 72M36 68L32 76M42 66L42 74',HG[2],2,.9);
+a.clip(egg,()=>{a.soft(50,70,22,30,'#fffaf0',.7,0).soft(100,120,14,24,C[2],.5,0);for(let i=0;i<60;i++){const x=R(14,112),y=R(16,148);a.e(x,y,R(1,2),R(1,1.6),SK,0,R(.35,.7))}});
+// broken shell cap at the top right, lifted away
+const cap=S([[92,12],[112,40],[104,30],[98,20]]);a.p(cap,C[1]).line('M96 16L108 34',C[2],1,.8);
+// hatchling head in the opening, snout to the left
+const hd=S([[28,46],[30,30],[42,18],[60,14],[78,18],[90,30],[94,46],[84,58],[60,62],[38,60]]);
+a.p(hd,a.lg(30,14,92,60,[HG[0],0],[HG[1],.6],[HG[2],1]));
+const bump=S([[52,15,1],[56,6],[62,15]]);a.p(bump,HG[1]).line('M54 14L56 9',HG[2],1,.8);
+const bump2=S([[66,17,1],[72,8],[76,18]]);a.p(bump2,HG[1]).line('M68 16L71 11',HG[2],1,.8);
+a.clip(hd,()=>{a.soft(58,24,14,6,'#e4f3c4',.6,-10);scl(a,hd,28,12,94,62,6,HG[2],.3)});
+a.eye(64,36,6.4,'#3a2a1a');a.e(61,32.5,2.2,2.2,'#fff');
+a.line('M40 46Q36 54 44 56',HG[2],1.4,.8);
+// clawed hand on the rim
+const hand=S([[24,60],[30,52],[38,52],[40,60],[36,68],[26,70]]);
+a.p(hand,a.lg(24,52,40,70,[HG[0],0],[HG[1],1]));
+a.line('M26 68L18 74M32 70L28 79M38 68L38 77',HG[2],2,.9);
 // crack along the rim
-a.line('M20 58L34 54L44 60L56 56L68 60L82 54L92 58L104 52',C[2],1.8,.8);
+a.line('M16 62L30 58L42 64L54 60L66 64L80 58L92 62L104 56',C[2],1.8,.8);
 list.push({id:'dino-egg',label:'Hatching dinosaur egg',finish:'puffy',w:124,h:154,svg:a.out()});
 }
 module.exports=list;

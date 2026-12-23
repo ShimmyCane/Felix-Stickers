@@ -91,10 +91,9 @@ a.line('M130 96Q152 90 172 98','#b7834f',1.4,.8);
 a.p(S([[150,114],[160,116],[166,140],[160,146],[152,132]]),'#5a3418');
 a.line('M166 140Q170 152 176 158','#c7a24d',2,.9);
 // plaited mane along the crest of the neck, from the withers (123,110) to the poll (69,73)
-a.line('M123 106Q96 84 69 70','#3c3a3a',7,.85);
-for(let i=0;i<8;i++){const t=i/7,x=121-t*50,y=104-t*32;a.e(x,y,3.8,3,i%2?'#f7f1e6':'#c9c0b5',-35,.9)}
+a.line('M123 106Q96 84 69 70','#8a8078',4.5,.8);
+for(let i=0;i<7;i++){const t=i/6,x=121-t*50,y=104-t*32;a.e(x,y,3,2.6,i%2?'#f7f1e6':'#c9c0b5',-35,.9)}
 // hooves: dark, with a light sheen on the near legs
-a.line('M176 222L176 232','#2b2521',2,.9);
 // dapple spots over the barrel and quarters, clipped to the body
 a.clip(bd,()=>{for(const [x,y,r] of [[168,130,6],[190,118,7],[214,134,5],[226,116,6],[196,150,6],[210,160,5],[232,150,5],[150,150,5]]){a.e(x,y,r,r*.8,'#6f7985',0,.5)}});
 // the far legs are darker, the near are grey: the frame draws them. Dapple lighter on the chest
@@ -197,11 +196,11 @@ a.clip(face,()=>{
   a.p(S([[15,90],[72,90],[72,158],[48,144],[26,118]]),a.lg(15,90,72,158,[gold,0],[goldD,1]));
   a.soft(44,40,30,20,'#7aa2e8',.45,0).soft(104,68,22,30,'#fff2b8',.45,0);
 });
-// the plain tower in the centre: a grey keep with three merlons, a dark arched door and two slit windows
-a.p(S([[58,62],[86,62],[86,112],[58,112]]),a.lg(58,62,86,112,['#e8dfcb',0],[stone,.5],[stoneD,1]));
-for(const x of [58,68,78]) a.p(S([[x,50],[x+8,50],[x+8,62],[x,62]]),stone);
-a.p(S([[66,112],[66,98,1],[72,90],[78,98],[78,112]]),'#2a1d14');
-a.p(S([[68,72],[70,72],[70,80],[68,80]]),'#2a1d14').p(S([[76,72],[78,72],[78,80],[76,80]]),'#2a1d14');
+// the plain tower in the centre: a stone keep with merlons, brick courses and a blue arched door
+a.p(S([[54,58],[90,58],[90,116],[54,116]]),a.lg(54,58,90,116,['#e8dfcb',0],[stone,.5],[stoneD,1]));
+for(const x of [54,64,74,84]) a.p(S([[x,46],[x+6,46],[x+6,58],[x,58]]),stone);
+for(const y of [70,82,94]) a.line(`M54 ${y}L90 ${y}`,stoneD,1,.6);
+a.p(S([[66,116],[66,102,1],[72,94],[78,102],[78,116]]),blueD);
 // the rim: a band of iron round the edge with studs
 a.line('M14 16Q72 10 130 16','#2b313a',1,.5);
 for(const [x,y] of [[24,34],[44,26],[72,22],[100,26],[120,34],[26,62],[120,62],[22,96],[124,96],[34,122],[110,122],[50,142],[94,142],[72,152]]){a.e(x,y,3,3,ironL)}

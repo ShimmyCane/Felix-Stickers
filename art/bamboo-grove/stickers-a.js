@@ -4,26 +4,23 @@ const {S,A,R,furry,flow,mix,n,inPoly}=require('../../tools/draw.js');
 const list=[];
 { // ---- giant panda, sitting, eating bamboo. Checked: black ears, eye patches, arms, shoulder band and legs on cream-white fur; the stalk held in one paw.
 const a=A(230,222),K='#1c1917',W='#f6f1e4',G='#d9d3c3';
-const z=a.sit({x:112,base:210,h:124,wide:1.25,leg:.2,shag:1,type:'bear',head:[10,.52],muzzle:.85,arms:'mouth',col:[W,'#ebe5d6','#b2aa98'],legCol:[K,'#2a2623','#0b0909'],headCol:[W,'#f3eee3','#cbc4b2'],
- marks(part,s,at){
-  if(part==='head'){const p=at(.46,.16),q=at(.62,.1);a.e(p[0],p[1],10,8,K,-30).e(q[0],q[1],9,7,K,-20);a.soft(...at(.3,.5),10,8,'#ffffff',.6)}
-  if(part==='leg'){a.soft(0,0,0,0,K,0)}
- }});
-// ears: two round black ears on the crown
-const ph=z.poll;a.e(ph[0]-14,ph[1]+6,13,12,K).e(ph[0]+8,ph[1]+4,13,12,K).e(ph[0]-15,ph[1]+4,4,4,'#4a4644',0,.7).e(ph[0]+7,ph[1]+2,4,4,'#4a4644',0,.7);
-// black shoulder band across the withers, clipped to the body
-const wt=[112+.1*124+6,210-124+22];  // shoulder: x + .1h, base - h, as sit() lays it out
-a.clip(z.body,()=>{a.e(wt[0],wt[1],15,38,K,22,.96).soft(wt[0],wt[1]+8,10,20,'#3a3431',.5,20)});
-// bamboo stalk in the paw: green segments with nodes, two leaves
+const z=a.sit({x:112,base:208,h:118,wide:1.25,leg:.2,shag:1,type:'bear',head:[10,.52],muzzle:.85,arms:'mouth',col:[W,'#ebe5d6','#b2aa98'],legCol:[K,'#2a2623','#0b0909'],headCol:[W,'#ece6d6','#a9a18e']});
+// the head is cream with shade under the brow; black ears, eye patches and a black shoulder band
+const ph=z.poll,ex=z.eye;
+a.e(ph[0]-12,ph[1]+6,13,12,K).e(ph[0]+10,ph[1]+4,13,12,K).e(ph[0]-13,ph[1]+5,5,5,'#55504c',0,.6).e(ph[0]+11,ph[1]+3,5,5,'#55504c',0,.6);
+a.e(ex[0]-4,ex[1]-1,10,8,K,-30,.95).e(ex[0]+12,ex[1]-3,9,7,K,-20,.95);
+a.line(`M${n(ex[0]-2)} ${n(ex[1]+12)}Q${n(ex[0]+6)} ${n(ex[1]+15)} ${n(ex[0]+12)} ${n(ex[1]+11)}`,'#1c1917',1.4,.7);
+const wt=[112+.1*118,208-118];
+a.clip(z.body,()=>{a.e(wt[0]+6,wt[1]+24,15,40,K,20,.96).soft(wt[0]+6,wt[1]+30,10,20,'#3a3431',.5,20)});
+// the bamboo stalk is held in the front paw and runs out to the left, clear of the face
 const pw=z.paw;
-a.line(`M${n(pw[0]-4)} ${n(pw[1]-4)}L${n(pw[0]+34)} ${n(pw[1]-110)}`,'#c7d982',5.5,.95);
-a.line(`M${n(pw[0]-4)} ${n(pw[1]-4)}L${n(pw[0]+34)} ${n(pw[1]-110)}`,'#5f8f35',4);
-a.line(`M${n(pw[0]+3)} ${n(pw[1]-30)}L${n(pw[0]+17)} ${n(pw[1]-28)}`,'#3f6a22',1.4);
-a.line(`M${n(pw[0]+13)} ${n(pw[1]-60)}L${n(pw[0]+27)} ${n(pw[1]-62)}`,'#3f6a22',1.4);
-a.line(`M${n(pw[0]+21)} ${n(pw[1]-92)}L${n(pw[0]+33)} ${n(pw[1]-96)}`,'#3f6a22',1.4);
-a.p(S([[pw[0]+30,pw[1]-98],[pw[0]+48,pw[1]-108],[pw[0]+36,pw[1]-118],[pw[0]+24,pw[1]-112]]),'#7fae3f');
-a.p(S([[pw[0]+16,pw[1]-64],[pw[0]+2,pw[1]-74],[pw[0]+4,pw[1]-86],[pw[0]+18,pw[1]-80]]),'#5f9030');
-a.fur(z.body,12,-80,7,'#9c9689',.8,.45,{where:(x,y)=>y>150});
+const st=[[pw[0]+2,pw[1]-2],[pw[0]-30,pw[1]+14],[pw[0]-62,pw[1]+30]];
+a.line(`M${n(st[0][0])} ${n(st[0][1])}L${n(st[1][0])} ${n(st[1][1])}L${n(st[2][0])} ${n(st[2][1])}`,'#c7d982',5.5,.95);
+a.line(`M${n(st[0][0])} ${n(st[0][1])}L${n(st[1][0])} ${n(st[1][1])}L${n(st[2][0])} ${n(st[2][1])}`,'#5f8f35',3.6);
+for(const q of [[-12,6],[-30,14],[-46,22]])a.line(`M${n(pw[0]+q[0])} ${n(pw[1]+q[1]-4)}l${n(-1)} ${n(-6)}`,'#3f6a22',1.4);
+a.p(S([[pw[0]-52,pw[1]+30],[pw[0]-66,pw[1]+20],[pw[0]-80,pw[1]+18],[pw[0]-70,pw[1]+34]]),'#7fae3f');
+a.p(S([[pw[0]-28,pw[1]+34],[pw[0]-18,pw[1]+46],[pw[0]-6,pw[1]+46],[pw[0]-14,pw[1]+34]]),'#5f9030');
+a.fur(z.body,6,-80,7,'#9c9689',.8,.45,{where:(x,y)=>y>150});
 list.push({id:'giant-panda',label:'Giant panda',finish:'puffy',w:230,h:222,svg:a.out()});
 }
 { // ---- red panda, lying along a branch, long ringed tail hanging. Checked: rust back, black belly and legs, white face marks, pointed ears, bushy tail.
@@ -61,9 +58,9 @@ list.push({id:'red-panda',label:'Red panda',finish:'vinyl',w:260,h:164,svg:a.out
 }
 { // ---- red-crowned crane, standing. Checked: white body, black neck and head, black wing plumes curving over the tail, red crown patch, long dark legs.
 const a=A(202,280),K='#1d1b1a',W='#fbfaf4';
-const b=a.bird({x:100,y:150,L:118,tilt:14,fat:.5,neck:[72,.72,.2],head:.085,bill:[.34,.07,0],billCol:['#6e6862','#3b3632'],billDown:0,tail:.3,tailW:.14,legs:1.5,legW:.034,legCol:'#2a2624',col:[W,'#eeece4','#b9b5aa'],belly:['#fbfaf4','#eeeae0','#c4bfb2'],wing:['#f6f5ef','#dedbd0','#a7a296'],headCol:['#f1efe9','#d6d2c8','#7d7970'],tailCol:['#1d1b1a','#151413','#080707'],
+const b=a.bird({x:104,y:124,L:112,tilt:14,fat:.5,neck:[66,.62,.2],head:.085,bill:[.34,.07,0],billCol:['#6e6862','#3b3632'],billDown:0,tail:.3,tailW:.14,legs:.95,legW:.034,legCol:'#2a2624',col:[W,'#eeece4','#b9b5aa'],belly:['#fbfaf4','#eeeae0','#c4bfb2'],wing:['#f6f5ef','#dedbd0','#a7a296'],headCol:['#f1efe9','#d6d2c8','#7d7970'],tailCol:['#1d1b1a','#151413','#080707'],
  marks(part,s,{T,C,hr,N}){
-  if(part==='body'){a.p(S([N(0,.5,1),N(.5,.5,1),N(1,.6,1),N(1,.6,-1),N(.5,.5,-1),N(0,.5,-1)]),K);a.soft(...C,hr*.8,hr*.8,'#2b2927',.5)}
+  if(part==='body'){a.p(S([N(.1,11,1),N(.5,11,1),N(.95,8,1),N(.95,8,-1),N(.5,11,-1),N(.1,11,-1)]),K);a.soft(...C,hr*.8,hr*.8,'#2b2927',.5)}
   if(part==='wing'){for(let i=0;i<6;i++){const u=-.12+i*.07;a.line(S([T(u,.1),T(u+.2,-.02),T(u+.36,-.26)],false),K,2.2,.85)}}
  }});
 const hd=b.head,ar=b.eye;
@@ -73,8 +70,6 @@ a.p(S([[hd[0]-hd[2]*.7,hd[1]+hd[2]*.1],[hd[0]+hd[2]*.2,hd[1]+hd[2]*.05],[hd[0]+h
 a.eye(ar[0],ar[1],hd[2]*.28,'#2a2220');
 // bare grey lores around the eye
 a.line(`M${n(ar[0]+2)} ${n(ar[1]-1)}L${n(ar[0]+12)} ${n(ar[1]-3)}`,'#8a847a',1.2,.7);
-// a few plumes at the back of the head, and the grey cheek
-a.line('M90 134Q99 127 106 124','#5a5650',1,.7);
 list.push({id:'red-crowned-crane',label:'Red-crowned crane',finish:'vinyl',w:202,h:280,svg:a.out()});
 }
 { // ---- golden pheasant, perched on a branch, very long mottled tail. Checked: gold crest, orange and black barred cape, scarlet body, mottled tail.
@@ -109,10 +104,10 @@ const hd=z.head;
 a.e(...z.eye,2.6,2.9,'#1d1714').e(z.eye[0]+.7,z.eye[1]-1,1,1,'#fff');
 a.line('M'+n(z.eye[0]-6)+' '+n(z.eye[1]-6)+'Q'+n(z.eye[0])+' '+n(z.eye[1]-9)+' '+n(z.eye[0]+6)+' '+n(z.eye[1]-6),Fd,1.4,.7);
 // cheeks and brow fur, a dark mouth line
-a.fur(z.head,8,-30,4,Fd,.9,.5,{where:(x,y)=>y<z.eye[1]-6});
+
 a.line('M'+n(z.eye[0]-2)+' '+n(z.eye[1]+11)+'Q'+n(z.eye[0]+4)+' '+n(z.eye[1]+14)+' '+n(z.eye[0]+10)+' '+n(z.eye[1]+11),'#5a2a30',1.1,.8);
-a.fur(z.body,22,-70,8,Fd,.9,.45,{where:(x,y)=>y<172});
-a.fur(z.body,14,-70,7,'#f1ebe0',.9,.7,{where:(x,y)=>y<130&&x>80});
+a.fur(z.body,10,-70,8,Fd,.9,.45,{where:(x,y)=>y<172});
+a.fur(z.body,8,-70,7,'#f1ebe0',.9,.7,{where:(x,y)=>y<130&&x>80});
 // hands on knees, lighter tips
 for(const p of [z.paw]){a.e(p[0],p[1],7,5,Pk,0,.6)}
 list.push({id:'snow-monkey',label:'Snow monkey',finish:'vinyl',w:182,h:202,svg:a.out()});

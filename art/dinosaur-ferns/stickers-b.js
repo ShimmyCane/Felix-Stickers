@@ -8,7 +8,7 @@ const tail=S([[170,52],[196,56],[218,62],[232,66],[238,70],[230,76],[212,78],[19
 a.p(tail,a.lg(170,52,240,80,[G,0],[Gd,.7],[Dk,1]));
 const club=S([[230,50],[246,46],[256,58],[256,78],[246,90],[232,88],[224,72],[224,60]]);
 a.p(club,a.rg(242,68,20,[Gl,0],[G,.5],[Gd,.85],[Dk,1]));
-a.clip(club,()=>{for(let i=0;i<9;i++){const x=236+(i%3)*7,y=56+Math.floor(i/3)*10;a.e(x,y,3.2,2.6,Gl,0,.8).e(x-1,y-1,1.2,1,'#eef0cc',0,.8)}});
+a.clip(club,()=>{for(let i=0;i<4;i++){const x=238+(i%2)*9,y=58+Math.floor(i/2)*16;a.e(x,y,3.4,2.8,Gl,0,.8)}});
 const far=S([[50,76],[66,76],[64,96],[60,108],[46,110],[48,100]]);
 const hindFar=S([[134,78],[152,78],[150,98],[146,110],[132,110],[134,100]]);
 a.p(far,a.lg(46,76,66,110,[Gd,0],[Dk,1])).p(hindFar,a.lg(132,78,152,110,[Gd,0],[Dk,1]));
@@ -35,8 +35,7 @@ list.push({id:'ankylosaurus',label:'Ankylosaurus',finish:'vinyl',w:260,h:124,svg
 { // ---- parasaurolophus: walking on all four, sandy with rust stripes, long tube crest swept back from the skull, broad duck-like beak. Checked: head held above the shoulders, crest a hollow tube, tail as long as the body
 const a=A(260,192),Sd='#e7c893',Sm='#d1a96a',Sh='#9c7444',Rs='#a4502a';
 const z=a.quad({x:100,base:182,h:84,len:1.2,depth:.5,leg:.08,rump:.95,neck:[50,.7],neckW:[.45,.26],head:[30,.44],type:'horse',foot:'pad',col:[Sd,Sm,Sh],legCol:[Sm,Sh,'#6f5030'],headCol:[Sd,Sm,Sh],
- marks(part,s,at,pts){ if(part==='body'){for(let i=0;i<5;i++){const x=116+i*18;a.limb([[x+4,60,1],[x,96,4],[x-4,130,4],[x-6,150,1]],Rs)}}
-  if(part==='head'){const p1=at(.1,.1),p2=at(.7,.1);a.limb([[...p1,3],[...p2,2]],Rs)} }});
+ marks(part,s,at,pts){ if(part==='body'){for(let i=0;i<4;i++){const x=118+i*20;a.limb([[x+4,60,1],[x,96,4],[x-4,130,4],[x-6,150,1]],Rs)}} } });
 const[px,py]=z.poll;
 // tube crest, swept back and up
 a.limb([[px+2,py,10],[px+18,py-10,10],[px+36,py-18,9],[px+52,py-18,8],[px+60,py-14,4]],'#c48c52');
@@ -100,14 +99,15 @@ list.push({id:'ammonite',label:'Ammonite fossil',finish:'foil',w:124,h:124,svg:a
 { // ---- cycad: short scaly barrel trunk, crown of stiff feather leaves, one big orange-brown cone upright in the middle. Checked: trunk squat and widest at its middle, leaves arching out from the top, cone rising from the crown
 const a=A(164,174),Tr='#8a7a5a',Td='#4e4330',Fr='#3f7d35',Fd='#2b5a26',Fl='#6fa84a',Cn='#b8612a',Cd='#6a2c10';
 for(const ang of [-135,-45]){a.frond(82,100,86,ang,Fd,{bend:22})}
-const trunk=S([[48,172],[52,134],[58,106],[72,100],[92,100],[106,106],[112,134],[116,172],[82,178]]);
+const trunk=S([[50,164],[53,132],[59,106],[72,100],[92,100],[105,106],[111,132],[114,164],[82,169]]);
 a.p(trunk,a.lg(48,0,116,0,[Tr,0],['#a8987a',.35],[Tr,.7],[Td,1]));
-a.clip(trunk,()=>{for(let r=0;r<4;r++)for(let i=0;i<3;i++){const x=60+i*16+(r%2)*8,y=118+r*14;a.p(S([[x,y-5],[x+5,y],[x,y+5],[x-5,y]]),'#6a5a40',"opacity='.55'").line(S([[x-2,y-2],[x+1,y-3]],false),'#f2e6c8',.8,.6)}
+a.clip(trunk,()=>{for(let r=0;r<3;r++)for(let i=0;i<3;i++){const x=62+i*16+(r%2)*8,y=124+r*16;a.p(S([[x,y-5],[x+5,y],[x,y+5],[x-5,y]]),'#6a5a40',"opacity='.55'").line(S([[x-2,y-2],[x+1,y-3]],false),'#f2e6c8',.8,.6)}
   a.soft(56,140,8,40,'#f0e4c8',.5,0).soft(104,150,10,40,Td,.6,0)});
-for(const ang of [-100,-70,-15]){a.frond(82,98,ang===-100||ang===-70?86:70,ang,Fr,{bend:26})}
+for(const ang of [-100,-70]){a.frond(82,98,86,ang,Fr,{bend:26})}
+a.frond(82,98,62,-18,Fr,{bend:16});
 const cone=S([[66,104],[68,84],[74,64],[82,50,1],[90,64],[96,84],[98,104]]);
 a.p(cone,a.lg(66,50,98,104,[Cn,0],['#9a4418',.6],[Cd,1]));
-a.clip(cone,()=>{for(let r=0;r<6;r++)for(let i=0;i<4;i++){const x=70+i*7+(r%2)*3.5,y=60+r*8;a.p(S([[x,y-3],[x+3.5,y],[x,y+3],[x-3.5,y]]),'#e0873a',"opacity='.8'")}
+a.clip(cone,()=>{for(let r=0;r<4;r++)for(let i=0;i<3;i++){const x=72+i*8+(r%2)*4,y=62+r*10;a.p(S([[x,y-3],[x+3.5,y],[x,y+3],[x-3.5,y]]),'#e0873a',"opacity='.8'")}
   a.soft(76,70,4,14,'#ffb469',.6,0)});
 a.line(S([[82,52],[84,80],[84,104]],false),Cd,1.2,.6);
 list.push({id:'cycad',label:'Cycad plant',finish:'paper',w:164,h:174,svg:a.out()});
@@ -119,7 +119,7 @@ const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
 function wing(lead0,lead1,trail0,trail1,tip){
   const s=S([lead0,...tip?[[tip[0],tip[1],1]]:[lead1],trail1,trail0]);
   a.p(s,a.lg(lead0[0],lead0[1],lead1[0],lead1[1],['#eefbf7',0],['#b8e4d8',.55],['#6aa898',1]),'opacity=".8"');
-  a.clip(s,()=>{for(let k=1;k<6;k++){const L=lerp(lead0,lead1,k/6),T=lerp(trail0,trail1,k/6);a.line(S([L,lerp(L,T,.5),T],false),Vn,.7,.75)}});
+  a.clip(s,()=>{for(let k=1;k<5;k++){const L=lerp(lead0,lead1,k/6),T=lerp(trail0,trail1,k/6);a.line(S([L,lerp(L,T,.5),T],false),Vn,.7,.75)}});
   a.line(S([lead0,lead1],false),'#5a4a2a',2.2,.85);
 }
 for(const s of [false,true]){
