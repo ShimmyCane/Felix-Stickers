@@ -164,4 +164,22 @@ a.p(rect(-10,1122,1210,1140),a.lg(0,1122,0,1140,['#f1ecdc',0],['#cfc8b2',1]));
 a.land([[-10,1140],[1210,1140]],['#70757b','#555a60','#3d4247'],{blades:0,mottle:5,horizon:1100,bottom:1215});
 a.line('M-10 1172H1210','#f3eedb',6,.9,'stroke-dasharray="46 34"');
 
+// 8. yard detail: sun from the left, the station's shadow across the slabs, painted bay ends, a raised kerb, bollards and a second drain grate
+// sunlit patch on the left slabs, and the station's shadow falling right and toward us (kept off the plinth, bench and flower bed)
+a.soft(70,930,130,70,'#fff6d6',.35);
+a.soft(250,880,90,30,'#fff6d6',.22);
+a.p([[120,834],[1070,834],[985,862],[700,902],[360,914],[120,872]],a.lg(0,834,0,914,['#50503a',0,.19],['#50503a',.55,.1],['#50503a',1,0]));
+// painted bay ends in white across the two driveways, near the kerb and a little further back
+a.line('M150 1098H580M620 1098H1000','#f7f3e4',4,.85);
+a.line('M186 1060H540M660 1060H986','#f7f3e4',3,.5);
+// bollards: a row of four on the right, in front of the flower bed, with shade on their right side
+const bollard=(x,y,r,h)=>{a.soft(x+r*.7,y,r*2.4,r*.55,'#3d3a2c',.4);a.p(rect(x-r,y-h,x+r,y),a.lg(x-r,0,x+r,0,['#f4efe0',0],['#d6cfb8',.6],['#8f8870',1]));a.e(x,y-h,r,r*.45,'#fbf7ea');a.line(`M${x-r} ${y-h*.45}H${x+r}`,'#c0352a',3,.8);};
+bollard(1030,1088,7,26);bollard(1072,1094,8,28);bollard(1116,1100,9,30);bollard(1162,1106,10,32);
+// second drain grate on the lower left slabs
+a.e(70,1080,28,9,'#b8b5aa');a.e(70,1080,22,6.5,'#4f5356');a.line('M52 1079H88M54 1083H86','#8c8f90',1.8);
+// raised kerb along the road: lit top edge, shaded face
+a.p(rect(-10,1114,1210,1122),a.lg(0,1114,0,1122,['#fbf7ea',0],['#f1ecdc',1]));
+a.p(rect(-10,1122,1210,1128),a.lg(0,1122,0,1128,['#cfc7ae',0],['#9d957f',1]));
+a.line('M-10 1114H1210','#ffffff',1.5,.8);
+
 module.exports=a;

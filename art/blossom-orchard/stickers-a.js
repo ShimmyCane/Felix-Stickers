@@ -98,36 +98,41 @@ const list=[];
   a.e(...z.at(.98,.02),2,1.4,'#2b2222');
   list.push({id:'hare',label:'Brown hare',finish:'vinyl',w:180,h:240,svg:a.out()});
 }
-{ // ---- cowslips: a nodding cluster of yellow bells on bent stalks, crinkled leaves at the base. Five things: five-lobed yellow bells, orange spots deep in the throat, bells nodding on one side, crinkled green leaves, a pale ribbed calyx.
-  // Could be mistaken for a daffodil or a buttercup; the tubular nodding bells with orange spots and the crinkled rosette prevent it.
+{ // ---- cowslips: a spray of eight nodding yellow bells on two bent stalks, over a rosette of crinkled oval leaves with visible veins. Five things: five-lobed yellow bells hanging in clusters, orange spots deep in each throat, crinkled oval leaves with veins, a pale green calyx at each bell's top, bells on both sides of the stalks.
+  // Could be mistaken for a daffodil or a primrose; the hanging tubular bells in clusters and the crinkled, veined rosette prevent it.
   const a=A(150,210),Y=['#fff6b0','#ffe045','#c9980f'],G=['#9ccc5e','#6e9d3a','#3e6322'];
   const P=(cx,cy,r,s,u,v)=>{const c=Math.cos(r/57.3),sn=Math.sin(r/57.3);return [cx+s*(u*c-v*sn),cy+s*(u*sn+v*c)]};
-  const bellP=(cx,cy,r,s)=>S([[-3,0],[3,0],[5,6],[9,12],[13,19],[7,24],[0,21],[-7,24],[-13,19],[-9,12],[-5,6]].map(([u,v])=>P(cx,cy,r,s,u,v)));
-  // basal leaves, crinkled: the back two first
-  const lf=(q)=>S(q);
-  const back1=lf([[72,200],[56,170],[52,140],[56,116,1],[64,140],[70,168],[78,196]]);
-  const back2=lf([[80,200],[92,170],[98,140],[94,116,1],[86,140],[80,168]]);
-  a.p(back1,a.lg(56,116,72,200,[G[0],0],[G[1],.5],[G[2],1]));a.p(back2,a.lg(94,116,80,200,[G[1],0],[G[2],1]));
-  a.fur(back1,10,-80,5,G[2],1,.6);a.fur(back2,10,80,5,G[2],1,.6);
-  const L1=lf([[75,202],[50,188],[22,170],[8,146,1],[24,156],[44,172],[66,190]]);
-  const L2=lf([[75,202],[100,188],[128,170],[142,146,1],[126,156],[106,172],[84,190]]);
-  a.p(L1,a.lg(8,146,75,202,[G[0],0],[G[1],.5],[G[2],1]));a.p(L2,a.lg(142,146,75,202,[G[0],0],[G[1],.5],[G[2],1]));
-  a.fur(L1,16,-30,6,G[2],1.2,.7);a.fur(L2,16,30,6,G[2],1.2,.7);
-  a.line('M74 200Q60 176 24 156M76 200Q90 176 126 156','#c9e88a',1.2,.6);
-  // stalks, from the leaves up to each bell
-  const T=[[46,40],[92,10],[118,46]];
-  a.line('M76 196Q54 150 50 110Q46 70 46 40','#5f8a2c',3).line('M76 196Q74 130 88 80Q94 40 92 10','#5f8a2c',3).line('M78 196Q110 150 116 110Q120 74 118 46','#5f8a2c',3);
-  a.line('M76 196Q54 150 50 110Q46 70 46 40','#c9e88a',.9,.8).line('M76 196Q74 130 88 80Q94 40 92 10','#c9e88a',.9,.8).line('M78 196Q110 150 116 110Q120 74 118 46','#c9e88a',.9,.8);
-  // bells: nodding, the far ones first
-  const bells=[[T[0][0],T[0][1],-70,1.5],[T[2][0],T[2][1],72,1.5],[T[1][0],T[1][1],18,1.55]];
-  for(const [cx,cy,r,s] of bells){
-    const b=bellP(cx,cy,r,s);
-    a.p(b,a.lg(...P(cx,cy,r,s,-9,4),...P(cx,cy,r,s,9,22),[Y[0],0],[Y[1],.55],[Y[2],1]));
-    a.clip(b,()=>{a.e(...P(cx,cy,r,s,-4,6),4*s,3*s,'#fffbe0',r,.8);a.e(...P(cx,cy,r,s,2,18),6*s,4*s,'#c97a12',r,.55);
-      for(const [u,v] of [[-6,14],[6,14],[0,20]]){a.e(...P(cx,cy,r,s,u,v),1.5*s,1.9*s,'#e0701e',r,.95)}
-      { const q1=P(cx,cy,r,s,0,2),q2=P(cx,cy,r,s,0,22); a.line(`M${n(q1[0])} ${n(q1[1])}L${n(q2[0])} ${n(q2[1])}`,'#b7800e',.9,.4); } });
-    a.line(S([P(cx,cy,r,s,-9,20),P(cx,cy,r,s,0,23),P(cx,cy,r,s,9,20)],false),'#a7741a',1,.7);
-    a.e(...P(cx,cy,r,s,0,0),3.6*s/1.6,2.4*s/1.6,'#8a9a3a',r);
+  // a bell hangs from its attach point (0,0): narrow top, flared mouth with five shallow lobes
+  const bellP=(ax,ay,r,s)=>S([[-2.5,0],[2.5,0],[5,5],[9,11],[13,17],[12.5,22],[7.5,25],[3.5,22.5],[0,26],[-3.5,22.5],[-7.5,25],[-12.5,22],[-13,17],[-9,11],[-5,5]].map(([u,v])=>P(ax,ay,r,s,u,v)));
+  // a crinkled oval leaf from base (bx,by) to tip (tx,ty): wavy edge, half-width w, k wrinkles a side
+  const leaf=(bx,by,tx,ty,w,k)=>{const dx=tx-bx,dy=ty-by,ux=dx/Math.hypot(dx,dy),uy=dy/Math.hypot(dx,dy),nx=-uy,ny=ux;
+    const at=(t,o)=>[bx+dx*t+nx*o,by+dy*t+ny*o];
+    const env=t=>Math.pow(Math.sin(Math.PI*t),.75);
+    const side=sg=>{const q=[];for(let i=0;i<=k;i++){const t=i/k,wr=i>0&&i<k?(i%2?2.4:-1.8):0;q.push(at(t,sg*(w*env(t)+wr*env(t))))}return q};
+    const right=side(1),left=side(-1).reverse();
+    return {s:S([...right,...left.slice(1,-1)]),ang:Math.atan2(dy,dx)*57.3,at};
+  };
+  const lf=(bx,by,tx,ty,w,k,light)=>{const z=leaf(bx,by,tx,ty,w,k);a.p(z.s,a.lg(tx,ty,bx,by,[light,0],[G[1],.55],[G[2],1]));
+    a.line(`M${bx} ${by}L${tx} ${ty}`,'#c9e88a',1.1,.65);
+    for(const t of [.3,.56])for(const sg of[-1,1]){const s0=z.at(t,0),e=z.at(t+.1,sg*w*.5),c=z.at(t+.05,sg*w*.2);a.line(`M${n(s0[0])} ${n(s0[1])}Q${n(c[0])} ${n(c[1])} ${n(e[0])} ${n(e[1])}`,'#c9e88a',.8,.55)}
+    return z;};
+  // stalks rise from the rosette, then the leaves cover their foot
+  const sA='M78 166Q74 110 86 66Q96 36 98 7',sB='M84 160Q104 124 112 96Q120 70 120 46';
+  a.line(sA,'#5f8a2c',3.2).line(sB,'#5f8a2c',2.8).line(sA,'#c9e88a',.9,.8).line(sB,'#c9e88a',.8,.8);
+  // rosette: back leaves, spreading outer leaves, then the upright centre leaf in front
+  lf(74,200,30,110,16,8,G[0]);lf(80,200,118,108,16,8,G[0]);
+  lf(72,200,6,150,19,8,G[0]);lf(80,200,140,148,19,8,G[0]);
+  lf(76,200,80,94,15,7,G[1]);
+  // bells, far ones first; stalk A hangs them left, stalk B right
+  const bells=[[120,46,-20,1.12],[118,58,-45,1.1],[98,7,12,1.2],[96,22,40,1.3],[92,36,52,1.3],[88,50,62,1.25],[83,64,74,1.2]];
+  for(const [ax,ay,r,s] of bells){
+    const b=bellP(ax,ay,r,s);
+    a.p(b,a.lg(...P(ax,ay,r,s,-8,8),...P(ax,ay,r,s,8,22),[Y[0],0],[Y[1],.55],[Y[2],1]));
+    a.clip(b,()=>{a.e(...P(ax,ay,r,s,-5,8),4*s,2.6*s,'#fffbe0',r,.85);
+      a.e(...P(ax,ay,r,s,3,16),6.5*s,5*s,'#c97a12',r,.45);
+      for(const [u,v] of [[-5,15],[5,15],[0,20]]){a.e(...P(ax,ay,r,s,u,v),1.6*s,2*s,'#e0701e',r,.95)}
+});
+    a.e(...P(ax,ay,r,s,0,1),3*s,2*s,G[1],r);
   }
   list.push({id:'cowslip',label:'Cowslips',finish:'vinyl',w:150,h:210,svg:a.out()});
 }

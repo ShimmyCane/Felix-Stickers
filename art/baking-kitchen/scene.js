@@ -103,7 +103,24 @@ a.soft(776,400,36,130,'#8f7a55',.22);
  a.e(300,571,70,11,'#f7f7f2');a.e(300,572,58,7,'#c9d2cc',0,.9);a.e(300,568,40,3,'#ffffff',0,.6);
  a.line('M300 556L300 512Q300 500 318 498','#c9a35a',7);a.e(300,552,9,4,'#b38c4a');a.line('M303 510Q306 502 316 500','#f3e0a4',2,.8);
  const cup=rect(-20,586,800,866);a.p(cup,a.lg(0,586,0,866,['#b7c7a3',0],['#9fb38a',.5],['#7f9470',1]));
- [[-20,185],[189,394],[398,603],[607,800]].forEach(([x0,x1])=>{a.line(`M${x0+8} 600L${x1-8} 600L${x1-8} 852L${x0+8} 852Z`,'#c7d5b6',2,.8);a.e(x1-18,722,7,7,'#f3ead6');a.e(x1-18,724,7,4,'#b9ad8c',0,.6);});
+ const runs=[[-20,185],[189,394],[398,603],[607,800]];
+ // drawer front across the top of the run: lit top edge, shaded bottom edge, one brass pull per column
+ const drw=rect(-20,602,800,642);a.p(drw,a.lg(0,602,0,642,['#c4d2b0',0],['#a3b68f',1]));
+ a.clip(drw,()=>{a.line('M-20 604L800 604','#e8f1dc',2.5,.75);a.line('M-20 640L800 640','#55654a',3,.5);});
+ // each door: a sunken panel with a lit top edge and a shaded bottom edge, and a brass pull near the seam
+ runs.forEach(([x0,x1])=>{
+  const cx=(x0+x1)/2;
+  a.soft(cx+1,625,22,4,'#3f4c38',.3);a.line(`M${cx-17} 622L${cx+17} 622`,'#8f7438',4);a.line(`M${cx-17} 620.5L${cx+17} 620.5`,'#f3e0a4',1.4,.85);
+  const pn=rect(x0+18,664,x1-18,834);a.p(pn,a.lg(0,664,0,834,['#b3c5a0',0],['#9bb188',1]));
+  a.line(`M${x0+18} 665L${x1-18} 665`,'#e8f1dc',3,.8);
+  a.line(`M${x0+18} 833L${x1-18} 833`,'#55654a',3,.55);
+  const hx=x1-24;a.soft(hx+2,728,6,30,'#3f4c38',.3);
+  a.line(`M${hx} 700L${hx} 740`,'#8f7438',5);a.line(`M${hx-1.5} 700L${hx-1.5} 740`,'#f3e0a4',1.6,.85);
+ });
+ // thin dark seams where the doors meet
+ a.line('M185 642L185 852M189 642L189 852M394 642L394 852M398 642L398 852M603 642L603 852M607 642L607 852','#4f5e46',2,.5);
+ // the counter lip throws a soft shadow down onto the drawer and doors
+ a.clip(cup,()=>{a.soft(400,590,440,16,'#3f4c38',.45);a.soft(400,604,440,8,'#33402e',.3);});
  // sun from the left window: each door lit on its left edge, shaded on its right; the counter lip shades the doors below it
  a.soft(400,596,420,8,'#4f5e46',.35);
  for(const[x0,x1]of[[-20,185],[189,394],[398,603],[607,800]]){a.soft(x0+10,722,10,120,'#eef5e4',.28);a.soft(x1-6,722,9,120,'#4f5e46',.22);}
