@@ -32,7 +32,7 @@ STEP 4. Draw ONE sticker at a time. For each sticker:
      - fruit, bread, stone, helmet: your outline with a.form
      - other symmetric thing: a.mirror
      - everything else: S([...]) with 20 to 30 points round the real outline
-  c. Draw only the two or three biggest shapes, then build and look at the black shape. If you cannot name the thing from it, change the shapes now, before any detail. Then go on: every big shape gets a gradient from light (upper left) to dark (lower right).
+  c. Before drawing, write the silhouette in words: the three biggest masses, where each one sits, and the gap between them. Then draw only the two or three biggest shapes, then build and look at the black shape. If you cannot name the thing from it, change the shapes now, before any detail. Then go on: every big shape gets a gradient from light (upper left) to dark (lower right).
   d. Inside each big shape use a.clip to add: one soft light (a.soft), one soft shade (a.soft), and one surface texture (fur, grain, panel lines, ribs, seeds).
   e. Draw the five things from your comment. Each must be visible.
   f. Build and look at this one sticker large:
@@ -56,7 +56,7 @@ STEP 6. Name the two weakest. Delete their drawing code and write it again with 
 
 STEP 7. Do STEP 6 once more, with the two that are weakest now. Copy to v3.js. You must do this step even if you are happy with all six.
 
-STEP 8. The six together must stay under the limit the build prints (64 to 80 KB). Simple things take 4 to 8 KB, furry animals 12 to 18. If over, use fewer fur strokes, never fewer parts. If the six are under 40 KB they are too plain: add real parts, edges, wear and reflections to the plainest ones.
+STEP 8. The six together must stay under the limit the build prints (64 to 80 KB). Simple things take 4 to 8 KB, furry animals 12 to 18. If over, use fewer fur strokes, never fewer parts. Aim for 55 to 75 KB. Under 50 KB the six are too plain: add real parts, edges, wear and reflections to the plainest ones. Note: the build checks only the 4 px cut-off. You must check the 8 px fill yourself: each silhouette must reach within 8 px of all four sides of its box.
 
 STEP 9. Finish when the last line of the build says "ok".
 
