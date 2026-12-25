@@ -39,37 +39,23 @@ const list=[];
   a.raw("</g>");
   list.push({id:'ibex',label:'Alpine ibex',finish:'vinyl',w:250,h:260,svg:a.out()});
 }
-{ // Marmot, standing up on its hind legs, seen from the front: a long plump body that tapers to the head, small ears set low, flat broad face with a dark nose mask, pale cheeks, two buff incisors just showing, small paws held to the chest.
-  // Five things: small ears on a flat head; dark nose and eye mask on a pale face; buff incisors; grizzled grey-brown back; paler chest and belly with small paws.
-  // Could be mistaken for a bear cub or a groundhog: the bear cub has big round ears and a long muzzle, so here the ears are tiny and the face is flat and short.
+{ // Marmot, sitting up on its haunches, side view facing left: a plump round body, upright, a small round head with a pale muzzle and a dark cap, small round ears, short forelegs held to the belly, short hind feet.
+  // Five things: small head on a thick neck; plump upright body, grizzled back; pale muzzle and chin; dark cap and nose; front paws with claws visible at the belly.
+  // Could be mistaken for a bear cub or a groundhog plush: the head is small and low against the big body, the muzzle is short and pale, and the forepaws are seen from the side.
   const a=A(150,200);
-  const C=['#cbbb9d','#8d7859','#4b3b2c'],D='#2a2019',B='#f3e6c0';
-  // small ears, set low at the sides of a flat head
-  a.e(42,13,5,6,C[2]).e(108,13,5,6,C[2]).e(42,13,2.6,3.2,"#6b5846").e(108,13,2.6,3.2,"#6b5846");
-  // body: tapering from broad shoulders to the head, feet at the bottom
-  const body=S([[52,78],[64,72],[86,72],[98,78],[118,100],[134,130],[142,158],[138,176],[124,188],[92,194],[58,194],[30,188],[12,176],[8,156],[14,130],[34,100]]);
-  a.p(body,a.lg(20,72,130,194,[C[0],0],[C[1],.55],[C[2],1]));
-  a.clip(body,()=>{
-    a.soft(62,126,26,30,'#eadfc6',.8,0).soft(124,150,18,40,C[2],.6,0).soft(30,140,12,30,'#e6d9bd',.55,0).soft(75,190,70,10,C[2],.5,0);
-    a.fur(body,18,flow([[60,100,70],[90,100,110],[75,160,90]]),8,C[2],1.1,.5).fur(body,12,flow([[60,100,70],[90,100,110]]),6,'#e6d9bd',.9,.5,{where:(x,y)=>y<140});
-  });
-  // paws held at the chest, claws
-  for(const x of[58,92]){a.e(x,106,9,7.5,a.lg(x-8,100,x+8,114,[C[0],0],[C[1],1]));a.line(`M${x-5} 111l-1 3M${x} 112l0 3M${x+5} 111l1 3`,D,1.1,.75)}
-  // head: flat and broad, the top grizzled
-  const head=S([[36,40],[48,24],[75,18],[102,24],[114,40],[116,62],[106,82],[90,88],[60,88],[44,82],[34,62]]);
-  a.p(head,a.lg(40,18,112,88,[C[0],0],[C[1],.6],[C[2],1]));
-  a.clip(head,()=>{
-    a.soft(56,30,22,8,'#f3e8cf',.7,-12).soft(108,64,10,16,C[2],.6,0);
-    a.fur(head,12,(x,y)=>Math.atan2(y-50,x-75)*57.3,6,C[2],1,.45,{where:(x,y)=>y<36||x<44||x>106});
-    // pale cheeks, dark mask over the eyes and nose
-    a.soft(50,70,10,8,'#efe3c8',.7,0).soft(100,70,10,8,'#efe3c8',.7,0);
-    a.p(S([[56,56],[75,50],[94,56],[90,70],[75,74],[60,70]]),D).soft(75,64,10,5,'#5a4636',.5,0);
-  });
-  a.eye(63,60,3,'#3b2a1e');a.eye(87,60,3,'#3b2a1e');
-  a.e(75,65,4.4,3,'#120c09').e(73.8,63.8,1.2,.8,'#8d8582');
-  // mouth line and two buff incisors just below the nose
-  a.line('M66 78Q75 81 84 78',D,1.3,.85);
-  a.p('M71.5 79h3.2v6.5h-3.2Z',B).p('M75.4 79h3.2v6.5h-3.2Z',B).line('M71 79h8.2',C[2],.9,.7);
+  const C=['#d2c09e','#937a58','#50402f'],cap=['#6e5a44','#4a3a2b','#2c2118'],pale='#efe3c6';
+  const r=a.sit({x:32,base:191,h:132,wide:1.15,upright:1,arms:'belly',leg:.13,neck:[78,.35],neckW:[.56,.46],head:[4,.36],type:'cat',muzzle:.92,col:C,legCol:C,headCol:[C[0],C[1],C[2]],chest:'#ece0c4',
+    marks(part,shape,at){
+      if(part==='head'){
+        a.p(S([at(0,.5),at(.1,1.05),at(.42,1.2),at(.72,.95),at(.6,.5),at(.3,.42)]),cap[1]);
+        a.p(S([at(.66,.12),at(1.05,.08),at(1.02,-.32),at(.7,-.34),at(.6,-.14)]),pale);
+        a.p(S([at(.98,.22),at(1.06,.12),at(1.04,.03),at(.94,.06)]),cap[2]);
+      }
+      if(part==='body'){ a.fur(shape,8,flow([[30,20,90],[60,20,110]]),6,C[2],1,.45); }
+    }});
+  a.e(30,9,4.6,4.2,C[1]).e(30.5,9.5,2.6,2.3,'#6d5a46');
+  a.eye(...r.at(.5,.2),3.2,'#2a1c12');
+  a.line('M'+r.at(.7,-.2).join(' ')+' L'+r.at(.84,-.23).join(' '),'#2a1c12',1.1,.85);
   list.push({id:'marmot',label:'Marmot',finish:'puffy',w:150,h:200,svg:a.out()});
 }
 { // Edelweiss: three woolly star flowers (the white bracts, pointed and felted, round a yellow button of florets) and grey-green felted leaves at the foot.

@@ -72,7 +72,7 @@ for(const f of[.15,.3,.45,.6,.75,.9]){const x0=790+16*f,x1=1190-16*f,yc=320+46*f
 // cream boarded front wall under the roof
 const wallD='M806 560Q980 366 1174 560L1190 560L1190 760L790 760L790 560Z';
 a.p(wallD,a.lg(0,560,0,760,['#f8f2df',0],['#efe5c8',.6],['#d9ccaa',1]));
-a.clip(wallD,()=>{let d='';for(let y=576;y<760;y+=13)d+=`M790 ${y}L1190 ${y}`;a.line(d,'#b5a47c',1.5,.45);
+a.clip(wallD,()=>{let d='';for(let dy=18;dy<200;dy+=20)d+=`M780 ${560+dy}Q980 ${366+dy} 1200 ${560+dy}`;a.line(d,'#b5a47c',1.5,.5);
  // panel seams, one soft light on the sun side (left) and one soft shade on the far right, a scuffed kick-plate at the foot
  let p='';for(let x=840;x<1190;x+=50)p+=`M${x} 570L${x} 760`;a.line(p,'#c2b48e',1.6,.5);
  a.soft(806,660,50,120,'#fffdf2',.7);
@@ -80,6 +80,23 @@ a.clip(wallD,()=>{let d='';for(let y=576;y<760;y+=13)d+=`M790 ${y}L1190 ${y}`;a.
  a.p('M790 728L1190 728L1190 760L790 760Z','#c2b48a','opacity=".45"');
  a.soft(900,758,200,8,'#5e5234',.4);
  a.line('M822 700L836 740M1012 712L1026 744M1140 690L1150 722','#9c8a62',2,.5)});
+// curved wall: a lit left side and a shaded right side, and the roof's shade lying on the wall below its arc
+a.clip(wallD,()=>{
+ a.p(wallD,a.lg(790,0,1190,0,['#fffdf2',0,.4],['#fffdf2',.35,0],['#6f6248',1,.35]));
+ a.line('M780 560Q980 366 1200 560','#5f5438',30,.1);
+ a.line('M780 560Q980 366 1200 560','#5f5438',14,.14);
+});
+// sliding-door track on the wall above the opening: a dark rail, lit on top, with a shadow under it
+a.raw('<rect x="828" y="570" width="312" height="5" fill="#6d7470"/>');
+a.line('M828 570.5L1140 570.5','#dfe3da',1,.8);
+a.soft(985,580,160,5,'#3f4a3a',.35);
+// small sign plate on the wall above the door: dark green, cream lettering, lit from the upper left
+a.soft(986,530,70,6,'#55604f',.35);
+a.raw('<rect x="936" y="500" width="100" height="24" rx="2" fill="#2f5a48"/>');
+a.raw('<rect x="940" y="504" width="92" height="16" fill="none" stroke="#e9e3c9" stroke-width="1.2" opacity=".8"/>');
+a.line('M950 512L1012 512M950 518L1000 518','#f4f1e6',2.2,.9);
+a.raw('<circle cx="944" cy="512" r="1.4" fill="#d9d2b4"/><circle cx="1020" cy="512" r="1.4" fill="#d9d2b4"/>');
+a.soft(950,505,40,8,'#ffffff',.3);
 // roof: a soft shade under the eave and a soft light on the crown
 a.clip(roofD,()=>{a.soft(985,566,220,20,'#55604f',.4);a.soft(930,380,130,34,'#ffffff',.55)});
 // concrete kerb along the foot of the hangar, with its own shadow line

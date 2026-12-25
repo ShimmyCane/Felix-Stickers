@@ -47,22 +47,58 @@ const boot=(dx,dy,C,near)=>{
 boot(76,-8,FB,0);boot(0,0,LB,1);
 list.push({id:'walking-boots',label:'Mountain boots',finish:'vinyl',w:200,h:150,svg:a.out()});
 }
-{ // ---- vinyl: standing Saint Bernard, white with red-brown patches. Five things: a massive square head with a dark muzzle and heavy drooping lips, red-brown ears and eye patches, a deep chest in a long shaggy coat, a red-brown saddle, a small wooden barrel on a strap under the throat. Could be mistaken for a bear or a cow: the lips, the head patches and the barrel prevent it
-const a=A(250,220),RB=['#c77a44','#8a4420','#4f2510'],W=['#ffffff','#efe9df','#8e9aa8'],D='#2a1a12';
-const z=a.quad({x:113,base:210,h:140,len:.86,depth:.7,leg:.15,rump:.96,neck:[32,.3],neckW:[.72,.56],head:[8,.6],type:'bear',muzzle:1.1,shag:1,foot:'paw',col:W,legCol:['#f6f2ea','#d8d0c4','#8e8a84'],headCol:W,footCol:'#8a8078',
- behindHead(at){a.p(S([at(.3,.7),at(.5,.8),at(.6,.5),at(.5,0),at(.36,-.3),at(.2,-.1)]),RB[2])},
- marks(part,s,at){if(part==='head'){a.p(S([at(-.02,.5),at(.3,.7),at(.6,.6),at(.6,.2),at(.2,.3)]),RB[1]);a.soft(...at(.55,.58),8,6,D,.6)}
-  if(part==='body'){const xs=s.poly.map(p=>p[0]),ys=s.poly.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);a.soft((x0+x1)/2,y0+(y1-y0)*.3,(x1-x0)*.22,(y1-y0)*.26,RB[0],.95).soft((x0+x1)/2,y0+(y1-y0)*.28,(x1-x0)*.12,(y1-y0)*.14,RB[1],.8)}}});
-const ear=S([z.at(.26,.5),z.at(.5,.6),z.at(.66,.34),z.at(.64,-.04),z.at(.52,-.2),z.at(.3,-.14),z.at(.18,.2)]);a.p(ear,RB[1]);
-a.eye(...z.eye,3,'#3a2012');
-a.e(...z.at(.98,.02),3.2,2.4,D);
-a.line(S([z.at(.92,-.06),z.at(.78,-.12)],false),'#5a3a2a',1.2,.8);
-a.p(S([z.at(1,-.04),z.at(.92,-.24),z.at(.8,-.4),z.at(.66,-.34),z.at(.6,-.18),z.at(.8,-.1)]),'#3a2418');
-a.line('M58 100Q76 92 96 98',RB[2],4).line('M58 100Q76 92 96 98','#9a5a2a',1.6,.8);
-const bar=S([[58,110,1],[84,104],[98,116],[98,134],[84,142],[58,138,1],[50,124]]);
-a.p(bar,a.lg(50,104,98,142,['#e9c48a',0],['#b8843e',.55],['#6a4418',1]));
-a.clip(bar,()=>{a.line('M52 115H96M52 124H96M52 132H96','#6a4418',1.2,.7).soft(66,114,8,5,'#fff2d0',.8,0)});
-a.line('M68 104V140M84 104V142','#4a4a48',3).line('M68 104V140M84 104V142','#a8a8a4',1,.7);
+{ // ---- vinyl: standing Saint Bernard, white with red-brown patches. Five things: a massive square head with a deep muzzle and drooping flews, red-brown ears and face patches, a deep chest in a long feathered coat, a red-brown saddle, a plumed tail, and a small keg on a collar under the throat. Could be mistaken for a bear or a generic dog: the head size, flews and feathered tail prevent it
+const a=A(250,220),RB=['#c77a44','#8a4420','#4f2510'],W=['#ffffff','#f1ece4','#c4ccd6'],D='#2a1a12';
+// one outline for head, neck, back, chest, belly and rump, so nothing is stuck on
+const body=S([[8,46],[20,40],[30,36],[38,28],[46,16],[58,8],[72,7],[82,14],[92,28],[106,46],[122,66],[136,70],[168,74],[190,76],[204,82],[216,96],[222,116],[222,140],[216,162],[204,172],[186,176],[156,182],[126,184],[100,178],[82,168],[70,150],[62,128],[58,108],[52,96],[46,94],[34,95],[22,93],[12,88],[6,78],[5,66],[7,52]]);
+a.raw('<g transform="translate(2.7 0.6) scale(.985)">'); // fits the box: 5 to 7 px clear on every side
+const tail=S([[206,100],[222,96],[233,110],[240,134],[243,160],[240,186],[234,198,1],[228,186],[228,162],[224,140],[216,126],[206,120]]);
+const farF=S([[96,150],[120,150],[122,176],[120,198],[122,210,1],[116,214,1],[98,214,1],[96,206],[102,196],[102,176]]);
+const farH=S([[158,156],[186,160],[196,186],[192,204],[194,212,1],[186,214,1],[168,214,1],[168,206],[176,198],[172,184],[158,172]]);
+const nearF=S([[70,150],[98,148],[106,170],[104,192],[102,204],[106,212,1],[94,214],[70,214,1],[66,208],[72,200],[72,186],[66,168]]);
+const nearH=S([[180,124],[206,122],[222,140],[222,162],[216,178],[212,190],[214,204],[218,210,1],[216,214],[196,214,1],[194,208],[200,200],[198,186],[190,172],[180,158],[176,142]]);
+const ear=S([[52,14],[68,12],[74,24],[74,40],[70,54],[62,60,1],[56,56],[52,44],[48,30],[48,22]]);
+const barrel=S([[42,102],[56,99],[66,106],[70,118],[66,130],[54,136],[40,132],[36,118]]);
+// tail: brown at the root, white plume at the tip
+a.p(furry(tail,5,2.4,1),a.lg(214,96,240,198,[RB[1],0],[RB[0],.35],[W[1],.7],[W[0],1]));
+a.fur(tail,30,80,15,'#f7f2ea',1.5,.85,{where:(x,y)=>y>140});
+a.fur(tail,16,80,12,RB[2],1.3,.55,{where:(x,y)=>y<140});
+// far legs, darker
+a.p(furry(farF,6,1.6,1),a.lg(0,150,0,214,[W[1],0],['#b5bdc8',.5],['#7d8794',1]));
+a.p(furry(farH,6,1.6,1),a.lg(0,156,0,214,[W[1],0],['#b5bdc8',.5],['#7d8794',1]));
+// deep body with shading, coat and patches
+a.p(furry(body,6,2.2,1),a.lg(0,6,0,184,[W[0],0],[W[1],.55],[W[2],1]));
+a.clip(body,()=>{
+ a.soft(120,90,70,26,'#ffffff',.9,-10).soft(150,166,64,14,W[2],.7,-4).soft(72,120,14,40,W[2],.45,0).soft(202,122,18,40,W[2],.5,0);
+ a.p(S([[104,56],[124,62],[150,64],[180,68],[194,80],[184,98],[158,104],[130,100],[108,88]]),RB[0]);
+ a.soft(150,84,40,14,RB[1],.55,0);
+ a.p(S([[26,40],[40,26],[56,12],[68,10],[74,22],[64,36],[50,48],[34,50]]),RB[1]);
+ a.soft(40,46,12,9,RB[0],.9,0);
+ a.soft(20,76,12,4,W[2],.7,0);
+});
+a.fur(body,70,(x,y)=>y<130?20:(y<170?100:70),16,'#d8dde4',1.4,.7,{where:(x,y)=>y>110});
+a.fur(body,46,15,12,'#b9c0ca',1.2,.6,{where:(x,y)=>y<120&&x>60});
+a.fur(body,22,15,12,RB[2],1.3,.5,{where:(x,y)=>x>110&&x<190&&y>62&&y<100});
+// near legs
+a.p(furry(nearH,6,1.8,1),a.lg(200,122,206,214,[W[0],0],[W[1],.5],['#b5bdc8',.8],['#7d8794',1]));
+a.clip(nearH,()=>{a.soft(204,140,14,24,W[2],.6,0).soft(196,182,8,12,W[2],.5,0)});
+a.p(furry(nearF,6,1.6,1),a.lg(84,150,84,214,[W[0],0],[W[1],.5],[W[2],1]));
+a.clip(nearF,()=>{a.soft(74,170,10,16,W[2],.5,0).soft(96,160,8,18,'#ffffff',.6,0)});
+a.line('M76 208V214M84 208V214M92 208V214M200 208V214M208 208V214','#8a929c',1.2,.8);
+// ear, eye, nose, mouth
+a.p(ear,a.lg(50,12,74,74,[RB[0],0],[RB[1],.5],[RB[2],1]));
+a.clip(ear,()=>{a.soft(62,30,8,10,RB[0],.6,0).soft(60,66,10,8,RB[2],.6,0)});
+a.line('M60 22Q64 36 62 50','#3a1c0c',1.2,.5);
+a.eye(40,46,3.4,'#3a2012');
+a.e(8,48,5.4,5.2,D);
+a.soft(7,46,1.6,1.6,'#ffffff',.5,0);
+a.line('M14 78Q26 82 38 79','#5a3a2a',1.4,.8);
+// collar and keg on it
+a.line('M44 88Q56 100 70 104','#a33a2a',4.5).line('M44 88Q56 100 70 104','#e0806a',1.2,.5);
+a.p(barrel,a.lg(36,100,70,136,['#c9955a',0],['#8a5a2a',.55],['#4f3016',1]));
+a.clip(barrel,()=>{a.soft(46,110,6,10,'#fff2d0',.7,0)});
+a.line('M36 108Q54 112 70 108M36 128Q54 132 70 128','#4a4a48',2.4).line('M36 108Q54 112 70 108M36 128Q54 132 70 128','#a8a8a4',1,.7);
+a.raw('</g>');
 list.push({id:'saint-bernard',label:'Saint Bernard dog',finish:'vinyl',w:250,h:220,svg:a.out()});
 }
 { // ---- vinyl: plump summer ptarmigan, standing. Five things: a round body mottled brown and black in neat chevrons, a white wing panel, a red eyebrow over the eye, feathered feet, a short dark bill. Could be mistaken for a grouse or a hen: the feathered feet, red eyebrow and white wing prevent it

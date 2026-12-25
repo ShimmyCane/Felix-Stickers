@@ -1,6 +1,6 @@
 // Spring in the Blossom Orchard, stickers part b. Six: goldfinch, apple blossom, mole, green woodpecker, tulip basket, orange-tip.
 // Look: node tools/build_set.js blossom-orchard look b <folder> [id]
-const {S,A,R,furry,flow,mix,n}=require('../../tools/draw.js');
+const {S,A,R,furry,flow,mix,n,reseed}=require('../../tools/draw.js');
 const list=[];
 { // ---- goldfinch on a teasel head, foil. Five things: red face, black cap and nape, white cheek, gold wing bar on black wings, buff breast and a pale horn bill.
   // Could be mistaken for a sparrow or a bullfinch: the red face and the gold bar prevent it.
@@ -62,50 +62,59 @@ const list=[];
   flower(30,112,18,1.4,1);flower(172,102,20,.3,.9);flower(100,92,22,.5,.85);flower(150,38,30,.9,.9);flower(52,48,42,.2,1);
   list.push({id:'apple-blossom',label:'Apple blossom sprig',finish:'glitter',w:200,h:170,svg:a.out()});
 }
-{ // ---- mole coming up out of its molehill, seen from the front, vinyl. Five things: velvet black fur with a blue sheen, two small eyes lost in the fur, a pink snout with its nostrils, two broad pink spade paws flaring out to the sides, crumbly brown earth.
-  // Could be mistaken for a seal or a bat: the spade paws held out at the heap and the pointed pink snout prevent it.
-  const a=A(190,150);
-  a.raw('<g transform="matrix(.947 0 0 .9454 5 -.67)">'); // fits the drawing to a 5 px margin on all sides
-  // the head and shoulders, front on: a rounded dome that narrows to the snout
-  const head=S([[95,8],[116,10],[134,20],[148,38],[156,58],[154,76],[146,90],[132,100],[116,106],[104,110],[95,112,1],[86,110],[74,106],[58,100],[44,90],[36,76],[34,58],[42,38],[56,20],[74,10]]);
-  a.p(head,a.lg(40,6,150,110,['#646b79',0],['#363640',.5],['#141318',1]));
-  a.clip(head,()=>{
+{ // ---- mole coming up out of its molehill, seen from the front, vinyl. Five things: velvet black fur with a blue sheen, two tiny eyes lost in the fur, a pointed pink snout, two broad pink spade paws held out to the sides, crumbly brown earth.
+  // Could be mistaken for a seal or a bat: the spade paws on the heap and the pointed snout prevent it.
+  // Silhouette: one dome of body and shoulders (x 26 to 164, y 7 to 136), a spade paw out to each side at mid height, a flat mound across the base.
+  const a=A(190,150),rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(31);
+  const mir=p=>p.map(q=>[190-q[0],q[1],...(q[2]?[q[2]]:[])]);
+  // the body: velvet dome of head and shoulders, one outline
+  const body=S([[95,7],[118,9],[138,22],[152,42],[160,66],[164,92],[162,112],[150,126],[128,134],[108,136],[95,132],[82,136],[62,134],[40,126],[28,112],[26,92],[30,66],[38,42],[52,22],[72,9]]);
+  a.p(body,a.lg(40,6,150,110,['#646b79',0],['#363640',.5],['#141318',1]));
+  a.clip(body,()=>{
     a.soft(80,28,40,14,'#a2aab9',.5,-20).soft(140,96,30,14,'#050407',.6,-20);
-    a.fur(head,44,flow([[95,10,0],[60,40,-30],[40,80,-70],[95,60,0],[150,80,70],[130,40,30]]),8,'#0b0a0d',1.2,.5);
-    a.fur(head,30,flow([[95,10,0],[60,40,-30],[40,80,-70],[150,80,70],[130,40,30]]),8,'#77808f',1,.35);
+    a.fur(body,44,flow([[95,10,0],[60,40,-40],[40,80,-70],[95,60,0],[150,80,70],[130,40,30]]),8,'#0b0a0d',1.2,.5);
+    a.fur(body,30,flow([[95,10,0],[60,40,-40],[40,80,-70],[150,80,70],[130,40,30]]),8,'#77808f',1,.35);
   });
-  // two tiny eyes lost in the fur, a pink snout with nostrils at the centre
-  a.e(73,56,1.8,1.6,'#0a0908').e(72.5,55.5,.6,.5,'#5a5e68').e(117,56,1.8,1.6,'#0a0908').e(116.5,55.5,.6,.5,'#5a5e68');
-  a.e(95,94,8.5,6.5,a.rg(92,92,9,'#fbd0d4','#d9808d')).e(91.5,93.5,1.2,.9,'#8d4a55').e(98.5,93.5,1.2,.9,'#8d4a55');
+  // two tiny eyes lost in the fur
+  a.e(72,54,2.2,2,'#0a0908').e(71.4,53.2,.7,.6,'#5a5e68');
+  a.e(118,54,2.2,2,'#0a0908').e(117.4,53.2,.7,.6,'#5a5e68');
+  // the pointed snout, pink, coming down from the face
+  const snout=S([[80,66],[110,66],[106,80],[97,100,1],[93,100,1],[84,80]]);
+  a.p(snout,a.lg(80,66,110,100,['#fbd3d7',0],['#e59aa6',.6],['#bf5e6e',1]));
+  a.e(89.5,80,1.8,1.3,'#8d4a55').e(100.5,80,1.8,1.3,'#8d4a55').e(87,72,3,1.6,'#fff5f6',-20,.7);
   // the molehill: crumbs in light and dark, its top rising behind the head and sloping to each side
-  const heap=S([[4,146],[6,124],[18,112],[40,108],[60,110],[78,106],[95,108],[112,106],[130,110],[150,108],[172,112],[184,124],[186,146]]);
+  const heap=S([[8,138],[9,126],[16,118],[38,112],[60,110],[78,106],[95,104],[112,106],[130,110],[152,112],[174,118],[181,126],[182,138]]);
   a.p(heap,a.lg(0,100,0,146,['#c9965f',0],['#9a6a3d',.5],['#5a3a20',1]));
-  a.clip(heap,()=>{for(let i=0;i<44;i++){const x=R(4,186),y=R(100,146),r=R(2.2,4.6),cl=R()<.5?'#e2b57e':'#4a2c16';a.e(x,y,r*1.2,r,cl,R(-40,40),.85)}
-    a.soft(90,102,60,7,'#e8c79a',.6,0).soft(160,140,40,8,'#2e1a0c',.6,0)});
-  // the two spade paws, out to the sides and resting on the heap: broad palms, five pale claws on the outer edge (drawn first, the palm covers their roots)
-  for(const[x,y,dx,dy]of[[9,128,-5,5],[11,137,-5,6],[16,144,-4,6],[24,148,-3,5]])a.line(`M${x} ${y}l${dx} ${dy}`,'#f3ead9',2.6);
-  const lp=S([[50,98],[34,100],[16,108],[6,122],[6,138],[14,146],[30,146],[44,132],[56,118],[60,106]]);
-  a.p(lp,a.lg(6,110,50,146,['#f4b9bf',0],['#e08f9b',.6],['#b85f6e',1])).line('M26 124Q34 120 46 112',"#a4515e",1.2,.7);
-  for(const[x,y,dx,dy]of[[182,128,5,4],[180,137,5,5],[174,145,4,5],[166,149,2,4]])a.line(`M${x} ${y}l${dx} ${dy}`,'#f3ead9',2.6);
-  const rp=S([[140,98],[156,100],[174,108],[184,122],[184,138],[172,146],[156,146],[146,132],[134,106]]);
-  a.p(rp,a.lg(134,98,184,146,['#f4b9bf',0],['#e08f9b',.6],['#b85f6e',1])).line('M164 118Q172 124 174 136',"#a4515e",1.2,.7);
-  a.raw('</g>');
+  a.clip(heap,()=>{for(let i=0;i<22;i++){const x=4+rnd()*182,y=104+rnd()*40,r=2.2+rnd()*2.4,cl=rnd()<.5?'#e2b57e':'#4a2c16';a.e(x,y,r*1.2,r,cl,-40+rnd()*80,.85)}
+    a.soft(90,106,60,7,'#e8c79a',.6,0).soft(160,140,40,8,'#2e1a0c',.6,0)});
+  // the spade paws: claws first (the palm covers their roots), then a broad palm with a crease
+  const lp=[[56,96],[42,92],[26,95],[14,104],[9,116],[9,130],[12,140],[22,144],[36,140],[48,130],[58,116],[62,104]];
+  for(const d of['M12 117L8 116','M12 124L7 124','M13 131L7 132','M15 138L9 141'])a.line(d,'#f3ead9',2.6);
+  a.p(S(lp),a.lg(9,100,62,144,['#f4b9bf',0],['#e08f9b',.6],['#b85f6e',1])).line('M24 124Q36 118 50 112','#a4515e',1.2,.7);
+  for(const d of['M178 117L182 116','M178 124L183 124','M177 131L183 132','M175 138L181 141'])a.line(d,'#f3ead9',2.6);
+  a.p(S(mir(lp)),a.lg(128,100,181,144,['#f4b9bf',0],['#e08f9b',.6],['#b85f6e',1])).line('M166 124Q154 118 140 112','#a4515e',1.2,.7);
   list.push({id:'mole',label:'Mole in its hill',finish:'vinyl',w:190,h:150,svg:a.out()});
 }
 { // ---- green woodpecker clinging to a piece of trunk, vinyl. Five things: red crown, black mask over a grey face with a red moustache, olive-green back, yellow-green rump, stiff black-tipped tail pressed to the bark; plus a long chisel bill and grey-green underparts.
   // Could be mistaken for a green parrot or a cuckoo on a stump: the upright grip on bark and the red crown prevent it.
-  const a=A(140,240);
-  // the trunk: a split log piece with splintered top and bottom, bark plates standing out at the edges, furrows, lichen, and a stub on the right
-  const tr=S([[40,10,1],[60,6,1],[76,12],[94,6,1],[110,10,1],[114,20],[112,40,1],[118,60],[110,80],[114,100,1],[108,120],[112,140,1],[104,160],[108,182,1],[102,206],[106,226,1],[94,234,1],[76,228],[58,234,1],[40,230],[30,234,1],[34,222],[30,200,1],[36,176],[32,150,1],[38,124],[34,100,1],[40,74],[32,52,1],[38,30]]);
-  a.p(tr,a.lg(38,0,126,0,['#8f7452',0],['#6d5538',.5],['#3e2e1f',1]));
+  // Silhouette: a tall trunk, splintered at both ends, a stub on each side; the bird hangs on the bark with its bill out at the top left.
+  const a=A(140,240),rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(57);
+  // side stubs, behind the trunk
+  a.p(S([[100,150],[118,144],[134,142,1],[132,154],[118,164],[100,162]]),a.lg(100,142,134,164,['#7a6046',0],['#4a3826',1]));
+  a.p(S([[44,198],[30,192],[16,194,1],[12,202,1],[22,208],[40,206]]),a.lg(12,192,44,208,['#6b5440',0],['#3e2e1f',1]));
+  // the trunk: a split piece with a splintered top and bottom, its outline wavering with the bark
+  const tr=S([[36,30],[48,14],[62,8,1],[76,14],[90,7,1],[104,16],[110,30],[106,48],[116,64],[110,86],[118,104],[110,126],[116,146],[108,168],[114,190],[106,212],[112,224],[98,230,1],[84,224],[70,232,1],[56,224],[42,232,1],[32,222],[38,200],[30,178],[36,156],[28,132],[36,108],[30,82],[38,58]]);
+  a.p(tr,a.lg(28,0,118,0,['#9a7d5a',0],['#6d5538',.5],['#3e2e1f',1]));
   a.clip(tr,()=>{
-    a.line('M52 6V234M70 6V234M88 6V234M104 6V234','#2a1d12',1,.5);
-    let d='';for(let i=0;i<40;i++){const x=R(42,124),y=R(6,234),l=R(10,30);d+=`M${n(x)} ${n(y)}q${n(R(-2,2))} ${n(l/2)} ${n(R(-1,1))} ${n(l)}`}
+    // bark plates: rows of overlapping plates, each with a light top edge, a dark lower edge and a crack at its ends
+    for(let r=0;r<6;r++){const y=20+r*36,cuts=r%2?[46,72,98,130]:[58,84,104,130];let x=28;
+      for(const c of cuts){const xm=(x+c)/2;a.line(`M${x} ${y}Q${xm} ${y+7} ${c} ${y+1}`,'#24180e',2.4,.7);x=c}}
+    // long fissures and a few lichen spots
+    let d='';for(let i=0;i<12;i++){const x=40+rnd()*74,y=rnd()*232,l=10+rnd()*20;d+=`M${n(x)} ${n(y)}q${n(rnd()*2-1)} ${n(l/2)} ${n(rnd()*2-1)} ${n(l)}`}
     a.line(d,'#2a1d12',1.5,.6);
-    for(let i=0;i<8;i++)a.e(R(44,120),R(20,220),R(3,7),R(2,4),'#b8c0a4',R(-30,30),.55);
-    a.soft(60,120,12,110,'#c9a878',.35,0).soft(116,120,12,110,'#261a10',.6,0);
+    for(let i=0;i<4;i++)a.e(44+rnd()*70,20+rnd()*200,3+rnd()*4,2+rnd()*2,'#b8c0a4',-30+rnd()*60,.55);
+    a.soft(52,120,12,110,'#c9a878',.35,0).soft(118,120,14,120,'#261a10',.6,0);
   });
-  const sub=S([[104,144],[118,140],[134,138,1],[132,146],[118,154],[104,156]]);a.p(sub,a.lg(104,138,134,156,['#7a6046',0],['#3e2e1f',1]));
   // the woodpecker: upright, head up, tail down and pressed to the bark
   const b=a.bird({x:66,y:112,L:96,tilt:70,fat:.46,neck:[62,.05,.4],head:.25,bill:[.3,.075,0],billCol:['#5e5c57','#2c2a27'],billDown:-2,tail:.46,tailW:.16,legs:.16,legW:.035,legCol:'#4b4236',perch:150,toe:.13,wingL:.7,
     col:['#8fb554','#5f8f32','#3d6020'],belly:['#d8d6b8','#b9b89a','#7e7b62'],wing:['#2b2a26','#1e1d1a','#0c0b0a'],headCol:['#a8b49a','#8c9a80','#5e6b55'],tailCol:['#2b2a26','#1e1d1a','#0c0b0a'],
@@ -122,6 +131,8 @@ const list=[];
     }});
   a.e(b.eye[0],b.eye[1],3.1,3.1,'#f1efe6').e(b.eye[0],b.eye[1],2,2,'#1a1714').e(b.eye[0]-.7,b.eye[1]-.8,.7,.7,'#ffffff');
   list.push({id:'green-woodpecker',label:'Green woodpecker',finish:'vinyl',w:140,h:240,svg:a.out()});
+  // the drawing above uses the shared random sequence: put it back where the sticker after this one (orange-tip) expects it, so its marbling stays as it was
+  reseed(213637796);
 }
 { // ---- willow basket of tulips, vinyl. Five things: a woven willow basket with a rim, a looped handle, seven tulips in red, yellow and pink with pointed three-part heads, green strap leaves at the rim, dark inside the basket.
   // Could be mistaken for a bucket of flowers or a bunch in a vase: the woven pattern and the handle arch prevent it.
