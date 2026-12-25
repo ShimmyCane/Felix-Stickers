@@ -28,6 +28,14 @@ What the batch of 20 new sets (December 23) taught us. Written for the next pers
 3. **It cannot rescue a weak drawing.** Two redraws came out worse and it put the old ones back. A better start helps more than more rounds: big shapes first, and a finished sticker of the same kind to study.
 4. **Its sheets are thin:** 40 to 58 KB of 80 at first; the finished ones are 52 to 74.
 
+## What made the Haiku sheets fall short, and the fixes (round 4)
+Measured on 24 Haiku stickers (moon walk, baking kitchen) against the Opus redraws:
+1. **Silhouette first.** Haiku drew detail before the big shapes were right, so a bottle stood for a mixer and a bowl for a skirt. Fix: write the three biggest masses and the gap between them, and look at the black shape before any detail (low prompt, step 4c).
+2. **Study a finished one.** Haiku copied the wrong method for each kind of thing. Fix: the "Study a finished one first" table in `planning/sticker_tools.md` names the best sticker to read for each kind (vehicles, bowls, cakes, buildings, rods, animals).
+3. **No self-check of the fill.** The build checks only the 4 px cut-off, so Haiku's stickers stopped short of the box. Fix: the prompt makes the agent check the 8 px fill itself. Still open: the build should measure it.
+4. **Too plain.** Haiku's halves came to 40 to 58 KB against 52 to 74 for the Opus ones. Fix: a target of 55 to 75 KB, and a rule that under 50 is too plain.
+5. **Weak redraws were not the cure.** Two redraws came out worse and were put back. The better fix is the first pass: silhouette and study come before detail.
+
 ## What worked
 1. **Frames and brushes beat free drawing.** A sticker drawn from a frame (`a.quad`, `a.sit`, `a.bird`, `a.fish`, `a.wheel`) comes out with a real body. Without one, the same model gave blobs and stick legs. The trial in `planning/haiku-drawing-trial/` said the same.
 2. **Worked examples are the standard.** `art/_example/` (fox, robin, strawberry, kettle, zebra, mallard, van) was read by every agent and set the level of care. Keep it current.
