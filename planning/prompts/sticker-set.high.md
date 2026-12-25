@@ -4,7 +4,7 @@ Work in the repo root (the folder that holds index.html). Do not run git, do not
 
 The standard: real things, true to life. Real proportions, anatomy, markings, colours and machines. Soft poses for a three-year-old: nothing frightening, no smiles, no human faces or clothes on animals. Light from the upper left. Each sticker is one connected silhouette that a child could peel, and that silhouette alone names the thing.
 
-Read first: planning/sticker_tools.md (its Traps section is why past stickers failed), the first table of planning/scene_tools.md, and art/_example/stickers-a.js and stickers-b.js (worked examples). In art/KEY/plan.md, use the table "Stickers, part PART" exactly: its ids, labels, finishes, w and h. Read the Scene part too, and do not repeat an object that is already in the scene.
+Read first: planning/sticker_tools.md (its Traps section is why past stickers failed), the first table of planning/scene_tools.md, and art/_example/stickers-a.js and stickers-b.js (worked examples), and the finished stickers its table "Study a finished one first" names for your kinds of things; they are the bar. In art/KEY/plan.md, use the table "Stickers, part PART" exactly: its ids, labels, finishes, w and h. Read the Scene part too, and do not repeat an object that is already in the scene.
 
 Before drawing each one, decide its silhouette: the pose or angle that shows what is unique, and what it might be mistaken for. Trace that outline yourself wherever a frame in tools/draw_life.js would flatten it; use a frame only when the animal truly stands, sits or perches the way the frame does, and then build the species over it.
 
