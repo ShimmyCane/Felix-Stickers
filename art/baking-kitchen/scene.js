@@ -7,6 +7,8 @@ a.raw(`<rect width="1200" height="1200" fill="#efe2c6"/>`);
 // 1. Back wall: cream plaster above y 520, pale sage tongue-and-groove boards from 520 down to the counter
 a.p(rect(-20,-20,1220,520),a.lg(0,0,0,520,['#f9f2de',0],['#f2e7cd',.6],['#e6d7b5',1]));
 a.soft(230,280,380,240,'#fffbe6',.6);
+a.soft(640,330,170,110,'#e9d9b2',.28);a.soft(60,300,90,160,'#e9d9b2',.22);a.soft(520,470,60,50,'#e6d7b5',.3);
+a.soft(776,400,36,130,'#8f7a55',.22);
 {const bw=rect(-20,520,820,566);a.p(bw,a.lg(0,520,0,566,['#cbd8b8',0],['#a9bb93',1]));
  a.clip(bw,()=>{let d='',e='';for(let x=-20;x<820;x+=21){d+=`M${x} 520L${x} 566`;e+=`M${x+6} 520L${x+6} 566`}a.line(d,'#7f9470',2,.55).line(e,'#eef4e2',2,.5)});}
 
@@ -102,10 +104,15 @@ a.soft(230,280,380,240,'#fffbe6',.6);
  a.line('M300 556L300 512Q300 500 318 498','#c9a35a',7);a.e(300,552,9,4,'#b38c4a');a.line('M303 510Q306 502 316 500','#f3e0a4',2,.8);
  const cup=rect(-20,586,800,866);a.p(cup,a.lg(0,586,0,866,['#b7c7a3',0],['#9fb38a',.5],['#7f9470',1]));
  [[-20,185],[189,394],[398,603],[607,800]].forEach(([x0,x1])=>{a.line(`M${x0+8} 600L${x1-8} 600L${x1-8} 852L${x0+8} 852Z`,'#c7d5b6',2,.8);a.e(x1-18,722,7,7,'#f3ead6');a.e(x1-18,724,7,4,'#b9ad8c',0,.6);});
+ // sun from the left window: each door lit on its left edge, shaded on its right; the counter lip shades the doors below it
+ a.soft(400,596,420,8,'#4f5e46',.35);
+ for(const[x0,x1]of[[-20,185],[189,394],[398,603],[607,800]]){a.soft(x0+10,722,10,120,'#eef5e4',.28);a.soft(x1-6,722,9,120,'#4f5e46',.22);}
+ a.soft(300,640,60,12,'#eef5e4',.25);
  a.p(rect(-20,850,800,866),'#5f6d55');}
 
-// 6. Floor glimpsed at y 880-930: terracotta tiles
-{a.p(rect(-20,880,1220,1220),a.lg(0,880,0,1220,['#d99272',0],['#c46f4c',1]));
+// 6. Floor glimpsed at y 880-930: terracotta tiles, two rolls of floor, the nearer one lower and darker
+{a.land([[-20,880],[1220,878]],['#e2a07e','#cf7c58','#a9573a'],{blades:0,bottom:935,horizon:430,mottle:4,mottleOp:.35});
+ a.land([[-20,930],[300,924],[700,934],[1220,926]],['#d99272','#c46f4c','#9c5034'],{blades:0,bottom:1220,horizon:430,mottle:6,mottleOp:.35});
  let d='';for(let x=-400;x<1600;x+=130){d+=`M${x} 880L${600+(x-600)*1.8} 1220`}
  for(const y of[910,948,994,1050,1120,1200])d+=`M-20 ${y}L1220 ${y}`;
  a.line(d,'#f3d6bc',2,.45);
@@ -128,15 +135,16 @@ a.soft(230,280,380,240,'#fffbe6',.6);
   // folded linen cloth, lower left
   // a folded linen towel: a bottom layer, then the top fold a little smaller and offset, with a blue check hem
   a.soft(150,1110,150,44,'#6b4f2a',.35);
-  const low=S([[34,1062,1],[248,1030,1],[262,1084,1],[48,1118,1]]);
+  const low=S([[30,1064],[120,1040],[250,1028],[270,1070],[262,1088],[160,1108],[44,1124]]);
   a.p(low,a.lg(40,1030,260,1118,['#e9dfc8',0],['#d8ccb0',1]));
-  const top=S([[46,1046,1],[238,1018,1],[250,1058,1],[60,1088,1]]);
+  const top=S([[44,1044],[120,1026],[236,1014],[256,1040],[250,1062],[150,1080],[58,1094]]);
   a.p(top,a.lg(50,1018,240,1088,['#fbf7ee',0],['#f1e9d6',.6],['#e2d6ba',1]));
   a.clip(top,()=>{let d='';for(let i=0;i<4;i++){const y=1032+i*16;d+=`M${40+i*3} ${y+6}Q140 ${y-8} 260 ${y-14}`}a.line(d,'#9fb4c4',2.5,.22);});
-  a.line('M58 1088L252 1058','#c9b994',3,.7);
-  a.line('M48 1118L262 1084','#c9b994',2,.6);
-  a.line('M238 1018L250 1058','#b8c8d4',3,.6);
-  a.soft(160,1072,120,14,'#5b4a35',.25);});
+  a.line('M58 1094Q150 1078 250 1060','#c9b994',3,.7);
+  a.line('M44 1124Q150 1104 262 1088','#c9b994',2,.6);
+  a.line('M236 1014L256 1040','#b8c8d4',3,.6);
+  a.soft(160,1078,120,14,'#5b4a35',.25);
+  a.soft(150,1114,110,8,'#5b4a35',.2);});
  // a wooden board at the right (880-1130, 930-1040)
  a.p(S([[880,938,1],[1130,930,1],[1132,1054,1],[880,1060,1]]),'#a87446');
  const bd=S([[880,934,1],[1130,926,1],[1130,1044,1],[880,1050,1]]);a.p(bd,a.lg(880,0,1130,0,['#e6bf86',0],['#d3a466',.5],['#c08a52',1]));

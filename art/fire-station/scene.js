@@ -16,7 +16,7 @@ a.cloud(800,160,150,36,{lit:'#ffffff',shade:'#c9d9e2',op:.9});
 // misty trees along the horizon, and the pale ground behind the street
 a.farTrees(-20,1220,370,120,'#d3e2c2',.7);
 a.farTrees(-20,1220,400,70,'#bcd6a6',.8);
-a.p(rect(-10,520,1210,832),a.lg(0,520,0,832,['#d4e2b6',0],['#b2cc90',1]));
+a.land([[-20,528],[160,520],[420,526],[700,516],[960,524],[1220,518]],['#d4e2b6','#b2cc90','#8fb06a'],{blades:40,mottle:7,fringe:8,horizon:520,bottom:832});
 // pale town roofs at both sides, y 420-530
 const house=(x0,x1,top,apex,wall,roof)=>{a.p(rect(x0,top,x1,528),wall,'opacity=".9"');a.p([[x0-5,top,1],[(x0+x1)/2,apex,1],[x1+5,top,1]],roof,'opacity=".9"');for(let x=x0+8;x<x1-8;x+=16)a.p(rect(x,top+12,x+6,top+20),'#a9b8b4','opacity=".5"')};
 house(-10,48,478,446,'#efe6d3','#d7a48c');
@@ -100,11 +100,15 @@ bay(220,true);
 bay(620,false);
 
 // 5. front yard: pale concrete slabs in perspective, shadows, hopscotch of sunlight
-a.p(rect(-10,820,1210,1122),a.lg(0,820,0,1122,['#ebe6d5',0],['#d6cfb8',1]));
+a.land([[-10,820],[1210,820]],['#ede8d8','#d8d0b8','#bcb39a'],{blades:0,mottle:7,horizon:820,bottom:1122});
 a.line('M0 862H1200M0 908H1200M0 966H1200M0 1036H1200','#b5ad94',2,.5);
 {let sl='';for(let k=-4;k<=4;k++){const xb=600+k*170,x8=600+(xb-600)*260/640;sl+=`M${x8.toFixed(1)} 820L${xb} 1122`}a.line(sl,'#b5ad94',2,.5)}
 a.soft(600,826,520,16,'#50503a',.32);
 a.soft(1120,850,110,30,'#50503a',.2);
+// worn paving in front of each door, cracks, weeds in the joints by the tower
+a.soft(330,834,190,12,'#9b927c',.3);a.soft(860,834,190,12,'#9b927c',.3);
+a.line('M410 900L430 930L418 958M870 1040L894 1058L880 1084M180 980L200 1000L186 1024','#9d957f',1.6,.55);
+a.def('w',tuft(7,26));a.use('w',1008,846,1,'#7f9a4a');a.use('w',1024,842,.8,'#9fb35e');a.use('w',1000,1050,1.2,'#7f9a4a');
 // two wide driveways from the doors, yellow edged
 a.p([[250,820,1],[530,820,1],[580,1122,1],[150,1122,1]],a.lg(0,820,0,1122,['#efe9d6',0],['#d9d1b6',1]));
 a.p([[650,820,1],[930,820,1],[1000,1122,1],[620,1122,1]],a.lg(0,820,0,1122,['#efe9d6',0],['#d9d1b6',1]));
@@ -115,6 +119,12 @@ a.line('M250 820L150 1122M530 820L580 1122M650 820L620 1122M930 820L1000 1122','
 // the station's stone plinth and threshold, in front of the wall
 a.p(rect(130,820,1070,832),a.lg(0,820,0,832,['#f6f0de',0],['#ddd3b8',1]));
 a.line('M130 820H1070','#fbf7ea',2,.9);
+
+// light and shade: sun upper left, so the right-hand edges sit in shade and the left lit
+a.soft(190,420,150,220,'#fff1c8',.22);
+a.soft(120,900,160,40,'#fff8dc',.25);
+a.p(rect(1040,130,1090,820),a.lg(1040,0,1090,0,['#5a2418',0,0],['#5a2418',1,.3]));
+a.line('M130 478H1070','#7a4a38',3,.3);
 
 // 6. left: small lawn with a round clipped tree in a tub, and a red bench
 a.p([[-10,846,1],[70,832],[150,840],[205,858],[212,900],[196,950],[168,996],[90,1006],[-10,1002,1]],a.lg(0,832,0,1006,['#bcd787',0],['#94bb69',1]));
@@ -151,7 +161,7 @@ a.soft(1140,650,34,34,'#fff8d8',.8);
 
 // 7. bottom edge: kerb and a strip of road with a dashed centre line
 a.p(rect(-10,1122,1210,1140),a.lg(0,1122,0,1140,['#f1ecdc',0],['#cfc8b2',1]));
-a.p(rect(-10,1140,1210,1210),a.lg(0,1140,0,1210,['#6a6f75',0],['#4a4f55',1]));
+a.land([[-10,1140],[1210,1140]],['#70757b','#555a60','#3d4247'],{blades:0,mottle:5,horizon:1100,bottom:1215});
 a.line('M-10 1172H1210','#f3eedb',6,.9,'stroke-dasharray="46 34"');
 
 module.exports=a;

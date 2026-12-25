@@ -32,7 +32,11 @@ a.farTrees(-20,1220,556,34,'#9cc3ab',.7);
 a.farTrees(-20,1220,552,22,'#8fb9a0',.6);
 
 // ---- 3. Ground: mown airfield, pale at the horizon to rich green at the bottom
-a.raw(`<rect y="560" width="1200" height="640" fill="${a.lg(0,560,0,1200,['#e4f1b4',0],['#c3df8a',.3],['#9cc46a',.62],['#6aa044',1])}"/>`);
+// four rolls of mown ground, far to near, each lit from the upper left
+a.land([[-20,562],[260,556],[560,566],[860,558],[1220,562]],['#eef7cc','#d6eba0','#bcdc84'],{blades:30,mottle:5,horizon:560,bottom:700,fringe:4,step:12});
+a.land([[-20,640],[200,630],[480,646],[760,634],[1000,644],[1220,632]],['#e2f1b0','#c3e086','#a6cf6c'],{blades:60,mottle:7,horizon:560,bottom:880,fringe:6,step:12});
+a.land([[-20,840],[220,822],[520,846],[820,828],[1220,842]],['#d2e994','#b0d46f','#8fbc55'],{blades:90,mottle:8,horizon:560,bottom:1040,fringe:8,step:11});
+a.land([[-20,1000],[300,988],[640,1010],[960,992],[1220,1004]],['#bfe07c','#97c255','#6ea23e'],{blades:110,mottle:9,horizon:560,bottom:1200,fringe:10,step:11});
 // soft light across the near field from the sun side
 a.soft(200,640,520,120,'#fffbe0',.5);
 // mowing stripes in perspective, all running to the point (520,560). Alternate light and dark
@@ -43,6 +47,13 @@ a.raw(`<rect y="560" width="1200" height="120" fill="${a.lg(0,560,0,680,['#eef6d
 // ---- 4. Grass runway: paler strip from (500-540, 570) widening to (150-760, 1200), with white marker boards
 a.p(runway,a.lg(0,570,0,1200,['#eef7cb',0],['#dcefaa',.5],['#cbe394',1]),'opacity=".95"');
 a.soft(330,980,260,60,'#f6fbe0',.35);
+// worn grass on the strip: short strokes, two tyre tracks running back to the vanishing point, a trodden patch near the bottom
+a.clip(runway,()=>{
+ a.fur(runway,170,82,12,'#b5d686',1.1,.35,{jit:40,gap:8});
+ a.line('M514 574L318 1200','#9cc46a',9,.22).line('M528 574L636 1200','#9cc46a',9,.22);
+ a.soft(600,1100,150,40,'#8fbc55',.3);
+ a.soft(300,760,160,30,'#fffbe0',.35);
+});
 // marker boards on both edges, every so often, larger near
 {let d='';for(const t of[.1,.27,.46,.66,.85]){const k=.6+1.7*t,yy=570+630*t,xl=500-350*t-10*k,xr=540+220*t+10*k;
  a.soft(xl+2*k,yy+4*k,6*k,3*k,'#3d6b33',.5);a.soft(xr+2*k,yy+4*k,6*k,3*k,'#3d6b33',.5);
@@ -61,7 +72,19 @@ for(const f of[.15,.3,.45,.6,.75,.9]){const x0=790+16*f,x1=1190-16*f,yc=320+46*f
 // cream boarded front wall under the roof
 const wallD='M806 560Q980 366 1174 560L1190 560L1190 760L790 760L790 560Z';
 a.p(wallD,a.lg(0,560,0,760,['#f8f2df',0],['#efe5c8',.6],['#d9ccaa',1]));
-a.clip(wallD,()=>{let d='';for(let y=576;y<760;y+=13)d+=`M790 ${y}L1190 ${y}`;a.line(d,'#b5a47c',1.5,.45)});
+a.clip(wallD,()=>{let d='';for(let y=576;y<760;y+=13)d+=`M790 ${y}L1190 ${y}`;a.line(d,'#b5a47c',1.5,.45);
+ // panel seams, one soft light on the sun side (left) and one soft shade on the far right, a scuffed kick-plate at the foot
+ let p='';for(let x=840;x<1190;x+=50)p+=`M${x} 570L${x} 760`;a.line(p,'#c2b48e',1.6,.5);
+ a.soft(806,660,50,120,'#fffdf2',.7);
+ a.soft(1178,680,70,140,'#7a6a4a',.35);
+ a.p('M790 728L1190 728L1190 760L790 760Z','#c2b48a','opacity=".45"');
+ a.soft(900,758,200,8,'#5e5234',.4);
+ a.line('M822 700L836 740M1012 712L1026 744M1140 690L1150 722','#9c8a62',2,.5)});
+// roof: a soft shade under the eave and a soft light on the crown
+a.clip(roofD,()=>{a.soft(985,566,220,20,'#55604f',.4);a.soft(930,380,130,34,'#ffffff',.55)});
+// concrete kerb along the foot of the hangar, with its own shadow line
+a.p('M762 758L1200 758L1200 790L752 796Z',a.lg(0,758,0,796,['#e8e4d2',0],['#cbc7b1',1]),'opacity=".9"');
+a.line('M752 758L1200 758','#7c7a68',1.6,.6);
 // door opening, dark warm brown inside, clipped to the opening
 const openD='M850 580L1120 580L1120 760L850 760Z';
 a.p(openD,a.lg(0,580,0,760,['#5b3e29',0],['#33220f',.7],['#22160b',1]));
@@ -87,7 +110,9 @@ a.line('M850 668L976 668','#a89a78',2,.6);
 // ---- 6. Small control hut on the left, base y=700: x 110-260, white boards, 90 high, pitched roof, windows on the upper half, balcony rail, short outside stair
 a.soft(185,708,130,18,'#3f5c36',.6);
 a.raw('<rect x="110" y="610" width="150" height="90" fill="#fbfaf4"/>');
-a.clip('M110 610L260 610L260 700L110 700Z',()=>{let d='';for(let y=618;y<700;y+=9)d+=`M110 ${y}L260 ${y}`;a.line(d,'#c4bfab',1.2,.6)});
+a.clip('M110 610L260 610L260 700L110 700Z',()=>{let d='';for(let y=618;y<700;y+=9)d+=`M110 ${y}L260 ${y}`;a.line(d,'#c4bfab',1.2,.6);
+ // shade under the eave, and a soft light on the sun side (left) of the wall
+ a.soft(185,616,90,10,'#6d5a48',.35);a.soft(118,660,22,50,'#fffdf4',.6)});
 // pitched roof with an overhang, two planes
 a.p('M96 616L185 538L185 616Z','#b0644b');
 a.p('M185 538L274 616L185 616Z','#7d3f2f');
@@ -121,6 +146,8 @@ a.def('tg',tuft(13,110));
 const drum=(x,y,w,h,c)=>{a.soft(x+w/2,y+h+2,w*.8,6,'#2e4a2c',.55);a.raw(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${a.lg(x,0,x+w,0,[c,0],[c,.4],['#5e1d14',1])}"/>`);a.raw(`<ellipse cx="${x+w/2}" cy="${y}" rx="${w/2}" ry="${(w*.22).toFixed(1)}" fill="#d9a489"/>`);a.raw(`<rect x="${x}" y="${(y+h*.35).toFixed(1)}" width="${w}" height="2.5" fill="#3a1610" opacity=".55"/><rect x="${x}" y="${(y+h*.7).toFixed(1)}" width="${w}" height="2.5" fill="#3a1610" opacity=".55"/>`)};
 drum(728,716,22,44,'#c4493a');
 drum(754,730,24,46,'#b43f2f');
+// sun-side glint on each drum
+a.soft(731,738,3,26,'#ffd8c4',.7);a.soft(758,752,3,28,'#ffd8c4',.6);
 // wooden post-and-rail fence end at lower right, x 960-1200, y 1000-1130
 a.soft(1080,1134,240,14,'#3e5a2e',.6);
 a.raw('<rect x="960" y="1024" width="240" height="12" fill="#b08858"/><rect x="960" y="1076" width="240" height="12" fill="#a07a50"/>');
